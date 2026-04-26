@@ -1,0 +1,287 @@
+SOURCE_URL: https://www.asml.com/en/company/about-asml
+SCRAPED_AT: 2026-04-10T16:47:50.044233
+COMPANY: asml
+TYPE: ir
+TITLE: About ASML overview
+DATE: 2026-04-10
+COMPANIES_MENTIONED: asml
+---
+
+About ASML
+Unlocking the potential of semiconductor technology
+01 / 34
+ASML is an innovation leader in the semiconductor industry. We provide chipmakers with everything they need – hardware, software and services – to mass produce patterns on silicon through lithography.
+Vision & mission
+We believe that technology can be a force for good in the world.
+We enable groundbreaking technology to solve some of society's toughest challenges. Together with our partners, we provide leading patterning solutions that drive the advancement of microchips.
+More about our vision and mission
+Beijing
++
+Berlin, Germany
++
+Chandler, AZ, US
++
+Hillsboro, OR, US
++
+Hsinchu
++
+Hwasung, South Korea
++
+Linkou
++
+San Diego, CA, US
++
+Shanghai
++
+Shenzhen
++
+Silicon Valley, CA, US
++
+Tainan
++
+Tokyo, Japan
++
+Veldhoven, the Netherlands
++
+Wilton, CT, US
++
+Beijing
+Our research and manufacturing center for a range of modules for our e-beam inspection systems, as well as home to customer support for local chipmakers.
+See jobs in Beijing
++
+Berlin, Germany
+A major R&D and manufacturing site with expertise in optics and wafer chuck technology. Produces key lithography components, including wafer tables and clamps, reticle chucks and mirror blocks.
+Explore Berlin
++
+Chandler, AZ, US
+Home to our US Global Support Center for customers, our Chandler office houses employees from Customer Support, Sales, and other support departments.
+Explore Chandler
++
+Hillsboro, OR, US
+Our largest US customer support site, responsible for delivering the highest level of service throughout the life cycle of a lithography system. It’s also the main training hub for customer support engineers in the US.
+Explore Hillsboro
++
+Hsinchu
+Our Taiwanese headquarters, based in the Hsinchu Science Park, is home to local corporate functions as well as customer support and software development.
+See jobs in Hsinchu
++
+Hwasung, South Korea
+Our headquarters in South Korea houses the ASML Korea Training Center for our customer support engineers supporting high-volume production at customer sites. It’s also home to the Korea Repair Center for system parts.
+See jobs in Hwasung
++
+Linkou
+Our largest site in Asia, where we build reticle handlers for our lithography systems and YieldStar metrology systems, as well as refurbish mature systems. It's also home to our Asian Global Support Center for customers.
+See jobs in Linkou
++
+San Diego, CA, US
+The epicenter for the development and manufacturing of DUV and EUV light sources for lithography systems. It's also the main office of Cymer, an independently operated business within ASML.
++
+Shanghai
+Our Chinese headquarters, housing customer support services and logistics, as well as corporate functions for our operations in China. It’s also home to an R&D team focused on software development.
+See jobs in Shanghai
++
+Shenzhen
+The biggest ASML R&D center for software in Asia, working on a range of products and solutions, from process analyses, mathematical modeling, cloud computing, machine learning and big data.
+See jobs in Shenzhen
++
+Silicon Valley, CA, US
+Our software and R&D powerhouse, specializing in computational applications to help chipmakers achieve higher manufacturing yields, as well as in e-beam metrology technology.
+Explore Silicon Valley
++
+Tainan
+Our main e-beam technology site, focused on R&D as well as the production of our e-beam inspection systems and solutions.
+See jobs in Tainan
++
+Tokyo, Japan
+Our Japanese headquarters, housing software development as well as customer support, logistics and local corporate functions.
+See jobs in Japan
++
+Veldhoven, the Netherlands
+Our global headquarters is our biggest R&D and manufacturing site. It houses our European ASML Global Support Center, the Board of Management, and global corporate functions such as Legal and Investor Relations.
+Explore Veldhoven
++
+Wilton, CT, US
+Our largest US office and second-largest R&D center in ASML, with expertise in mechatronics, alignment and sensor technology and world-class optical R&D and manufacturing abilities.
+Explore Wilton
++
+Facts & figures
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+Year founded
+>
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+,
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+Total employees (FTEs)
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+Nationalities
+>
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+Locations
+2025 annual figures
+Our 2025 Annual Report is now live
+Explore the highlights
+More about ASML
+ASML at a glance
+With over 60 locations worldwide, we are a growing global force in the semiconductor industry.
+Vision and mission
+Read about who we are, what guides us, and how we strive to make the world better for future generations.
+Organization
+R&D, manufacturing and customer support are the pillars of ASML’s organizational structure, supported by our corporate functions.
+Sustainability
+Find out what sustainability means to us at ASML and what concrete actions we are taking together with our customers, suppliers and partners.
+History
+From a leaky wooden shed to a global force, ASML's journey in the semiconductor industry began in 1984.
+Locations
+Three continents, over 60 locations. Find out more about what it’s like working at a world leader in the semiconductor industry.
+Frequently asked questions about ASML
+What is ASML?
+ASML is one of the world’s leading manufacturers of chip-making equipment. It’s a common misconception that we make chips, also called microchips or integrated circuits (ICs), but we actually design and manufacture the lithography machines that are an essential component in chip manufacturing. Our customers are companies such as Intel, who use our machines in ‘fabs’ – microchip manufacturing plants – to create microchips that are eventually used in many electronic devices, including smartphones, laptops and much more.
+What does ASML stand for?
+ASML isn’t an abbreviation of anything anymore, though it does have its roots as one. In 1984, when ASML was founded as a joint venture between Philips and ASM International, the name ‘Advanced Semiconductor Materials Lithography’ was chosen and used as ‘ASM Lithography’ to reflect the partners in the joint venture. Over time, this name has become simply ‘ASML’.
+How many employees does ASML have?
+There are more than 44,000 ASML employees on payroll and flexible contracts, spread across offices in more than 60 locations worldwide. The company’s headquarters, located in Veldhoven, the Netherlands, comprises over half of all employees.
+Let's get in touch
+Contact us via the contact form and we'll get back to you as soon as possible
+Contact us
+Related content
+Products
+Find out how we provide our customers with the hardware, software and services they need to mass produce patterns on silicon.
+Technology
+Learn about the technology behind our lithography, metrology and inspection, and software solutions.
+Community engagement
+At ASML, we support our local communities through education, sports, arts and music, and local outreach activities

@@ -1,0 +1,63 @@
+{
+  "_comment": "Valuations for private companies or non-US-listed companies (USD). Update as new funding rounds occur.",
+  "_format": "{ valuation_usd: number, as_of: 'YYYY-MM', source: string }",
+
+  "openai": {
+    "valuation_usd": 300000000000,
+    "as_of": "2025-01",
+    "source": "SoftBank-led funding round, Jan 2025"
+  },
+  "anthropic": {
+    "valuation_usd": 61500000000,
+    "as_of": "2025-03",
+    "source": "Series E / Google + Amazon follow-on, 2025"
+  },
+  "xai": {
+    "valuation_usd": 50000000000,
+    "as_of": "2024-11",
+    "source": "$6B Series C funding round, Nov 2024"
+  },
+  "mistral": {
+    "valuation_usd": 6200000000,
+    "as_of": "2024-06",
+    "source": "Series B funding round, Jun 2024"
+  },
+  "lambda labs": {
+    "valuation_usd": 2500000000,
+    "as_of": "2025-01",
+    "source": "$1.5B Series E close, implied valuation"
+  },
+  "crusoe": {
+    "valuation_usd": 2800000000,
+    "as_of": "2024-09",
+    "source": "Blue Owl $3.4B DC financing deal context, 2024"
+  },
+  "nscale": {
+    "valuation_usd": 1500000000,
+    "as_of": "2025-01",
+    "source": "Estimated from $23B Microsoft deal scale"
+  },
+  "fluidstack": {
+    "valuation_usd": 500000000,
+    "as_of": "2024-01",
+    "source": "Estimated; $50B Anthropic partnership announced 2024"
+  },
+  "softbank": {
+    "valuation_usd": 70000000000,
+    "as_of": "2025-01",
+    "note": "Listed on TYO (9984.T) — prefer Yahoo Finance live data; this is fallback",
+    "source": "Approximate market cap, Jan 2025"
+  },
+  "sk hynix": {
+    "valuation_usd": 75000000000,
+    "as_of": "2025-01",
+    "note": "Listed on KRX (000660.KS) — prefer Yahoo Finance live data; this is fallback",
+    "source": "Approximate market cap, Jan 2025"
+  },
+  "samsung electronics": {
+    "valuation_usd": 230000000000,
+    "as_of": "2025-01",
+    "note": "Listed on KRX (005930.KS) — prefer Yahoo Finance live data; this is fallback",
+    "source": "Approximate market cap, Jan 2025"
+  }
+}

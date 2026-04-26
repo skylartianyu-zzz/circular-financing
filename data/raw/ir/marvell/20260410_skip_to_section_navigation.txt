@@ -1,0 +1,11 @@
+SOURCE_URL: https://investor.marvell.com/news-releases#sectionNav
+SCRAPED_AT: 2026-04-10T16:44:02.194683
+COMPANY: marvell
+TYPE: ir
+TITLE: Skip to section navigation
+DATE: 2026-04-10
+COMPANIES_MENTIONED: nvidia, marvell
+---
+
+Mar 31, 2026
+NVIDIA AI Ecosystem Expands as Marvell Joins Forces Through NVLink Fusion

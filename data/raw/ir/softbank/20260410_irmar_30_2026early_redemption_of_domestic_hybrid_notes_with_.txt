@@ -1,0 +1,34 @@
+SOURCE_URL: https://group.softbank/en/news/press/20260330_0
+SCRAPED_AT: 2026-04-10T16:49:14.670619
+COMPANY: softbank
+TYPE: ir
+TITLE: IRMar. 30, 2026Early Redemption of Domestic Hybrid Notes (with an optional interest payment deferral provision) Issued in 2021
+DATE: 2026-04-10
+COMPANIES_MENTIONED: softbank
+---
+
+Early Redemption of Domestic Hybrid Notes (with an optional interest payment deferral provision) Issued in 2021
+March 30, 2026
+SoftBank Group Corp.
+SoftBank Group Corp. announced today that it will redeem all of its 5th unsecured subordinated notes with optional interest payment deferral and early redemption provisions on June 21, 2026, the first optional redemption date. The details of the redemption are as follows.
+5th unsecured subordinated notes with optional interest payment deferral and early redemption provisions
+1.	Total amount of issuance
+JPY 405.0 billion
+2.	Date of issuance
+June 21, 2021
+3.	Maturity date
+June 21, 2056
+4.	Date of early redemption
+June 21, 2026 (first optional redemption date)
+5.	Interest rate
+2.750% per annum
+6.	Total amount of early redemption
+JPY 405.0 billion
+7.	Amount of early redemption
+JPY 100 per each note of JPY 100
+Releases, announcements, presentations and other information available from this page and elsewhere on this website were prepared based on information available and views held at the time of preparation and speak only as of the respective dates on which they are filed or used by SoftBank Group Corp. or the applicable group company, as the case may be. Such information is subject to change and may become out-of-date. Such information may also contain forward-looking statements which are by their nature subject to various risks and uncertainties that may cause actual results and future developments to differ materially from those expressed or implied by such statements. Please read
+legal notices
+in its entirety prior to viewing any information available on this website.
+Back to the list
+Previous News
+Next News

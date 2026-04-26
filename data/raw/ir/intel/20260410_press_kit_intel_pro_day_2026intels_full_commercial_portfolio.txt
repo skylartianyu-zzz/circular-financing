@@ -1,0 +1,87 @@
+SOURCE_URL: https://newsroom.intel.com/press-kit/press-kit-intel-pro-day-2026
+SCRAPED_AT: 2026-04-10T16:43:28.532244
+COMPANY: intel
+TYPE: ir
+TITLE: Press Kit: Intel Pro Day 2026Intel’s full commercial portfolio powers designs for large enterprises, education, government and small to medium businessesMarch 25, 2026
+DATE: 2026-04-10
+COMPANIES_MENTIONED: intel
+---
+
+Intel’s full commercial portfolio powers designs for large enterprises, education, government and small to medium businesses
+Share
+In this article:
+Intel today introduced its most comprehensive commercial client portfolio, built on Intel 18A manufacturing and spanning more than 125 designs across enterprise, education, government, and SMB markets. Anchored by Intel Core Ultra Series 3 with Intel vPro, the portfolio delivers next-generation performance, integrated AI acceleration, and advanced manageability and security, alongside new Intel Arc Pro B70 and B65 GPUs for content creators and AI builders, and Intel Xeon 600 workstation processors.
+News
+Intel Core Ultra Series 3 with Intel vPro Powers Next Generation  of Commercial PCs Built on Intel 18A
+2026 Intel Platform Security Report
+Intel vPro® Security Drives New AI PC Innovations
+Lenovo Scales Trusted AI-Powered Business Computing Through Modular Innovation and Enterprise Platforms
+Lenovo Unveils Next-Generation High-Performance Workstations and Announces the World’s First 1,000Wh/L Silicon-Anode Battery for Notebooks and Workstations
+HP Imagine 2026: HP Enables People’s Best Work in More Places Than Ever Before
+HP Imagine 2026: HP Announces High-Performance PCs for the Most Demanding Local Compute and AI Workloads
+Dell
+Reimagines Commercial PCs with New Sleek and Powerful Designs
+Acer Debuts First
+TravelMate
+P4 & P2 Copilot+ PCs Featuring Intel Core Ultra Series 3 Processors with Intel vPro
+Intel, CrowdStrike Expand Collaboration to Help Businesses Safely Adopt AI - Intel Newsroom
+ESET receives Intel vPro Certified App status
+Assets
+Press Deck: Intel Pro Briefing
+(pdf)
+Intel Pro Day Demo Fact Sheet
+(pdf)
+Platform Brief: Intel vPro® with Intel® Core™ Ultra Series 3 processors
+(pdf)
+Intel vPro®: Optimized for Commercial Experiences
+(pdf)
+From Models to Systems: Enabling Heterogeneous AI Inference with Open Orchestration
+Intel® Arc™ Pro Graphics and OpenClaw: A Practical Workstation Approach to Local‑First AI Agents
+Images
+Press and industry analysts experience hands-on demonstrations of Intel vPro-enabled devices and Intel Arc Pro solutions, exploring the latest advancements in commercial PC security, AI-driven manageability, fleet management, and graphics capabilities during Intel's exclusive showcase event. (Credit: Intel Corporation)
+Intel displays the Intel Arc Pro B65 and B70 discrete GPUs from partners, which expand Intel's professional graphics portfolio by delivering strong performance and value for content creation, engineering workloads, and AI inference applications. (Credit: Intel Corporation)
+A showcase of Intel vPro-powered devices and accessories highlights the diverse range of business solutions built on Intel's commercial platform. From laptops to certified peripherals, these devices deliver the security, manageability, and performance optimized for modern business. (Credit: Intel Corporation)
+Press and industry analysts experience hands-on demonstrations of Intel vPro-enabled devices and Intel Arc Pro solutions, exploring the latest advancements in commercial PC security, AI-driven manageability, fleet management, and graphics capabilities during Intel's exclusive showcase event. (Credit: Intel Corporation)
+A showcase of Intel vPro-powered devices and accessories highlights the diverse range of business solutions built on Intel's commercial platform. From laptops to certified peripherals, these devices deliver the security, manageability, and performance optimized for modern business. (Credit: Intel Corporation)
+Press and industry analysts experience hands-on demonstrations of Intel vPro-enabled devices and Intel Arc Pro solutions, exploring the latest advancements in commercial PC security, AI-driven manageability, fleet management, and graphics capabilities during Intel's exclusive showcase event. (Credit: Intel Corporation)
+Press and industry analysts experience hands-on demonstrations of Intel vPro-enabled devices and Intel Arc Pro solutions, exploring the latest advancements in commercial PC security, AI-driven manageability, fleet management, and graphics capabilities during Intel's exclusive showcase event. (Credit: Intel Corporation)
+Videos
+vPro and the Future of IT Ops
+Intel GM
+Jennifer Larson and IDC analyst Tom
+Mainelli
+discuss
+vPro and the Future of IT operations
+Intel and Microsoft Leaders Discuss the Future of AI-Ready
+Intel's Jim Johnson and Microsoft's Pavan Davuluri discuss how Intel Core Ultra Series 3 processors with Intel vPro on Windows 11 Commercial PCs address today's IT challenges—from supporting hybrid work and securing distributed teams to preparing for AI-driven workloads. The conversation explores the partnership's impact on enterprise-grade security, seamless manageability at scale, and performance optimized for real-world productivity and emerging AI use cases.
+AI Builders
+Multiple demonstrations are in this video including Multimodal Consumer Intelligence with Dynamo and Intel, UXStream: Mixed-Workload Application Distribution with Intel Arc Pro B-Series, Parallel Industrial AI at the Edge with Advantech and Intel® Arc™ Pro B-Series
+Higher Education
+Multiple demonstrations are in this video including Blender Real-Time Viewport Rendering with Cycles and OIDN, SOLIDWORKS Design & Visualization on Mobile Workstations, Modern Creative Workflows with Intel® Arc™ Pro B70
+IT Ops & CISO Office
+Multiple demonstrations are in this video including CrowdStrike Falcon Data Protection for AI PCs, Intel Threat Detection Technology (DTECT) For AI-Powered Malware Detection, Intel® Device IQ For Real-Time PC Health Insights Powered by On-Device AI, Intel vPro® Fleet Services, Intel® Battery Life Diagnostic Tool
+In the Field
+Multiple demonstrations are in this video including Citrix Virtual Desktop Infrastructure on Intel Core Ultra Series 3, Intel Intelligent Display Technology
+Advanced Enterprise
+Multiple demonstrations are in this video including Scalable Agentic AI Workflows for the Modern Design Studio with Intel® Arc™ Pro B70, Premium Wireless Experiences with Intel Core Ultra Series 3, AI Super Builder with Built-In Intel® Arc™ Pro B390 GPU, AI-Powered Masking and Rotoscoping with Built-In Intel® Arc™ Pro B390 GPU
+Between 2 Processors featuring Intel, HP, & Autodesk | Intel Business
+Client Computing
+Download all media
+Copy text from article
+Related Posts
+Client Computing
+Intel, CrowdStrike Expand Collaboration to Help Businesses Safely Adopt AI
+CrowdStrike Falcon® platform combines with Intel® AI PC architectures to enable real-time threat detection and enhanced data protection without impacting performance
+March 25, 2026
+Client Computing
+Intel Core Ultra Series 3 with Intel vPro Powers Next Generation of Commercial PCs Built on Intel 18A
+Intel’s commercial portfolio powers 125+ designs across enterprise, education, government and SMB—delivering scale, security and AI for the modern workplace
+March 25, 2026
+Client Computing
+Intel Launches New Core Ultra 200HX Plus Series Mobile Processors
+Intel® Core™ Ultra 200HX Plus series pushes performance further for enthusiasts with new Intel Core Ultra 9 290HX Plus and Intel Core Ultra 7 270HX Plus
+March 17, 2026
+Client Computing
+Postcard from Embedded World: Meet Intel® Core™ Series 2 processor with P-cores
+It’s an industrial-ready platform engineered for mission-critical edge applications
+March 12, 2026

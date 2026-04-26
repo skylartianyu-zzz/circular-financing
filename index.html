@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Circular Financing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="bg">
+    <div class="blob blob-teal"></div>
+    <div class="blob blob-purple"></div>
+    <div class="blob blob-indigo"></div>
+    <div class="blob blob-rose"></div>
+  </div>
+
+  <!-- Centered loading overlay -->
+  <div id="loading-overlay" class="hidden">
+    <span id="loading-text">FETCHING LIVE MARKET CAPS</span>
+    <span class="ldot">.</span><span class="ldot">.</span><span class="ldot">.</span>
+  </div>
+
+  <!-- Page title top-left -->
+  <div id="page-title">AI Circular Financing</div>
+
+  <!-- HUD top-left -->
+  <div id="hud">
+    <span id="hud-label">SCENE</span>
+    <span id="hud-check">&#10003;</span>
+    <span id="node-count">Nodes: —</span>
+    <span id="hud-sep">|</span>
+    <span id="edge-count">Edges: —</span>
+  </div>
+
+  <!-- Status bar top-right -->
+  <div id="status-bar">
+    <div id="status-lines">
+      <span id="scrape-time">NEVER SCRAPED</span>
+      <span id="caps-refresh">CAPS —</span>
+    </div>
+    <button id="scrape-btn">SCRAPE NOW</button>
+  </div>
+
+  <!-- Edge info popup -->
+  <div id="popup" class="hidden">
+    <button id="popup-close" aria-label="Close">&#215;</button>
+    <div id="popup-date"></div>
+    <div id="popup-title"></div>
+    <div id="popup-amount"></div>
+    <div id="popup-snippet"></div>
+    <div id="popup-source"></div>
+    <a id="popup-report" href="#" target="_blank" rel="noopener noreferrer" class="popup-report-btn">REPORT INACCURACY</a>
+  </div>
+
+  <!-- Navigation popup — above info panel, visible by default -->
+  <div id="nav-popup">
+    <button id="nav-close">&#215;</button>
+    <div class="nav-title">HOW TO NAVIGATE</div>
+    <div class="nav-row"><span class="nav-key">DRAG</span><span class="nav-desc">Orbit the scene</span></div>
+    <div class="nav-row"><span class="nav-key">SCROLL</span><span class="nav-desc">Zoom in / out</span></div>
+    <div class="nav-row"><span class="nav-key">RIGHT DRAG</span><span class="nav-desc">Pan</span></div>
+    <div class="nav-row"><span class="nav-key">HOVER EDGE</span><span class="nav-desc">Trace capital flow</span></div>
+    <div class="nav-row"><span class="nav-key">CLICK EDGE</span><span class="nav-desc">View deal details</span></div>
+    <div class="nav-row"><span class="nav-key">CLICK SPHERE</span><span class="nav-desc">Select / deselect</span></div>
+  </div>
+
+  <!-- Info panel left side -->
+  <div id="info-panel">
+    <div id="info-header">
+      <span id="info-title">AI Circular Financing</span>
+      <button id="info-close">&#215;</button>
+    </div>
+    <p>Money in AI doesn't flow in one direction — it <em>circles</em>. Cloud providers invest in AI labs that spend on compute right back to those same providers. Chipmakers fund the buyers of their chips. The same dollar appears multiple times across the ecosystem.</p>
+    <p>Each sphere is a company, sized by market cap. Arrows show real capital flows: investments, GPU purchases, cloud spend commitments, and debt financing.</p>
+  </div>
+
+  <!-- Costco scale toggle (bottom-left) -->
+  <button id="costco-toggle">HIDE SCALE</button>
+
+  <!-- Notes from Skylar panel — visible by default -->
+  <div id="notes-panel">
+    <button id="notes-close">&#215;</button>
+    <div id="notes-title">Notes from Skylar</div>
+    <div id="notes-body">
+      <p>Hi, this is Skylar — ex data scientist, now animator/motion designer.</p>
+      <p>This is a fun personal project to experiment with vibe coding and data visualization. The circular financing within the AI industry pumping up the bubble is concerning, so I had this ironic idea of using AI tools to visualize this bubble in formation.</p>
+      <p>I used <em>Claude Code</em> for building this website and writing scrapers, and the <em>Claude API</em> to parse all text data. Market cap through Yahoo Finance API.</p>
+      <p>This means the parsed data could be false — please hit <em>Report Inaccuracy</em> if you catch Claude hallucinating! Feel free to submit news about new collaborations too.</p>
+      <p>If you have fun ideas or thoughts, reach out: <a href="mailto:skylar.tianyu@gmail.com" class="notes-link">skylar.tianyu@gmail.com</a>. Let's have some fun!</p>
+    </div>
+  </div>
+
+  <!-- Bottom-right buttons -->
+  <button id="notes-btn">NOTES FROM SKYLAR</button>
+  <a id="report-btn" href="mailto:skylar.tianyu@gmail.com?subject=AI%20Circular%20Financing%20-%20Data%20Issue&body=Hi%20Skylar%2C%0A%0AI%20noticed%20a%20potential%20data%20issue%3A%0A%0ACompanies%20involved%3A%0ADescription%3A%0ASource%20(if%20any)%3A%0A" target="_blank" rel="noopener noreferrer">REPORT INACCURACY</a>
+  <a id="submit-news-btn" href="mailto:skylar.tianyu@gmail.com?subject=AI%20Circular%20Financing%20-%20New%20Data%20-%20Company%20A%20to%20Company%20B&body=Company%20A%3A%20%0ACompany%20B%3A%20%0ADirection%20(A%20pays%20B%20or%20B%20pays%20A)%3A%20%0AAmount%20(USD)%3A%20%0ADate%3A%20%0ASource%20URL%3A%20%0ADescription%3A%20" target="_blank" rel="noopener noreferrer">+ SUBMIT NEWS</a>
+
+  <!-- Three.js canvas -->
+  <canvas id="canvas"></canvas>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three":          "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/":  "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

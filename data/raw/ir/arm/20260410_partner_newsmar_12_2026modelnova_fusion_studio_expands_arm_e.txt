@@ -1,0 +1,54 @@
+SOURCE_URL: https://www.prweb.com/releases/modelnova-fusion-studio-expands-arm-ecosystem-support-delivering-end-to-end-edge-ai-development-for-arm-based-silicon-302710872.html
+SCRAPED_AT: 2026-04-10T16:48:06.131621
+COMPANY: arm
+TYPE: ir
+TITLE: Partner NewsMar 12, 2026ModelNova™ Fusion Studio Expands Arm Ecosystem Support, Delivering End-to-End Edge AI Development for Arm-Based Silicon
+DATE: 2026-04-10
+COMPANIES_MENTIONED: arm
+---
+
+Latest release introduces native ExecuTorch support for Arm Ethos-U85 and Ethos-U55 NPUs, Arm SDS Framework integration, Arm Keil MDK toolchain support, and a complete in-tool MLOps workflow — available at modelnova.com.
+NUREMBERG, Germany
+,
+March 12, 2026
+/PRNewswire-PRWeb/ -- Embedded World 2026 -- embedUR systems, a Silicon Valley–based embedded software and Edge AI engineering company, today announced a significant expansion of Arm® ecosystem support within ModelNova™ Fusion Studio, its desktop application for end-to-end Edge AI development. The announcement, made at Embedded World 2026 (Hall 4, Booth 600), introduces Fusion Studio's deep integration with Arm's most widely adopted Edge AI technologies.
+Built for scalable Edge AI development
+"To unlock the full potential of Edge AI, developers need streamlined workflows and production-ready tools," said John Thompson, Senior Director of Edge AI Software at Arm. "embedUR is reducing complexity, accelerating innovation, and supporting teams to move to production more efficiently."
+Post this
+Edge AI development spans a diverse landscape of silicon platforms, software frameworks and toolchains. Developers building on these platforms have historically faced a fragmented workflow — assembling separate model conversion utilities, platform-specific compilers, quantization scripts, and deployment tools before they can bring an AI workload to production.
+Fusion Studio is designed to address this directly. The platform integrates support for Arm Ethos™ NPU architectures, toolchains, and frameworks throughout the development lifecycle — from model training and optimization through firmware build and on-device deployment.
+Arm-native capabilities in Fusion Studio
+The latest release of Fusion Studio introduces several capabilities purpose-built for the Arm Edge AI ecosystem:
+ExecuTorch Support for Arm Ethos-U85 and Ethos-U55: Native support for ExecuTorch-optimized models targeting Arm's Ethos-U85 and Ethos-U55 NPUs, compiled through the Vela toolchain. Developers can train, quantize, and deploy NPU-optimized models directly from the desktop application without managing command-line conversion tools or framework dependencies.
+Ensemble Series Platform Integration: Full agent and model integration with the Alif Semiconductor Ensemble Series development platforms and sensors. Developers can deploy directly to Ensemble Development Kits from within Fusion Studio, with live inference playback and real-time camera capture on target hardware.
+Arm SDS Framework Integration: Integration with Arm's Synchronous Data Stream (SDS) Framework enables dataset capture, playback, and inference workflows directly from Arm-based hardware targets — streamlining the data pipeline from sensor to trained model.
+Arm Keil® MDK Integration: Support for Arm's Keil MDK toolchain, including Fixed Virtual Platform (FVP) simulation and direct Ensemble DevKit deployment, enabling developers to build, test, and iterate without leaving the Fusion Studio environment.
+In-Tool MLOps End-to-End Flow: A complete MLOps pipeline — from dataset capture and annotation, through model training with ExecuTorch and Arm Kleidi™AI libraries integration, to firmware build and direct deployment on Arm-based targets — all executed locally with no cloud compute costs.
+Expanding on Fusion Studio
+The new Arm-native capabilities build on a platform that has been available in beta since 2025. Fusion Studio currently offers a library of over 160 pre-trained and optimized AI models spanning computer vision, audio, and text generation, with 21 industry-specific starter packs designed to accelerate proof-of-concept development. The platform supports deployment to Raspberry Pi 4 and 5 with integrated camera support and real-time inference and runs on PC (CPU/CUDA) and macOS with Apple Silicon host machines.
+Recent beta releases introduced LLM-powered AI Assistance that provides contextual guidance across model selection, dataset evaluation, training configuration, platform optimization, and troubleshooting — along with training checkpoint and continuation support for interrupted workflows.
+Looking ahead
+The ModelNova team from embedUR systems continues to invest in expanding Fusion Studio's capabilities across the Arm ecosystem. Areas of active development include broader virtual platform support for additional Arm reference designs, GPU server offload to accelerate model training times, expanded audio capture and annotation workflows, and the ability to evaluate models directly on host PC and Apple hardware before deploying to target devices. These capabilities are expected to become available through upcoming releases in 2026.
+See it at Embedded World 2026
+embedUR will demonstrate the full Arm-integrated Fusion Studio workflow at Embedded World 2026, taking place March 10–12 at the Nuremberg Messe in Germany. Visit the ModelNova booth at Hall 4, Booth 4-600 to see ExecuTorch model deployment on Arm Ethos-U NPUs, end-to-end development workflows on Ensemble Series hardware, and the complete in-tool MLOps pipeline. Additionally, a Fusion Studio–built model will be running at the Arm booth (Hall 4, Booth 4-504), demonstrating the production-readiness of models developed and deployed through the platform.
+Executive commentary
+"The Arm compute platform is where Edge AI is being built — across industries, across silicon vendors", said John Marconi, VP of Technology and Architecture at embedUR systems. "We designed Fusion Studio to meet developers where they are, with native support for the tools and frameworks the Arm ecosystem already relies on. This release reflects that commitment."
+"To unlock the full potential of edge AI, developers need streamlined workflows and production-ready tools," said John Thompson, Senior Director of Edge AI Software at Arm. "We are laser focused on enabling developer-friendly solutions across the Arm ecosystem to simplify software development and deployment. By advancing more integrated tooling on the Arm compute platform, embedUR is reducing complexity, accelerating innovation, and supporting teams to move from prototype to production more efficiently."
+Availability
+ModelNova Fusion Studio is available for download at modelnova.com. The latest release with full Arm ecosystem integration will be available starting March 13, 2026, coinciding with the opening of Embedded World 2026. The ModelNova model zoo, with over 160 pre-trained Edge AI models, is available at
+modelnova.ai
+.
+About embedUR systems
+embedUR systems is a Silicon Valley–based embedded software engineering company founded in 2005 with approximately 400 engineers. The company operates three core business units — Connectivity, Intelligent Edge, and AI/ML — and has delivered production software for leading semiconductor, consumer electronics, and industrial companies worldwide. Its ModelNova business unit operates an open platform that simplifies Edge AI development by providing pre-trained, optimized models, curated datasets, and deployment blueprints for resource-constrained edge devices. For more information, visit modelnova.ai.
+About ModelNova
+ModelNova, developed and operated by embedUR systems, is a growing ecosystem of pre-trained and edge-optimized AI models, datasets, industry starter packs, and development tools available to the global developer community. ModelNova Fusion Studio is its flagship desktop application, providing a complete end-to-end Edge AI development environment that eliminates cloud costs, reduces toolchain complexity, and accelerates time-to-deployment on production hardware. For more information, visit
+modelnova.ai
+.
+Media Contact
+Sai Rajesh, embedUR systems Inc., 1 510 676 2610,
+[email protected]
+,
+https://embedur.ai
+SOURCE embedUR systems Inc.
+×
+Modal title

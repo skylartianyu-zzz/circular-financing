@@ -1,0 +1,21 @@
+# AI Circular Financing — Python dependencies
+# Install with: pip install -r requirements.txt
+
+# Core scraping
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+feedparser>=6.0.11
+
+# Server
+flask>=3.0.0
+flask-cors>=4.0.0
+
+# Scheduler (weekly scrape)
+schedule>=1.2.0
+
+# LLM extraction
+anthropic>=0.26.0
+
+# Market data (optional — server uses direct Yahoo Finance API, yfinance as fallback)
+yfinance>=0.2.40

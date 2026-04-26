@@ -1,0 +1,16 @@
+SOURCE_URL: https://www.wsj.com/articles/deepseek-us-ai-stocks-nvidia-broadcom-6cdfae81?mod=rss_markets_main
+SCRAPED_AT: 2026-04-10T16:49:59.578789
+COMPANY: _news
+TYPE: news/wsj
+TITLE: DeepSeek Won't Sink U.S. AI Titans
+DATE: Mon, 27 Ja
+MENTIONED_COMPANIES: nvidia, broadcom
+SOURCE: wsj_markets
+COMPANIES_MENTIONED: nvidia, broadcom
+---
+
+HEADLINE: DeepSeek Won't Sink U.S. AI Titans
+
+SUMMARY: Panic fueling the selloff of Nvidia, Broadcom and other tech giants is overblown.
+
+FULL ARTICLE: https://www.wsj.com/articles/deepseek-us-ai-stocks-nvidia-broadcom-6cdfae81?mod=rss_markets_main

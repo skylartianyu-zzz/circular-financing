@@ -1,0 +1,27 @@
+SOURCE_URL: https://group.softbank/en/news/press/20260401_0
+SCRAPED_AT: 2026-04-10T16:49:11.394450
+COMPANY: softbank
+TYPE: ir
+TITLE: IRApr. 1, 2026Execution of Follow-on Investment (First Tranche) in OpenAI
+DATE: 2026-04-10
+COMPANIES_MENTIONED: softbank, openai
+---
+
+Execution of Follow-on Investment (First Tranche) in OpenAI
+April 1, 2026
+SoftBank Group Corp.
+SoftBank Group Corp. (“SBG”) today announced that, on April 1, 2026, it executed the follow-on investment (first tranche) of USD 10.0 billion (JPY 1,588.7 billion
+*1
+) (the “Follow-on Investment”) in OpenAI Group PBC via SoftBank Vision Fund 2, as part of the total USD 30.0 billion follow-on investments previously announced in “
+Follow-on Investments in OpenAI
+” dated February 27, 2026. SBG plans to complete the second and third tranches, each in the amount of USD 10.0 billion, on July 1, 2026 (Japan time) and October 1, 2026 (Japan time), respectively.
+SBG made borrowings of USD 10.0 billion on April 1, 2026, under the bridge facility agreement announced in “
+Execution of Bridge Facility Agreement Primarily for the Follow-on Investments in OpenAI
+” dated March 27, 2026, to procure the funds required for the Follow-on Investment.
+*1 Converted at USD = JPY 158.87
+Releases, announcements, presentations and other information available from this page and elsewhere on this website were prepared based on information available and views held at the time of preparation and speak only as of the respective dates on which they are filed or used by SoftBank Group Corp. or the applicable group company, as the case may be. Such information is subject to change and may become out-of-date. Such information may also contain forward-looking statements which are by their nature subject to various risks and uncertainties that may cause actual results and future developments to differ materially from those expressed or implied by such statements. Please read
+legal notices
+in its entirety prior to viewing any information available on this website.
+Back to the list
+Previous News
+Next News

@@ -1,0 +1,42 @@
+SOURCE_URL: https://www.coreweave.com/case-studies
+SCRAPED_AT: 2026-04-10T16:44:18.926843
+COMPANY: coreweave
+TYPE: ir
+TITLE: Customer storiesSee how leading teams build and scale with CoreWeave
+DATE: 2026-04-10
+COMPANIES_MENTIONED: nvidia, coreweave, mistral, openai
+---
+
+AI model training
+AI inference
+AI Labs
+Mistral AI moves faster, trains smarter
+100% CoreWeave
+Trained on CoreWeave Cloud
+2.5X faster training
+On NVIDIA GB200s
+24/7
+direct-to-expert support
+Watch now
+Read the story
+OpenAI delivers AI Innovation at scale
+CEO Sam Altman shares why he trusts CoreWeave to provide the performance and partnership OpenAI needs to build and launch world-shifting AI models.
+AI Training
+AI Inference
+AI Labs
+IBM Accelerates AI Workloads by up to 80%
+When IBM needed an AI infrastructure partner for their Granite™ models, they knew only CoreWeave could deliver on the scale, speed, and reliability they required.
+AI model training
+AI Inference
+Information technology & services
+How Neuralift AI builds trust with Weave
+Neuralift AI is delivering superpowers to marketing leaders through the power of segmentation analysis and GenAI insights and targeted next steps.
+AI Inference
+AI application development
+Marketing technology
+CoreWeave has given us the freedom to think bigger and move faster. They understand the challenges of scaling breakthrough technologies and have backed us with the kind of support that lets us focus on innovation.
+Naeem Talukdar
+Co-Founder & Chief Executive Officer, Moonvalley
+CoreWeave has helped us build really large-scale computing clusters that led to the creation of some of the models that we’re best known for and helped us deliver these systems to customers at the scale that they need.
+Sam Altman
+Chief Executive Officer, OpenAI

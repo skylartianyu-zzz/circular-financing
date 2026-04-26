@@ -1,0 +1,16 @@
+SOURCE_URL: https://www.wsj.com/articles/tech-media-telecom-roundup-market-talk-28593f8d?mod=rss_Technology
+SCRAPED_AT: 2026-04-10T16:50:00.004921
+COMPANY: _news
+TYPE: news/wsj
+TITLE: Tech, Media & Telecom Roundup: Market Talk
+DATE: Thu, 23 Ja
+MENTIONED_COMPANIES: meta
+SOURCE: wsj_tech
+COMPANIES_MENTIONED: meta
+---
+
+HEADLINE: Tech, Media & Telecom Roundup: Market Talk
+
+SUMMARY: Find insight on Electronic Arts, consumer spending on videogames, Meta and more in the latest Market Talks covering Technology, Media and Telecom.
+
+FULL ARTICLE: https://www.wsj.com/articles/tech-media-telecom-roundup-market-talk-28593f8d?mod=rss_Technology

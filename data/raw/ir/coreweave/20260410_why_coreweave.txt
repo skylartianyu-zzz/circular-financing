@@ -1,0 +1,44 @@
+SOURCE_URL: https://www.coreweave.com/why-coreweave
+SCRAPED_AT: 2026-04-10T16:44:11.524849
+COMPANY: coreweave
+TYPE: ir
+TITLE: Why CoreWeave?
+DATE: 2026-04-10
+COMPANIES_MENTIONED: nvidia, coreweave
+---
+
+‍
+Instant acceleration
+Eliminate provisioning delays and start training rapidly with on-demand access to the latest NVIDIA GPUs
+Data without bottlenecks
+Feed massive datasets into training pipelines at exabyte scale with 99.9% uptime
+Continuous visibility
+Monitor every metric across compute, storage, and networking to optimize faster
+#1 AI Cloud in MLPerf results
+CoreWeave’s record-setting MLPerf results showcase unmatched performance and efficiency, proving why it’s the cloud of choice for the world’s most advanced AI workloads.
+Read the results
+AI Cloud TCO Calculator
+CoreWeave’s TCO calculator reveals the real value of performance—showing how greater efficiency and faster results translate into smarter spending, not just lower costs.
+Calculate your TCO
+AI Cloud: Defining the Essential Cloud for AI
+CoreWeave Cloud is a force multiplier, enabling unparalleled performance and efficiency to empower pioneers to build, train, and scale AI faster than ever before.
+Download whitepaper
+Always-on expertise
+Direct-to-expert support with hands-on onboarding and rapid resolution
+Proactive partnership
+Continuous optimization and active infrastructure management as you scale
+Transparent operations
+Open standards, no hidden fees, and complete visibility into performance and cost
+Mistral AI achieves 2.5x faster training speeds
+For AI labs, speed is critical to survival. If you’re not first to market, you’re playing catch up with the competition. CoreWeave empowered Mistral with the CoreWeave Effect to cut training time in half for their complex open-source reasoning models, helping them get into production at record speeds.
+Watch the video
+Read the case study
+100% CoreWeave
+Trained on CoreWeave Cloud
+2.5X
+Faster training on NVIDIA GB200s
+24/7
+direct-to-expert support
+Built for pioneers, by pioneers.
+Talk to a CoreWeave Cloud expert
+See pricing

@@ -1,0 +1,10 @@
+SOURCE_URL: https://www.linkedin.com/posts/satyanadella_empowering-innovation-the-next-generation-activity-7300641531189698560-c897
+SCRAPED_AT: 2026-04-10T16:41:28.960340
+COMPANY: microsoft
+TYPE: ir
+TITLE: More big updates today for our Phi family of SLMs: Phi-4 multimodal and Phi-4 mini. Can’t wait to see what you build.
+DATE: Wed, 26 Fe
+COMPANIES_MENTIONED: microsoft
+---
+
+<p>The post <a href="https://www.linkedin.com/posts/satyanadella_empowering-innovation-the-next-generation-activity-7300641531189698560-c897">More big updates today for our Phi family of SLMs: Phi-4 multimodal and Phi-4 mini. Can&#8217;t wait to see what you build.</a> appeared first on <a href="https://news.microsoft.com">Stories</a>.</p>

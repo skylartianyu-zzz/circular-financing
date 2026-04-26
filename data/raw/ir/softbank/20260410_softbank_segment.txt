@@ -1,0 +1,30 @@
+SOURCE_URL: https://group.softbank/en/segments/softbank
+SCRAPED_AT: 2026-04-10T16:49:33.582101
+COMPANY: softbank
+TYPE: ir
+TITLE: SoftBank Segment
+DATE: 2026-04-10
+COMPANIES_MENTIONED: softbank
+---
+
+Segments
+SoftBank Segment
+The segment includes the business activities of SoftBank Corp. and its subsidiaries primarily in Japan, such as the provision of mobile services and sale of mobile devices, as well as the provision of broadband, advertising, and commerce services.
+Under its
+Beyond Carrier
+strategy, SoftBank Corp. aims to achieve sustainable growth in its core telecommunications business, while expanding its domains beyond telecommunications through internet services, such as Yahoo! JAPAN and LINE, and the development of businesses that utilize advanced technologies, including AI, IoT, and FinTech, the latter encompassing the cashless payment service PayPay.
+Basic information
+Main businesses
+Consumer business: Provision of mobile services and broadband services to retail customers
+Enterprise business: Provision of mobile communications and solutions services to enterprise customers
+Distribution business: Provision of ICT (Information and Communication Technology) services products to enterprise customers
+Media & EC business: Provision of media-related services, advertising and commerce-related services
+Financial business: Provision of payment and financial services
+Core companies
+SoftBank Corp.
+LY Corporation
+PayPay Corporation
+For more information on SoftBank Corp.’s financial results and business operations, please refer to its website at
+https://www.softbank.jp/en/corp/ir/
+As of February 12, 2026
+In principle, “Co. Ltd.,” “Corporation,” etc., are omitted from the names of companies and organizations in this page.

@@ -1,0 +1,69 @@
+SOURCE_URL: https://news.skhynix.com/sk-hynix-and-sandisk-begin-global-standardization-ofnext-generation-memory-hbf/
+SCRAPED_AT: 2026-04-10T16:46:21.589851
+COMPANY: sk hynix
+TYPE: ir
+TITLE: SK hynix and Sandisk Begin Global Standardization of Next-Generation Memory ‘HBF’
+DATE: 2026-04-10
+COMPANIES_MENTIONED: sk hynix, hynix
+---
+
+Press Release
+SK hynix and Sandisk Begin Global Standardization of Next-Generation Memory ‘HBF’
+February 25, 2026
+Share
+SK hynix and Sandisk form a joint workstream under OCP to start standardization
+New memory layer between HBM and SSD to secure scalability and power efficiency in AI inference infrastructure
+Seoul, February 26, 2026
+– SK hynix Inc. (or “the company”,
+www.skhynix.com
+) and Sandisk Corporation held ‘HBF Spec. Standardization Consortium Kick-Off’ event at Sandisk Headquarters in Milpitas, California on the 25th(local time) announcing global standardization strategy of next-generation memory solution HBF(High Bandwidth Flash) aimed at the AI inference era.
+SK hynix said, “By making HBF an industry standard, together with Sandisk, we will lay the foundation for the entire AI ecosystem to grow together. A dedicated workstream under OCP
+1
+will be launched with Sandisk to begin standardization work.”
+1
+Open Compute Project (OCP):
+A world’s largest open data center technology initiative
+Recently, the AI industry is shifting from training which focuses on creating Large Language Models (LLMs) to inference, which accelerates actual AI services to users.
+Fast and efficient memory is essential as the number of users using AI services increases rapidly. However, the existing memory structure cannot meet the high capacity data processing and power efficiency at the same time in the inference stage and HBF technology is designed to address these limitations.
+HBF technology is a new memory layer between ultra-fast memory, HBM and high-capacity storage device, SSD. HBF technology can fill the gap between HBM’s high performance and SSD’s high capacity and ensure both capacity expansion and power efficiency required for AI inferencing. While HBM handles the high level bandwidth, HBF technology serves as a supporting layer in the architecture.
+In particular, HBF technology is expected to reduce the total cost of ownership (TCO) while increasing the scalability of AI systems. The industry forecasts that the demand of complex memory solutions, including HBF, will pick up around 2030.
+In the AI inference market, the role of a total memory solution company that can provide both HBM and HBF is becoming more important as system level optimization of CPU, GPU, and memory determines the overall competitiveness rather than the performance of a single chip.
+In line with this, SK hynix and Sandisk are proactively pursuing HBF solution’s standardization and commercialization based on their design, packaging and mass production experience in HBM and NAND.
+“The key to AI infrastructure is to go beyond the performance competition of individual technologies and to optimize the entire ecosystem,” said, Ahn Hyun, President and Chief Development Officer. “Through HBF technology standardization the company will establish acooperative system and present an AI-era optimized memory architecture to create new value for customers and partners.”
+About SK hynix Inc.
+SK hynix Inc., headquartered in Korea, is the world’s top-tier semiconductor supplier offering Dynamic Random Access Memory chips (“DRAM”) and flash memory chips (“NAND flash”) for a wide range of distinguished customers globally. The Company’s shares are traded on the Korea Exchange, and the Global Depository shares are listed on the Luxembourg Stock Exchange. Further information about SK hynix is available at
+www.skhynix.com
+,
+news.skhynix.com
+.
+Sandisk, the Sandisk logo and HBF are registered trademarks or trademarks of Sandisk Corporation or its affiliates in the U.S. and/or other countries.
+Media Contact
+SK hynix Inc.
+Global Public Relations
+Technical Leaders
+Minseok Jang
+E-Mail: global_pr@skhynix.com
+Tag
+#HBF
+#SanDisk
+#AI
+Share
+Related Posts
+Business
+SK hynix Begins Supply of 321-layer QLC NAND cSSD, Reinforcing AI PC Storage Leadership
+April 8, 2026
+Business
+[SOD’s Review] GTC 2026: From Models to Infrastructure – How the AI Race Is Shifting and What It Means for SK hynix
+March 27, 2026
+Business
+SK hynix Holds 78th Annual General Meeting, “Pledging to Become a Global Top-Tier Company to Share Differentiated Value and Share Results with Shareholders”
+March 25, 2026
+Business
+SK hynix Reaffirms Partnership With NVIDIA at GTC 2026, Unveiling Latest AI Memory Portfolio
+March 16, 2026
+Press Release
+SK hynix to Showcase AI Memory Leadership at NVIDIA GTC 2026
+March 16, 2026
+Business
+SK hynix Unveils Latest AI Memory Solutions at MWC 2026, Showcasing Its Technological Capabilities as a Full Stack AI Memory Creator
+March 5, 2026

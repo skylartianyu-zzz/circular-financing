@@ -1,0 +1,1676 @@
+[
+  {
+    "company_paying": "amazon",
+    "company_receiving": "amd",
+    "amount_usd": null,
+    "snippet": "AWS launched new instances powered by 5th Gen AMD EPYC CPUs, delivering the highest x86 performance in the AWS cloud.",
+    "confidence": 0.6,
+    "date": "2026-02-03",
+    "source_file": "Tue, 03 _amd_reports_fourth_quarter_and_full_year_2025_financial_resu.txt"
+  },
+  {
+    "company_paying": "meta",
+    "company_receiving": "amd",
+    "amount_usd": null,
+    "snippet": "AMD and Meta announce expanded strategic partnership to deploy 6 gigawatts of AMD GPUs... a definitive multi-year, multi-generation partnership",
+    "confidence": 0.95,
+    "date": "2026-02-24",
+    "source_file": "Tue, 24 _amd_and_meta_announce_expanded_strategic_partnership_to_depl.txt"
+  },
+  {
+    "company_paying": "amd",
+    "company_receiving": "meta",
+    "amount_usd": null,
+    "snippet": "AMD has issued Meta a performance-based warrant for up to 160 million shares of AMD common stock, structured to vest as specific milestones associated with Instinct GPU shipments are achieved",
+    "confidence": 0.9,
+    "date": "2026-02-24",
+    "source_file": "Tue, 24 _amd_and_meta_announce_expanded_strategic_partnership_to_depl.txt"
+  },
+  {
+    "company_paying": "meta",
+    "company_receiving": "amd",
+    "amount_usd": null,
+    "snippet": "Meta has been a close partner over multiple generations, deploying millions of AMD EPYC CPUs and significant deployments of AMD Instinct MI300 and MI350 series GPUs",
+    "confidence": 0.85,
+    "date": "2026-02-24",
+    "source_file": "Tue, 24 _amd_and_meta_announce_expanded_strategic_partnership_to_depl.txt"
+  },
+  {
+    "company_paying": "meta",
+    "company_receiving": "amd",
+    "amount_usd": null,
+    "snippet": "Meta will be a lead customer for 6th Gen AMD EPYC CPUs, codenamed \"Venice,\" and \"Verano,\" a next-generation EPYC processor",
+    "confidence": 0.85,
+    "date": "2026-02-24",
+    "source_file": "Tue, 24 _amd_and_meta_announce_expanded_strategic_partnership_to_depl.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "google",
+    "amount_usd": null,
+    "snippet": "Anthropic expands partnership with Google and Broadcom for multiple gigawatts of next-generation compute",
+    "confidence": 0.6,
+    "date": "unknown",
+    "source_file": "20260410_announcementsfeb_4_2026claude_is_a_space_to_thinkweve_made_a.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "broadcom",
+    "amount_usd": null,
+    "snippet": "Anthropic expands partnership with Google and Broadcom for multiple gigawatts of next-generation compute",
+    "confidence": 0.6,
+    "date": "unknown",
+    "source_file": "20260410_announcementsfeb_4_2026claude_is_a_space_to_thinkweve_made_a.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "google",
+    "amount_usd": null,
+    "snippet": "We have signed a new agreement with Google and Broadcom for multiple gigawatts of next-generation TPU capacity that we expect to come online starting in 2027.",
+    "confidence": 0.9,
+    "date": "2026-04-06",
+    "source_file": "20260410_apr_6_2026announcementsanthropic_expands_partnership_with_go.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "broadcom",
+    "amount_usd": null,
+    "snippet": "We have signed a new agreement with Google and Broadcom for multiple gigawatts of next-generation TPU capacity that we expect to come online starting in 2027.",
+    "confidence": 0.85,
+    "date": "2026-04-06",
+    "source_file": "20260410_apr_6_2026announcementsanthropic_expands_partnership_with_go.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "google",
+    "amount_usd": null,
+    "snippet": "Anthropic expands partnership with Google and Broadcom for multiple gigawatts of next-generation compute",
+    "confidence": 0.6,
+    "date": "unknown",
+    "source_file": "20260410_feb_26_2026announcementsstatement_from_dario_amodei_on_our_d.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "broadcom",
+    "amount_usd": null,
+    "snippet": "Anthropic expands partnership with Google and Broadcom for multiple gigawatts of next-generation compute",
+    "confidence": 0.6,
+    "date": "unknown",
+    "source_file": "20260410_feb_26_2026announcementsstatement_from_dario_amodei_on_our_d.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "google",
+    "amount_usd": null,
+    "snippet": "Anthropic expands partnership with Google and Broadcom for multiple gigawatts of next-generation compute",
+    "confidence": 0.6,
+    "date": "unknown",
+    "source_file": "20260410_mar_10_2026announcementssydney_will_become_anthropics_fourth.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "broadcom",
+    "amount_usd": null,
+    "snippet": "Anthropic expands partnership with Google and Broadcom for multiple gigawatts of next-generation compute",
+    "confidence": 0.6,
+    "date": "unknown",
+    "source_file": "20260410_mar_10_2026announcementssydney_will_become_anthropics_fourth.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "amazon",
+    "amount_usd": null,
+    "snippet": "Claude is the only frontier AI model available on all three leading cloud providers: AWS, Google Cloud, and Microsoft.",
+    "confidence": 0.4,
+    "date": "2026-03-12",
+    "source_file": "20260410_mar_12_2026announcementsanthropic_invests_100_million_into_t.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "google",
+    "amount_usd": null,
+    "snippet": "Claude is the only frontier AI model available on all three leading cloud providers: AWS, Google Cloud, and Microsoft.",
+    "confidence": 0.4,
+    "date": "2026-03-12",
+    "source_file": "20260410_mar_12_2026announcementsanthropic_invests_100_million_into_t.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "microsoft",
+    "amount_usd": null,
+    "snippet": "Claude is the only frontier AI model available on all three leading cloud providers: AWS, Google Cloud, and Microsoft.",
+    "confidence": 0.4,
+    "date": "2026-03-12",
+    "source_file": "20260410_mar_12_2026announcementsanthropic_invests_100_million_into_t.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "google",
+    "amount_usd": null,
+    "snippet": "Anthropic expands partnership with Google and Broadcom for multiple gigawatts of next-generation compute",
+    "confidence": 0.5,
+    "date": "2026-03-12",
+    "source_file": "20260410_mar_12_2026announcementsanthropic_invests_100_million_into_t.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "broadcom",
+    "amount_usd": null,
+    "snippet": "Anthropic expands partnership with Google and Broadcom for multiple gigawatts of next-generation compute",
+    "confidence": 0.5,
+    "date": "2026-03-12",
+    "source_file": "20260410_mar_12_2026announcementsanthropic_invests_100_million_into_t.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "google",
+    "amount_usd": null,
+    "snippet": "Anthropic expands partnership with Google and Broadcom for multiple gigawatts of next-generation compute",
+    "confidence": 0.5,
+    "date": "unknown",
+    "source_file": "20260410_mar_31_2026announcementsaustralian_government_and_anthropic_.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "broadcom",
+    "amount_usd": null,
+    "snippet": "Anthropic expands partnership with Google and Broadcom for multiple gigawatts of next-generation compute",
+    "confidence": 0.5,
+    "date": "unknown",
+    "source_file": "20260410_mar_31_2026announcementsaustralian_government_and_anthropic_.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "google",
+    "amount_usd": null,
+    "snippet": "Anthropic expands partnership with Google and Broadcom for multiple gigawatts of next-generation compute",
+    "confidence": 0.6,
+    "date": "2026-04-06",
+    "source_file": "20260410_skip_to_footer.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "broadcom",
+    "amount_usd": null,
+    "snippet": "Anthropic expands partnership with Google and Broadcom for multiple gigawatts of next-generation compute",
+    "confidence": 0.6,
+    "date": "2026-04-06",
+    "source_file": "20260410_skip_to_footer.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "google",
+    "amount_usd": null,
+    "snippet": "Anthropic expands partnership with Google and Broadcom for multiple gigawatts of next-generation compute",
+    "confidence": 0.6,
+    "date": "2026-04-06",
+    "source_file": "20260410_skip_to_main_content.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "broadcom",
+    "amount_usd": null,
+    "snippet": "Anthropic expands partnership with Google and Broadcom for multiple gigawatts of next-generation compute",
+    "confidence": 0.6,
+    "date": "2026-04-06",
+    "source_file": "20260410_skip_to_main_content.txt"
+  },
+  {
+    "company_paying": "coreweave",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Get full access to NVIDIA GPUs... NVIDIA BlueField DPUs offload networking, security, and storage processing tasks",
+    "confidence": 0.7,
+    "date": "unknown",
+    "source_file": "20260410_bare_metal_servers.txt"
+  },
+  {
+    "company_paying": "coreweave",
+    "company_receiving": "arm",
+    "amount_usd": null,
+    "snippet": "Get full access to NVIDIA GPUs and x86 or Arm CPUs without the performance limitations imposed by virtualization",
+    "confidence": 0.4,
+    "date": "unknown",
+    "source_file": "20260410_bare_metal_servers.txt"
+  },
+  {
+    "company_paying": "mistral",
+    "company_receiving": "coreweave",
+    "amount_usd": null,
+    "snippet": "Mistral AI moves faster, trains smarter \u2014 100% CoreWeave, Trained on CoreWeave Cloud, 2.5X faster training On NVIDIA GB200s",
+    "confidence": 0.9,
+    "date": "unknown",
+    "source_file": "20260410_customer_storiessee_how_leading_teams_build_and_scale_with_c.txt"
+  },
+  {
+    "company_paying": "openai",
+    "company_receiving": "coreweave",
+    "amount_usd": null,
+    "snippet": "CoreWeave has helped us build really large-scale computing clusters that led to the creation of some of the models that we're best known for",
+    "confidence": 0.95,
+    "date": "unknown",
+    "source_file": "20260410_customer_storiessee_how_leading_teams_build_and_scale_with_c.txt"
+  },
+  {
+    "company_paying": "coreweave",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "2.5X faster training On NVIDIA GB200s",
+    "confidence": 0.7,
+    "date": "unknown",
+    "source_file": "20260410_customer_storiessee_how_leading_teams_build_and_scale_with_c.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "coreweave",
+    "amount_usd": null,
+    "snippet": "CoreWeave announces a multi-year agreement with Anthropic to support the development and deployment of Anthropic's Claude family of AI models.",
+    "confidence": 0.85,
+    "date": "unknown",
+    "source_file": "20260410_newsroomlatest_announcements_press_releases_and_company_news.txt"
+  },
+  {
+    "company_paying": "meta",
+    "company_receiving": "coreweave",
+    "amount_usd": null,
+    "snippet": "Meta to leverage CoreWeave's AI cloud platform to scale inference workloads, underscoring the surging demand for large-scale AI compute",
+    "confidence": 0.8,
+    "date": "unknown",
+    "source_file": "20260410_newsroomlatest_announcements_press_releases_and_company_news.txt"
+  },
+  {
+    "company_paying": "openai",
+    "company_receiving": "coreweave",
+    "amount_usd": 22400000000,
+    "snippet": "CoreWeave expands its partnership with OpenAI by up to $6.5B, bringing total deals to ~$22.4B to power next-gen AI training and deployment.",
+    "confidence": 0.9,
+    "date": "unknown",
+    "source_file": "20260410_newsroomlatest_announcements_press_releases_and_company_news.txt"
+  },
+  {
+    "company_paying": "coreweave",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "CoreWeave to Adopt NVIDIA CPU and Storage Platforms and Multiple NVIDIA Generations. Expanded Relationship to Offer CoreWeave Software to Global CSPs",
+    "confidence": 0.7,
+    "date": "unknown",
+    "source_file": "20260410_newsroomlatest_announcements_press_releases_and_company_news.txt"
+  },
+  {
+    "company_paying": "coreweave",
+    "company_receiving": "mistral",
+    "amount_usd": null,
+    "snippet": "CoreWeave deploys NVIDIA GB200 NVL72 systems, giving Cohere, IBM, and Mistral AI access to thousands of Grace Blackwell GPUs to power next-gen AI",
+    "confidence": 0.6,
+    "date": "unknown",
+    "source_file": "20260410_newsroomlatest_announcements_press_releases_and_company_news.txt"
+  },
+  {
+    "company_paying": "blackstone",
+    "company_receiving": "coreweave",
+    "amount_usd": 2300000000,
+    "snippet": "CoreWeave secured a $2.3 billion debt financing facility led by Magnetar Capital and Blackstone, fueling the company's rapid expansion",
+    "confidence": 0.85,
+    "date": "unknown",
+    "source_file": "20260410_newsroomlatest_announcements_press_releases_and_company_news.txt"
+  },
+  {
+    "company_paying": "coreweave",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "equipped with NVIDIA Quantum-2 InfiniBand networking... Leverage NVIDIA BlueField-3 DPUs to offload networking and storage tasks",
+    "confidence": 0.6,
+    "date": "unknown",
+    "source_file": "20260410_nvidia_ada_lovelace.txt"
+  },
+  {
+    "company_paying": "coreweave",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "CoreWeave's non-blocking NVIDIA Quantum-X800 InfiniBand networking... NVIDIA HGX B300 offers 50% more memory per GPU",
+    "confidence": 0.75,
+    "date": "unknown",
+    "source_file": "20260410_nvidia_blackwell.txt"
+  },
+  {
+    "company_paying": "mistral",
+    "company_receiving": "coreweave",
+    "amount_usd": null,
+    "snippet": "Mistral AI achieves 2.5x faster training speeds... CoreWeave empowered Mistral... 100% CoreWeave Trained on CoreWeave Cloud",
+    "confidence": 0.85,
+    "date": "unknown",
+    "source_file": "20260410_why_coreweave.txt"
+  },
+  {
+    "company_paying": "coreweave",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "on-demand access to the latest NVIDIA GPUs... 2.5X Faster training on NVIDIA GB200s",
+    "confidence": 0.7,
+    "date": "unknown",
+    "source_file": "20260410_why_coreweave.txt"
+  },
+  {
+    "company_paying": "google",
+    "company_receiving": "intel",
+    "amount_usd": null,
+    "snippet": "Intel\u00ae Xeon\u00ae processors to continue powering Google Cloud infrastructure across AI, inference and general-purpose workloads",
+    "confidence": 0.85,
+    "date": "2026-04-09",
+    "source_file": "20260410_data_centerapril_9_2026intel_google_deepen_collaboration_to_.txt"
+  },
+  {
+    "company_paying": "google",
+    "company_receiving": "intel",
+    "amount_usd": null,
+    "snippet": "Intel and Google will align across multiple generations of Intel\u00ae Xeon\u00ae processors to improve performance, energy efficiency and total cost of ownership across Google's global infrastructure.",
+    "confidence": 0.8,
+    "date": "2026-04-09",
+    "source_file": "20260410_data_centerapril_9_2026intel_google_deepen_collaboration_to_.txt"
+  },
+  {
+    "company_paying": "google",
+    "company_receiving": "intel",
+    "amount_usd": null,
+    "snippet": "Intel and Google are expanding their co-development of custom ASIC-based IPUs. These programmable accelerators offload networking, storage and security functions from host CPUs",
+    "confidence": 0.7,
+    "date": "2026-04-09",
+    "source_file": "20260410_data_centerapril_9_2026intel_google_deepen_collaboration_to_.txt"
+  },
+  {
+    "company_paying": "lambda labs",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "2 nodes \u00d7 8 NVIDIA HGX B200 = 16 GPUs total",
+    "confidence": 0.6,
+    "date": "2026-01-08",
+    "source_file": "20260410_jax_on_nvidia_gpus_part_2_a_practical_guide_for_ml_engineers.txt"
+  },
+  {
+    "company_paying": "lambda labs",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "we're showcasing how the Superintelligence Cloud is built in the real world, from power and liquid cooling to rack-scale Superclusters engineered for NVIDIA Vera Rubin NVL72",
+    "confidence": 0.7,
+    "date": "2026-04-10",
+    "source_file": "20260410_lambda_at_gtc_2026_an_early_preview.txt"
+  },
+  {
+    "company_paying": "lambda labs",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Live LLM fine-tuning on NVIDIA Blackwell GPUs... running on NVIDIA Blackwell GPUs connected via NVIDIA Quantum-2 InfiniBand",
+    "confidence": 0.7,
+    "date": "2026-04-10",
+    "source_file": "20260410_lambda_at_gtc_2026_an_early_preview.txt"
+  },
+  {
+    "company_paying": "lambda labs",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Lambda is heading to NVIDIA GTC 2026 as a Platinum sponsor.",
+    "confidence": 0.8,
+    "date": "2026-04-10",
+    "source_file": "20260410_lambda_at_gtc_2026_an_early_preview.txt"
+  },
+  {
+    "company_paying": "lambda labs",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Lambda announces NVIDIA Vera CPUs, new Lambda Bare Metal Instances, NVIDIA Photonics, and NVIDIA STX coming to the Superintelligence Cloud.",
+    "confidence": 0.8,
+    "date": "2026-03-16",
+    "source_file": "20260410_lambda_at_nvidia_gtc_2026_building_the_superintelligence_clo.txt"
+  },
+  {
+    "company_paying": "lambda labs",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Lambda is leading one of the largest deployments of NVIDIA Quantum-X InfiniBand Photonics co-packaged optics switches to date, in an AI factory with 10,000+ NVIDIA GB300 GPUs.",
+    "confidence": 0.9,
+    "date": "2026-03-16",
+    "source_file": "20260410_lambda_at_nvidia_gtc_2026_building_the_superintelligence_clo.txt"
+  },
+  {
+    "company_paying": "lambda labs",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Lambda is an early NVIDIA Vera CPU launch partner",
+    "confidence": 0.75,
+    "date": "2026-03-16",
+    "source_file": "20260410_lambda_at_nvidia_gtc_2026_building_the_superintelligence_clo.txt"
+  },
+  {
+    "company_paying": "lambda labs",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Lambda is an early NVIDIA BlueField-4 STX partner\u2026 Lambda is an early NVIDIA STX adopter",
+    "confidence": 0.75,
+    "date": "2026-03-16",
+    "source_file": "20260410_lambda_at_nvidia_gtc_2026_building_the_superintelligence_clo.txt"
+  },
+  {
+    "company_paying": "lambda labs",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Lambda hosts NVIDIA GB300 NVL72 clusters at the scale required for frontier training while preserving deterministic fabric behavior across the full job.",
+    "confidence": 0.8,
+    "date": "2026-03-16",
+    "source_file": "20260410_lambda_at_nvidia_gtc_2026_building_the_superintelligence_clo.txt"
+  },
+  {
+    "company_paying": "lambda labs",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Lambda was among the first AI-native clouds and an early NVIDIA Cloud Partner to announce bare-metal instances on NVIDIA Vera Rubin NVL72, with systems arriving in H2 2026.",
+    "confidence": 0.75,
+    "date": "2026-04-10",
+    "source_file": "20260410_lambda_at_nvidia_gtc_2026_our_thoughts.txt"
+  },
+  {
+    "company_paying": "lambda labs",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Lambda is among the first to deploy NVIDIA Quantum-X InfiniBand Photonics in production, on a 10,000-GPU NVIDIA GB300 NVL72 cluster.",
+    "confidence": 0.8,
+    "date": "2026-04-10",
+    "source_file": "20260410_lambda_at_nvidia_gtc_2026_our_thoughts.txt"
+  },
+  {
+    "company_paying": "lambda labs",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "our participation in the NVIDIA BlueField-4 STX ecosystem places us among a select group focused on deploying and operating systems well adapted to the data challenges",
+    "confidence": 0.6,
+    "date": "2026-04-10",
+    "source_file": "20260410_lambda_at_nvidia_gtc_2026_our_thoughts.txt"
+  },
+  {
+    "company_paying": "lambda labs",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Our NVIDIA Blackwell Ultra submission posted 60,220 tokens/s (Offline) on GPT-OSS 120B using a GB300 compute tray (4-GPU)",
+    "confidence": 0.7,
+    "date": "2026-04-10",
+    "source_file": "20260410_lambdas_mlperf_inference_v60_hardware_leap_software_maturity.txt"
+  },
+  {
+    "company_paying": "lambda labs",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Today, we're announcing the next evolution of our infrastructure: the NVIDIA Vera Rubin platform, which will serve as the core building block for Lambda Superclusters.",
+    "confidence": 0.85,
+    "date": "2026-01-09",
+    "source_file": "20260410_nvidias_vera_rubin_nvl72_coming_to_lambdas_superintelligence.txt"
+  },
+  {
+    "company_paying": "lambda labs",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "training Olmo Hybrid 7B on 512 NVIDIA Blackwell GPUs across 3 trillion tokens",
+    "confidence": 0.55,
+    "date": "2026-03-05",
+    "source_file": "20260410_open_model_open_metrics_how_lambda_and_the_olmo_team_trained.txt"
+  },
+  {
+    "company_paying": "nebius",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Nebius AI Cloud provides the purpose-built infrastructure layer for running agent workloads... NVIDIA HGX B200 systems",
+    "confidence": 0.6,
+    "date": "2026-03-18",
+    "source_file": "20260410_platform_newsdelivering_a_validated_ai_factory_stack_for_age.txt"
+  },
+  {
+    "company_paying": "nebius",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Nebius provides dedicated NVIDIA accelerated computing infrastructure designed for sustained inference",
+    "confidence": 0.6,
+    "date": "2026-03-17",
+    "source_file": "20260410_platform_newsfrom_fragmented_data_to_production_grade_agents.txt"
+  },
+  {
+    "company_paying": "nebius",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Today, we are introducing NVIDIA RTX PRO 6000 Blackwell Server Edition on our global cloud infrastructure \u2014 expanding our GPU lineup",
+    "confidence": 0.82,
+    "date": "2026-03-26",
+    "source_file": "20260410_platform_newsintroducing_nvidia_rtx_pro_6000_blackwell_serve.txt"
+  },
+  {
+    "company_paying": "nebius",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Our submission includes systems built on NVIDIA Blackwell and Blackwell Ultra GPUs \u2014 NVIDIA HGX B200, NVIDIA HGX B300 and the rack-scale NVIDIA GB300 NVL72 system.",
+    "confidence": 0.75,
+    "date": "2026-04-01",
+    "source_file": "20260410_platform_newsmlperf_inference_v60_top_tier_ai_performance_on.txt"
+  },
+  {
+    "company_paying": "nebius",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "We are expanding our GPU lineup with the addition of the NVIDIA RTX PRO 6000 Blackwell Server Edition, bringing a new tier of cost-effective, high-throughput compute to Nebius AI Cloud.",
+    "confidence": 0.75,
+    "date": "2026-03-26",
+    "source_file": "20260410_platform_newsnebius_ai_cloud_aether_35_frictionless_compute_.txt"
+  },
+  {
+    "company_paying": "nebius",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "256 NVIDIA HGX B200 GPUs across 32 nodes; NVIDIA NVLink / NVSwitch for high-bandwidth intra-node communication; NVIDIA Quantum InfiniBand networking",
+    "confidence": 0.7,
+    "date": "2026-03-25",
+    "source_file": "20260410_platform_newsnebius_and_pytorch_partner_to_accelerate_fronti.txt"
+  },
+  {
+    "company_paying": "nebius",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Nebius has integrated NVIDIA OSMO... providing unified, agentic orchestration across the entire physical AI development pipeline. Nebius also offers scalable, high-performance storage, powerful NVIDIA Blackwell and NVIDIA Hopper clusters",
+    "confidence": 0.55,
+    "date": "2026-03-31",
+    "source_file": "20260410_platform_newsnebius_partners_with_positronic_on_physical_ai_.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nscale",
+    "amount_usd": null,
+    "snippet": "Together with Nscale, Microsoft is delivering cutting-edge AI infrastructure for our customers. Nscale is an ideal partner for this mission",
+    "confidence": 0.5,
+    "date": "2025-12-19",
+    "source_file": "20260410_companyallnscale_2025_a_landmark_year_for_ai_infrastructuren.txt"
+  },
+  {
+    "company_paying": "openai",
+    "company_receiving": "nscale",
+    "amount_usd": null,
+    "snippet": "we'd love to bring Stargate to Europe...we think we've found that in Narvik with clean, affordable energy, ideal climate, and great partners in Nscale and Aker.",
+    "confidence": 0.5,
+    "date": "2025-12-19",
+    "source_file": "20260410_companyallnscale_2025_a_landmark_year_for_ai_infrastructuren.txt"
+  },
+  {
+    "company_paying": "openai",
+    "company_receiving": "nscale",
+    "amount_usd": null,
+    "snippet": "Stargate Norway, a landmark partnership with Aker ASA and OpenAI to deliver up to 230 megawatts of capacity powered by renewable hydropower",
+    "confidence": 0.6,
+    "date": "2025-08-14",
+    "source_file": "20260410_companyallstargate_norway_laying_the_foundation_for_aiannoun.txt"
+  },
+  {
+    "company_paying": "nscale",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "The facility will target to deliver 100,000 NVIDIA GPUs making it one of the most significant AI infrastructure projects in Europe",
+    "confidence": 0.7,
+    "date": "2025-08-14",
+    "source_file": "20260410_companyallstargate_norway_laying_the_foundation_for_aiannoun.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nscale",
+    "amount_usd": null,
+    "snippet": "the teams from Microsoft, OpenAI, and others who train frontier models on our clusters",
+    "confidence": 0.45,
+    "date": "2025-12-10",
+    "source_file": "20260410_engineeringallinside_fleet_operationsexplore_how_our_interna.txt"
+  },
+  {
+    "company_paying": "openai",
+    "company_receiving": "nscale",
+    "amount_usd": null,
+    "snippet": "the teams from Microsoft, OpenAI, and others who train frontier models on our clusters",
+    "confidence": 0.45,
+    "date": "2025-12-10",
+    "source_file": "20260410_engineeringallinside_fleet_operationsexplore_how_our_interna.txt"
+  },
+  {
+    "company_paying": "nscale",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "building hand in hand with the people and partners who push this industry forward, from NVIDIA",
+    "confidence": 0.35,
+    "date": "2025-12-10",
+    "source_file": "20260410_engineeringallinside_fleet_operationsexplore_how_our_interna.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "sk hynix",
+    "amount_usd": null,
+    "snippet": "SK hynix's HBM4 is slated to be adopted in NVIDIA's next-generation Rubin platform",
+    "confidence": 0.85,
+    "date": "2026-03-17",
+    "source_file": "20260410_chey_tae_won_chairman_of_sk_group_attends_gtc_2026_for_first.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "sk hynix",
+    "amount_usd": null,
+    "snippet": "discussions on developing and supplying ultra-high-speed HBM to support high-performance GPU computing",
+    "confidence": 0.8,
+    "date": "2026-03-17",
+    "source_file": "20260410_chey_tae_won_chairman_of_sk_group_attends_gtc_2026_for_first.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "sk hynix",
+    "amount_usd": null,
+    "snippet": "SK hynix showcased HBM4, which will be used in the next-generation AI accelerator Vera Rubin",
+    "confidence": 0.82,
+    "date": "2026-03-16",
+    "source_file": "20260410_chey_tae_won_chairman_of_sk_group_attends_gtc_2026_for_first.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "sk hynix",
+    "amount_usd": null,
+    "snippet": "SK hynix displayed a live system featuring its HBM3E deployed on NVIDIA's latest Grace Blackwell (GB300) GPU module",
+    "confidence": 0.78,
+    "date": "2026-03-16",
+    "source_file": "20260410_chey_tae_won_chairman_of_sk_group_attends_gtc_2026_for_first.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "sk hynix",
+    "amount_usd": null,
+    "snippet": "SK hynix products integrated into NVIDIA's major solutions... HBM3E used in the NVIDIA GB300 system and HBM4",
+    "confidence": 0.75,
+    "date": "2026-03-16",
+    "source_file": "20260410_sk_hynix_reaffirms_partnership_with_nvidia_at_gtc_2026_unvei.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "sk hynix",
+    "amount_usd": null,
+    "snippet": "PEB110 E1.S and PE9010 M.2 eSSDs, integrated into NVIDIA's GB200 and GB300 AI GPU systems",
+    "confidence": 0.7,
+    "date": "2026-03-16",
+    "source_file": "20260410_sk_hynix_reaffirms_partnership_with_nvidia_at_gtc_2026_unvei.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "sk hynix",
+    "amount_usd": null,
+    "snippet": "GDDR7 (2GB), which has been adopted as the memory for NVIDIA's GeForce RTX 50 consumer graphics cards",
+    "confidence": 0.75,
+    "date": "2026-03-16",
+    "source_file": "20260410_sk_hynix_reaffirms_partnership_with_nvidia_at_gtc_2026_unvei.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "sk hynix",
+    "amount_usd": null,
+    "snippet": "NVIDIA's upcoming superchip, Vera Rubin 200, was also showcased alongside SK hynix's SOCAMM2 and HBM4",
+    "confidence": 0.65,
+    "date": "2026-03-16",
+    "source_file": "20260410_sk_hynix_reaffirms_partnership_with_nvidia_at_gtc_2026_unvei.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "sk hynix",
+    "amount_usd": null,
+    "snippet": "SK hynix memory solutions are designed to minimize data bottlenecks and maximize performance for both AI training and inference in NVIDIA AI infrastructure",
+    "confidence": 0.55,
+    "date": "2026-03-16",
+    "source_file": "20260410_sk_hynix_to_showcase_ai_memory_leadership_at_nvidia_gtc_2026.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "sk hynix",
+    "amount_usd": null,
+    "snippet": "display the memory configuration mounted on GPU-based AI accelerators...focusing on the actual application of SK hynix's memory products such as HBM4, HBM3E, and SOCAMM2 designed for NVIDIA AI platforms",
+    "confidence": 0.5,
+    "date": "2026-03-16",
+    "source_file": "20260410_sk_hynix_to_showcase_ai_memory_leadership_at_nvidia_gtc_2026.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "sk hynix",
+    "amount_usd": null,
+    "snippet": "showcase a liquid-cooled eSSD developed in collaboration with NVIDIA, along with an NVIDIA DGX Spark, desktop AI supercomputer equipped with SK hynix's LPDDR5X",
+    "confidence": 0.5,
+    "date": "2026-03-16",
+    "source_file": "20260410_sk_hynix_to_showcase_ai_memory_leadership_at_nvidia_gtc_2026.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "sk hynix",
+    "amount_usd": null,
+    "snippet": "NVIDIA's decision to use HBM in its AI accelerators marked the beginning of the two firms' collaboration, with SK hynix now commanding a dominant share of the HBM market",
+    "confidence": 0.85,
+    "date": "unknown",
+    "source_file": "20260410_sods_review_gtc_2026_from_models_to_infrastructure_how_the_a.txt"
+  },
+  {
+    "company_paying": "broadcom",
+    "company_receiving": "sk hynix",
+    "amount_usd": null,
+    "snippet": "Chey also met with the CEOs of five global tech giants, including Broadcom, Microsoft, Meta, and Google, effectively conducting 'AI memory diplomacy'",
+    "confidence": 0.5,
+    "date": "2026-03-27",
+    "source_file": "20260410_sods_review_gtc_2026_from_models_to_infrastructure_how_the_a.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "sk hynix",
+    "amount_usd": null,
+    "snippet": "Chey also met with the CEOs of five global tech giants, including Broadcom, Microsoft, Meta, and Google, effectively conducting 'AI memory diplomacy'",
+    "confidence": 0.5,
+    "date": "2026-03-27",
+    "source_file": "20260410_sods_review_gtc_2026_from_models_to_infrastructure_how_the_a.txt"
+  },
+  {
+    "company_paying": "meta",
+    "company_receiving": "sk hynix",
+    "amount_usd": null,
+    "snippet": "Chey also met with the CEOs of five global tech giants, including Broadcom, Microsoft, Meta, and Google, effectively conducting 'AI memory diplomacy'",
+    "confidence": 0.5,
+    "date": "2026-03-27",
+    "source_file": "20260410_sods_review_gtc_2026_from_models_to_infrastructure_how_the_a.txt"
+  },
+  {
+    "company_paying": "google",
+    "company_receiving": "sk hynix",
+    "amount_usd": null,
+    "snippet": "Chey also met with the CEOs of five global tech giants, including Broadcom, Microsoft, Meta, and Google, effectively conducting 'AI memory diplomacy'",
+    "confidence": 0.5,
+    "date": "2026-03-27",
+    "source_file": "20260410_sods_review_gtc_2026_from_models_to_infrastructure_how_the_a.txt"
+  },
+  {
+    "company_paying": "softbank",
+    "company_receiving": "openai",
+    "amount_usd": 10000000000,
+    "snippet": "it executed the follow-on investment (first tranche) of USD 10.0 billion in OpenAI Group PBC via SoftBank Vision Fund 2",
+    "confidence": 0.99,
+    "date": "2026-04-01",
+    "source_file": "20260410_irapr_1_2026execution_of_follow_on_investment_first_tranche_.txt"
+  },
+  {
+    "company_paying": "softbank",
+    "company_receiving": "openai",
+    "amount_usd": 30000000000,
+    "snippet": "part of the total USD 30.0 billion follow-on investments previously announced in \"Follow-on Investments in OpenAI\"",
+    "confidence": 0.95,
+    "date": "2026-02-27",
+    "source_file": "20260410_irapr_1_2026execution_of_follow_on_investment_first_tranche_.txt"
+  },
+  {
+    "company_paying": "softbank",
+    "company_receiving": "openai",
+    "amount_usd": 30000000000,
+    "snippet": "SBG entered into a definitive agreement with OpenAI Group PBC...to make follow-on investments of USD 30.0 billion via SoftBank Vision Fund 2",
+    "confidence": 0.97,
+    "date": "2026-02-27",
+    "source_file": "20260410_irmar_27_2026execution_of_bridge_facility_agreement_primaril.txt"
+  },
+  {
+    "company_paying": "softbank",
+    "company_receiving": "openai",
+    "amount_usd": null,
+    "snippet": "Execution of Follow-on Investment (First Tranche) in OpenAI",
+    "confidence": 0.92,
+    "date": "2026-04-01",
+    "source_file": "20260410_press_release_list.txt"
+  },
+  {
+    "company_paying": "softbank",
+    "company_receiving": "openai",
+    "amount_usd": null,
+    "snippet": "Execution of Bridge Facility Agreement Primarily for the Follow-on Investments in OpenAI",
+    "confidence": 0.8,
+    "date": "2026-03-27",
+    "source_file": "20260410_press_release_list.txt"
+  },
+  {
+    "company_paying": "softbank",
+    "company_receiving": "openai",
+    "amount_usd": null,
+    "snippet": "Follow-on Investments in OpenAI",
+    "confidence": 0.9,
+    "date": "2026-02-27",
+    "source_file": "20260410_press_release_list.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "sk hynix",
+    "amount_usd": null,
+    "snippet": "Nvidia Supplier SK Hynix Posts Record Profit on AI Boom \u2014 record quarterly and annual results after stronger-than-expected earnings on robust chip demand",
+    "confidence": 0.75,
+    "date": "2025-01-22",
+    "source_file": "Wed, 22 _nvidia_supplier_sk_hynix_posts_record_profit_on_ai_boom.txt"
+  },
+  {
+    "company_paying": "google",
+    "company_receiving": "broadcom",
+    "amount_usd": null,
+    "snippet": "Broadcom and Google LLC have entered into a Long Term Agreement for Broadcom to develop and supply custom Tensor Processing Units (\"TPUs\") for Google's future generations of TPUs",
+    "confidence": 0.95,
+    "date": "2026-04-06",
+    "source_file": "20260406_broadcom_8_k_2026_04_06.txt"
+  },
+  {
+    "company_paying": "google",
+    "company_receiving": "broadcom",
+    "amount_usd": null,
+    "snippet": "a Supply Assurance Agreement for Broadcom to supply networking and other components to be used in Google's next-generation AI racks through up to 2031",
+    "confidence": 0.95,
+    "date": "2026-04-06",
+    "source_file": "20260406_broadcom_8_k_2026_04_06.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "broadcom",
+    "amount_usd": null,
+    "snippet": "Anthropic, beginning in 2027, will access through Broadcom approximately 3.5 gigawatts as part of the multiple gigawatts of next generation TPU-based AI compute capacity committed by Anthropic",
+    "confidence": 0.8,
+    "date": "2026-04-06",
+    "source_file": "20260406_broadcom_8_k_2026_04_06.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "google",
+    "amount_usd": null,
+    "snippet": "Broadcom, Google and Anthropic have expanded their current strategic collaboration under which Anthropic, beginning in 2027, will access through Broadcom approximately 3.5 gigawatts of next generation TPU-based AI compute",
+    "confidence": 0.7,
+    "date": "2026-04-06",
+    "source_file": "20260406_broadcom_8_k_2026_04_06.txt"
+  },
+  {
+    "company_paying": "amazon",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "AWS will be the first cloud provider to bring NVIDIA GH200 Grace Hopper Superchips with new multi-node NVLink technology to the cloud.",
+    "confidence": 0.85,
+    "date": "2023-11-28",
+    "source_file": "AWS and NVIDIA Announce Strategic C.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "amazon",
+    "amount_usd": null,
+    "snippet": "NVIDIA and AWS are collaborating on Project Ceiba...hosted by AWS for NVIDIA's own research and development team...featuring 16,384 NVIDIA GH200 Superchips",
+    "confidence": 0.8,
+    "date": "2023-11-28",
+    "source_file": "AWS and NVIDIA Announce Strategic C.txt"
+  },
+  {
+    "company_paying": "amazon",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "AWS will introduce three additional Amazon EC2 instances: P5e instances, powered by NVIDIA H200 Tensor Core GPUs...G6 and G6e instances, powered by NVIDIA L4 GPUs and NVIDIA L40S GPUs",
+    "confidence": 0.85,
+    "date": "2023-11-28",
+    "source_file": "AWS and NVIDIA Announce Strategic C.txt"
+  },
+  {
+    "company_paying": "amazon",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "AWS will team up with NVIDIA to host NVIDIA DGX Cloud powered by GH200 NVL32 NVLink infrastructure.",
+    "confidence": 0.75,
+    "date": "2023-11-28",
+    "source_file": "AWS and NVIDIA Announce Strategic C.txt"
+  },
+  {
+    "company_paying": "amazon",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "New P5 instances are built on more than a decade of collaboration between AWS and NVIDIA...P5 instances feature eight NVIDIA H100 GPUs",
+    "confidence": 0.85,
+    "date": "2023-03-21",
+    "source_file": "AWS and NVIDIA Collaborate on Next-.txt"
+  },
+  {
+    "company_paying": "anthropic",
+    "company_receiving": "amazon",
+    "amount_usd": null,
+    "snippet": "We are using Amazon EC2 P4 instances extensively today, and we are excited about the upcoming launch of P5 instances.",
+    "confidence": 0.75,
+    "date": "2023-03-21",
+    "source_file": "AWS and NVIDIA Collaborate on Next-.txt"
+  },
+  {
+    "company_paying": "amazon",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "AWS will offer the NVIDIA GB200 Grace Blackwell Superchip and B100 Tensor Core GPUs, extending the companies' longstanding strategic collaboration",
+    "confidence": 0.8,
+    "date": "2024-03-18",
+    "source_file": "AWS and NVIDIA Extend Collaboration.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "amazon",
+    "amount_usd": null,
+    "snippet": "Project Ceiba\u2014an AI supercomputer built exclusively on AWS with DGX Cloud\u2014to feature 20,736 GB200 Superchips capable of processing 414 exaflops for NVIDIA's own AI R&D",
+    "confidence": 0.85,
+    "date": "2024-03-18",
+    "source_file": "AWS and NVIDIA Extend Collaboration.txt"
+  },
+  {
+    "company_paying": "amazon",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "GB200s will also be available on NVIDIA DGX Cloud, an AI platform co-engineered on AWS, that gives enterprise developers dedicated access to the infrastructure",
+    "confidence": 0.7,
+    "date": "2024-03-18",
+    "source_file": "AWS and NVIDIA Extend Collaboration.txt"
+  },
+  {
+    "company_paying": "amazon",
+    "company_receiving": "oracle",
+    "amount_usd": null,
+    "snippet": "Oracle and Amazon Web Services, Inc. (AWS) today announced the launch of Oracle Database@AWS, a new offering that allows customers to access Oracle Autonomous Database...within AWS.",
+    "confidence": 0.4,
+    "date": "2024-09-09",
+    "source_file": "Oracle and Amazon Web Services Anno.txt"
+  },
+  {
+    "company_paying": "oracle",
+    "company_receiving": "amazon",
+    "amount_usd": null,
+    "snippet": "With Oracle Cloud Infrastructure deployed inside of AWS datacenters, we can provide customers with the best possible database and network performance.",
+    "confidence": 0.4,
+    "date": "2024-09-09",
+    "source_file": "Oracle and Amazon Web Services Anno.txt"
+  },
+  {
+    "company_paying": "amazon",
+    "company_receiving": "oracle",
+    "amount_usd": null,
+    "snippet": "Oracle and Amazon Web Services, Inc. (AWS) today announced the general availability of OracleDatabase@AWS. Customers can now run Oracle Exadata Database Service...on OCI within AWS.",
+    "confidence": 0.35,
+    "date": "2025-07-08",
+    "source_file": "Oracle Database@AWS Now Generally A.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Azure's leading cloud AI supercomputing infrastructure, leveraging both state of the art NVIDIA GPUs and NVIDIA InfiniBand networking",
+    "confidence": 0.7,
+    "date": "2024-08-05",
+    "source_file": "Build AI-enabled applications with.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "openai",
+    "amount_usd": null,
+    "snippet": "a direct result of the collaboration of Microsoft and NVIDIA and the breakthrough technology behind OpenAI's ChatGPT",
+    "confidence": 0.5,
+    "date": "2024-08-05",
+    "source_file": "Build AI-enabled applications with.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Microsoft is redefining AI infrastructure with the world's first deployment of NVIDIA GB300 NVL72.",
+    "confidence": 0.8,
+    "date": "2025-10-28",
+    "source_file": "Building the future together Micros.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Microsoft will offer NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs on Azure.",
+    "confidence": 0.8,
+    "date": "2025-10-28",
+    "source_file": "Building the future together Micros.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "By bringing NVIDIA Run:ai to Azure, we're giving enterprises the ability to dynamically allocate, share, and manage GPU resources",
+    "confidence": 0.65,
+    "date": "2025-10-28",
+    "source_file": "Building the future together Micros.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Microsoft is excited to announce the general availability of Azure ND GB200 V6 virtual machine series accelerated by NVIDIA GB200 NVL72 and NVIDIA Quantum InfiniBand networking.",
+    "confidence": 0.85,
+    "date": "2025-03-18",
+    "source_file": "Microsoft and NVIDIA accelerate AI.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Microsoft is set to launch the NVIDIA Blackwell Ultra GPU-based VMs later in 2025.",
+    "confidence": 0.7,
+    "date": "2025-03-18",
+    "source_file": "Microsoft and NVIDIA accelerate AI.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Built with Microsoft's custom infrastructure system and the NVIDIA Blackwell platform, at the datacenter level each blade features two NVIDIA GB200 Grace Blackwell Superchips",
+    "confidence": 0.85,
+    "date": "2025-03-18",
+    "source_file": "Microsoft and NVIDIA accelerate AI.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "mistral",
+    "amount_usd": null,
+    "snippet": "Microsoft is excited to be expanding its model catalog in Azure AI Foundry even further with the addition of Mistral Small 3.1, which is coming soon",
+    "confidence": 0.4,
+    "date": "2025-03-18",
+    "source_file": "Microsoft and NVIDIA accelerate AI.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Microsoft and NVIDIA are bringing the power of the NVIDIA Grace Blackwell 200 (GB200) Superchip to Microsoft Azure.",
+    "confidence": 0.85,
+    "date": "2024-03-18",
+    "source_file": "Microsoft and NVIDIA partnership co.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Microsoft will also deploy an end-to-end AI compute fabric with the recently announced NVIDIA Quantum-X800 InfiniBand networking platform.",
+    "confidence": 0.8,
+    "date": "2024-03-18",
+    "source_file": "Microsoft and NVIDIA partnership co.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "The Azure NC H100 v5 VM series is based on the NVIDIA H100 NVL platform, which offers two classes of VMs, ranging from one to two NVIDIA H100 94GB PCIe Tensor Core GPUs",
+    "confidence": 0.8,
+    "date": "2024-03-18",
+    "source_file": "Microsoft and NVIDIA partnership co.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "mistral",
+    "amount_usd": null,
+    "snippet": "The recently announced partnership with Mistral AI is also a great example of how Microsoft is enabling leading AI innovators with access to Azure's cutting-edge AI infrastructure",
+    "confidence": 0.65,
+    "date": "2024-03-18",
+    "source_file": "Microsoft and NVIDIA partnership co.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Microsoft delivers the first at-scale production cluster with more than 4,600 NVIDIA GB300 NVL72...we scale to hundreds of thousands of Blackwell Ultra GPUs deployed across Microsoft's AI datacenters",
+    "confidence": 0.95,
+    "date": "2025-10-09",
+    "source_file": "Microsoft Azure delivers the first.txt"
+  },
+  {
+    "company_paying": "openai",
+    "company_receiving": "microsoft",
+    "amount_usd": null,
+    "snippet": "providing the supercomputing engine needed for OpenAI to serve multitrillion-parameter models",
+    "confidence": 0.8,
+    "date": "2025-10-09",
+    "source_file": "Microsoft Azure delivers the first.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Microsoft Azure to Adopt NVIDIA Grace Blackwell Superchip to Accelerate Customer and First-Party AI Offerings",
+    "confidence": 0.85,
+    "date": "2024-03-18",
+    "source_file": "Microsoft and NVIDIA Announce Major.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Microsoft will be one of the first organizations to bring the power of NVIDIA Grace Blackwell GB200 and advanced NVIDIA Quantum-X800 InfiniBand networking to Azure",
+    "confidence": 0.85,
+    "date": "2024-03-18",
+    "source_file": "Microsoft and NVIDIA Announce Major.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Microsoft is also announcing the general availability of its Azure NC H100 v5 VM virtual machine based on the NVIDIA H100 NVL platform",
+    "confidence": 0.8,
+    "date": "2024-03-18",
+    "source_file": "Microsoft and NVIDIA Announce Major.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Microsoft Azure today announced the new NDv6 GB300 VM series, delivering the industry's first supercomputing-scale production cluster of NVIDIA GB300 NVL72 systems",
+    "confidence": 0.9,
+    "date": "2025-10-09",
+    "source_file": "Microsoft Azure Unveils World\u2019s Fir.txt"
+  },
+  {
+    "company_paying": "openai",
+    "company_receiving": "microsoft",
+    "amount_usd": null,
+    "snippet": "purpose-built for OpenAI's most demanding AI inference workloads",
+    "confidence": 0.8,
+    "date": "2025-10-09",
+    "source_file": "Microsoft Azure Unveils World\u2019s Fir.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "This supercomputer-scale cluster features over 4,600 NVIDIA Blackwell Ultra GPUs connected via the NVIDIA Quantum-X800 InfiniBand networking platform",
+    "confidence": 0.92,
+    "date": "2025-10-09",
+    "source_file": "Microsoft Azure Unveils World\u2019s Fir.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Azure scales to its goal of deploying hundreds of thousands of NVIDIA Blackwell Ultra GPUs",
+    "confidence": 0.85,
+    "date": "2025-10-09",
+    "source_file": "Microsoft Azure Unveils World\u2019s Fir.txt"
+  },
+  {
+    "company_paying": "oracle",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Oracle today announced a new OCI Zettascale10 computing cluster accelerated by NVIDIA GPUs, designed for high-performance AI inference and training workloads.",
+    "confidence": 0.85,
+    "date": "2025-10-14",
+    "source_file": "NVIDIA and Oracle to Accelerate Ent.txt"
+  },
+  {
+    "company_paying": "oracle",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Solstice system will feature a record-breaking 100,000 NVIDIA Blackwell GPUs...Equinox system to feature 10,000 Blackwell GPUs",
+    "confidence": 0.7,
+    "date": "2025-10-28",
+    "source_file": "NVIDIA and Oracle to Build US Depar.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "digital realty",
+    "amount_usd": null,
+    "snippet": "NVIDIA also announced the build-out of an AI Factory Research Center at Digital Realty in Virginia.",
+    "confidence": 0.7,
+    "date": "2025-10-28",
+    "source_file": "NVIDIA and Partners Build America\u2019s.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "tsmc",
+    "amount_usd": null,
+    "snippet": "Announced TSMC and Synopsys are going into production with NVIDIA cuLitho to accelerate computational lithography",
+    "confidence": 0.4,
+    "date": "2024-05-22",
+    "source_file": "NVIDIA Announces Financial Results-1Q25.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "amazon",
+    "amount_usd": null,
+    "snippet": "Expanded collaborations with AWS, Google Cloud, Microsoft and Oracle to advance generative AI innovation.",
+    "confidence": 0.3,
+    "date": "2024-05-22",
+    "source_file": "NVIDIA Announces Financial Results-1Q25.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "google",
+    "amount_usd": null,
+    "snippet": "Expanded collaborations with AWS, Google Cloud, Microsoft and Oracle to advance generative AI innovation.",
+    "confidence": 0.3,
+    "date": "2024-05-22",
+    "source_file": "NVIDIA Announces Financial Results-1Q25.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "microsoft",
+    "amount_usd": null,
+    "snippet": "Expanded collaborations with AWS, Google Cloud, Microsoft and Oracle to advance generative AI innovation.",
+    "confidence": 0.3,
+    "date": "2024-05-22",
+    "source_file": "NVIDIA Announces Financial Results-1Q25.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "oracle",
+    "amount_usd": null,
+    "snippet": "Expanded collaborations with AWS, Google Cloud, Microsoft and Oracle to advance generative AI innovation.",
+    "confidence": 0.3,
+    "date": "2024-05-22",
+    "source_file": "NVIDIA Announces Financial Results-1Q25.txt"
+  },
+  {
+    "company_paying": "openai",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Unveiled Stargate UAE, a next-generation AI infrastructure cluster in Abu Dhabi, alongside strategic partners G42, OpenAI, Oracle, SoftBank Group and Cisco.",
+    "confidence": 0.3,
+    "date": "2025-04-27",
+    "source_file": "NVIDIA Announces Financial Results-1Q26.txt"
+  },
+  {
+    "company_paying": "oracle",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Unveiled Stargate UAE, a next-generation AI infrastructure cluster in Abu Dhabi, alongside strategic partners G42, OpenAI, Oracle, SoftBank Group and Cisco.",
+    "confidence": 0.3,
+    "date": "2025-04-27",
+    "source_file": "NVIDIA Announces Financial Results-1Q26.txt"
+  },
+  {
+    "company_paying": "softbank",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Unveiled Stargate UAE, a next-generation AI infrastructure cluster in Abu Dhabi, alongside strategic partners G42, OpenAI, Oracle, SoftBank Group and Cisco.",
+    "confidence": 0.3,
+    "date": "2025-04-27",
+    "source_file": "NVIDIA Announces Financial Results-1Q26.txt"
+  },
+  {
+    "company_paying": "google",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Announced joint initiatives with Alphabet and Google to advance agentic AI solutions, robotics and drug discovery.",
+    "confidence": 0.4,
+    "date": "2025-04-27",
+    "source_file": "NVIDIA Announces Financial Results-1Q26.txt"
+  },
+  {
+    "company_paying": "oracle",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Announced integration between NVIDIA accelerated computing and inference software with Oracle's AI infrastructure.",
+    "confidence": 0.4,
+    "date": "2025-04-27",
+    "source_file": "NVIDIA Announces Financial Results-1Q26.txt"
+  },
+  {
+    "company_paying": "amazon",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "NVIDIA Blackwell cloud instances are now available on AWS, Google Cloud, Microsoft Azure and Oracle Cloud Infrastructure.",
+    "confidence": 0.5,
+    "date": "2025-04-27",
+    "source_file": "NVIDIA Announces Financial Results-1Q26.txt"
+  },
+  {
+    "company_paying": "google",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "NVIDIA Blackwell cloud instances are now available on AWS, Google Cloud, Microsoft Azure and Oracle Cloud Infrastructure.",
+    "confidence": 0.5,
+    "date": "2025-04-27",
+    "source_file": "NVIDIA Announces Financial Results-1Q26.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "NVIDIA Blackwell cloud instances are now available on AWS, Google Cloud, Microsoft Azure and Oracle Cloud Infrastructure.",
+    "confidence": 0.5,
+    "date": "2025-04-27",
+    "source_file": "NVIDIA Announces Financial Results-1Q26.txt"
+  },
+  {
+    "company_paying": "oracle",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "NVIDIA Blackwell cloud instances are now available on AWS, Google Cloud, Microsoft Azure and Oracle Cloud Infrastructure.",
+    "confidence": 0.5,
+    "date": "2025-04-27",
+    "source_file": "NVIDIA Announces Financial Results-1Q26.txt"
+  },
+  {
+    "company_paying": "coreweave",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "H200 GPU-powered systems are now available on CoreWeave, the first cloud service provider to announce general availability",
+    "confidence": 0.65,
+    "date": "2024-08-28",
+    "source_file": "NVIDIA Announces Financial Results-2Q25.txt"
+  },
+  {
+    "company_paying": "coreweave",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "availability of NVIDIA Hopper H200-powered instances in several cloud services, including AWS, CoreWeave and Microsoft Azure",
+    "confidence": 0.6,
+    "date": "2024-11-20",
+    "source_file": "NVIDIA Announces Financial Results-3Q25.txt"
+  },
+  {
+    "company_paying": "amazon",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "availability of NVIDIA Hopper H200-powered instances in several cloud services, including AWS, CoreWeave and Microsoft Azure",
+    "confidence": 0.6,
+    "date": "2024-11-20",
+    "source_file": "NVIDIA Announces Financial Results-3Q25.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "availability of NVIDIA Hopper H200-powered instances in several cloud services, including AWS, CoreWeave and Microsoft Azure",
+    "confidence": 0.6,
+    "date": "2024-11-20",
+    "source_file": "NVIDIA Announces Financial Results-3Q25.txt"
+  },
+  {
+    "company_paying": "google",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Google Cloud and Oracle Cloud Infrastructure coming soon",
+    "confidence": 0.5,
+    "date": "2024-11-20",
+    "source_file": "NVIDIA Announces Financial Results-3Q25.txt"
+  },
+  {
+    "company_paying": "oracle",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Google Cloud and Oracle Cloud Infrastructure coming soon",
+    "confidence": 0.5,
+    "date": "2024-11-20",
+    "source_file": "NVIDIA Announces Financial Results-3Q25.txt"
+  },
+  {
+    "company_paying": "softbank",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "SoftBank Corp. is building Japan's most powerful AI supercomputer with the NVIDIA Blackwell platform",
+    "confidence": 0.7,
+    "date": "2024-11-20",
+    "source_file": "NVIDIA Announces Financial Results-3Q25.txt"
+  },
+  {
+    "company_paying": "xai",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Accelerated xAI's Colossus supercomputer cluster, using 100,000 NVIDIA Hopper GPUs, with the NVIDIA Spectrum-X Ethernet networking platform",
+    "confidence": 0.75,
+    "date": "2024-11-20",
+    "source_file": "NVIDIA Announces Financial Results-3Q25.txt"
+  },
+  {
+    "company_paying": "amazon",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "cloud service providers AWS, CoreWeave, Google Cloud Platform (GCP), Microsoft Azure and Oracle Cloud Infrastructure (OCI) are bringing NVIDIA GB200 systems to cloud regions",
+    "confidence": 0.8,
+    "date": "2025-02-26",
+    "source_file": "NVIDIA Announces Financial Results-4Q25.txt"
+  },
+  {
+    "company_paying": "coreweave",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "cloud service providers AWS, CoreWeave, Google Cloud Platform (GCP), Microsoft Azure and Oracle Cloud Infrastructure (OCI) are bringing NVIDIA GB200 systems to cloud regions",
+    "confidence": 0.8,
+    "date": "2025-02-26",
+    "source_file": "NVIDIA Announces Financial Results-4Q25.txt"
+  },
+  {
+    "company_paying": "google",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "cloud service providers AWS, CoreWeave, Google Cloud Platform (GCP), Microsoft Azure and Oracle Cloud Infrastructure (OCI) are bringing NVIDIA GB200 systems to cloud regions",
+    "confidence": 0.8,
+    "date": "2025-02-26",
+    "source_file": "NVIDIA Announces Financial Results-4Q25.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "cloud service providers AWS, CoreWeave, Google Cloud Platform (GCP), Microsoft Azure and Oracle Cloud Infrastructure (OCI) are bringing NVIDIA GB200 systems to cloud regions",
+    "confidence": 0.8,
+    "date": "2025-02-26",
+    "source_file": "NVIDIA Announces Financial Results-4Q25.txt"
+  },
+  {
+    "company_paying": "oracle",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "cloud service providers AWS, CoreWeave, Google Cloud Platform (GCP), Microsoft Azure and Oracle Cloud Infrastructure (OCI) are bringing NVIDIA GB200 systems to cloud regions",
+    "confidence": 0.8,
+    "date": "2025-02-26",
+    "source_file": "NVIDIA Announces Financial Results-4Q25.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "amazon",
+    "amount_usd": null,
+    "snippet": "Partnered with AWS to make the NVIDIA DGX Cloud AI computing platform and NVIDIA NIM microservices available through AWS Marketplace.",
+    "confidence": 0.5,
+    "date": "2025-02-26",
+    "source_file": "NVIDIA Announces Financial Results-4Q25.txt"
+  },
+  {
+    "company_paying": "softbank",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "NVIDIA will serve as a key technology partner for the $500 billion Stargate Project.",
+    "confidence": 0.6,
+    "date": "2025-02-26",
+    "source_file": "NVIDIA Announces Financial Results-4Q25.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "NVIDIA today announced that it is integrating its NVIDIA AI Enterprise software into Microsoft's Azure Machine Learning to help enterprises accelerate their AI initiatives.",
+    "confidence": 0.5,
+    "date": "2023-05-23",
+    "source_file": "NVIDIA Collaborates With Microsoft.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Microsoft Azure ND H100 v5 VMs using NVIDIA H100 Tensor Core GPUs and NVIDIA Quantum-2 InfiniBand networking",
+    "confidence": 0.85,
+    "date": "2023-08-07",
+    "source_file": "NVIDIA H100 Tensor Core GPU Used on.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "NVIDIA today announced a multi-year collaboration with Microsoft to build one of the most powerful AI supercomputers in the world, powered by Microsoft Azure's advanced supercomputing infrastructure combined with NVIDIA GPUs",
+    "confidence": 0.85,
+    "date": "2022-11-16",
+    "source_file": "NVIDIA Teams With Microsoft to Buil.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "adding tens of thousands of NVIDIA A100 and H100 GPUs, NVIDIA Quantum-2 400Gb/s InfiniBand networking and the NVIDIA AI Enterprise software suite to its platform",
+    "confidence": 0.85,
+    "date": "2022-11-16",
+    "source_file": "NVIDIA Teams With Microsoft to Buil.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "openai",
+    "amount_usd": 100000000000,
+    "snippet": "NVIDIA intends to invest up to $100 billion in OpenAI progressively as each gigawatt is deployed.",
+    "confidence": 0.9,
+    "date": "2025-09-22",
+    "source_file": "OpenAI and NVIDIA Announce Strategi.txt"
+  },
+  {
+    "company_paying": "openai",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "OpenAI will work with NVIDIA as a preferred strategic compute and networking partner for its AI factory growth plans.",
+    "confidence": 0.8,
+    "date": "2025-09-22",
+    "source_file": "OpenAI and NVIDIA Announce Strategi.txt"
+  },
+  {
+    "company_paying": "openai",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "strategic partnership to deploy at least 10 gigawatts of NVIDIA systems for OpenAI's next-generation AI infrastructure",
+    "confidence": 0.85,
+    "date": "2025-09-22",
+    "source_file": "OpenAI and NVIDIA Announce Strategi.txt"
+  },
+  {
+    "company_paying": "oracle",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "OCI is adding tens of thousands more NVIDIA GPUs, including the A100 and upcoming H100, to its capacity.",
+    "confidence": 0.85,
+    "date": "2022-10-18",
+    "source_file": "Oracle and NVIDIA Partner to Speed.txt"
+  },
+  {
+    "company_paying": "oracle",
+    "company_receiving": "microsoft",
+    "amount_usd": null,
+    "snippet": "Oracle will operate and manage these OCI services directly within Microsoft's datacenters globally, beginning with regions in North America and Europe.",
+    "confidence": 0.55,
+    "date": "2023-09-14",
+    "source_file": "Microsoft and Oracle Expand Partner.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "oracle",
+    "amount_usd": null,
+    "snippet": "Oracle Database@Azure, which gives customers direct access to Oracle database services running on Oracle Cloud Infrastructure (OCI) and deployed in Microsoft Azure datacenters.",
+    "confidence": 0.45,
+    "date": "2023-09-14",
+    "source_file": "Microsoft and Oracle Expand Partner.txt"
+  },
+  {
+    "company_paying": "nvidia",
+    "company_receiving": "oracle",
+    "amount_usd": null,
+    "snippet": "NVIDIA has selected OCI as the first hyperscale cloud provider to offer NVIDIA DGX Cloud, an AI supercomputing service, at massive scale.",
+    "confidence": 0.75,
+    "date": "2023-03-21",
+    "source_file": "NVIDIA Chooses Oracle Cloud Infrast.txt"
+  },
+  {
+    "company_paying": "oracle",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Oracle is adding NVIDIA BlueField-3 DPUs to its networking stack.",
+    "confidence": 0.7,
+    "date": "2023-03-21",
+    "source_file": "NVIDIA Chooses Oracle Cloud Infrast.txt"
+  },
+  {
+    "company_paying": "openai",
+    "company_receiving": "oracle",
+    "amount_usd": null,
+    "snippet": "OpenAI Selects Oracle Cloud Infrastructure to Extend Microsoft Azure AI Platform",
+    "confidence": 0.85,
+    "date": "2024-06-11",
+    "source_file": "OpenAI Selects Oracle Cloud Infrast.txt"
+  },
+  {
+    "company_paying": "openai",
+    "company_receiving": "microsoft",
+    "amount_usd": null,
+    "snippet": "Oracle, Microsoft, and OpenAI are partnering to extend the Microsoft Azure AI platform to Oracle Cloud Infrastructure to provide additional capacity for OpenAI.",
+    "confidence": 0.6,
+    "date": "2024-06-11",
+    "source_file": "OpenAI Selects Oracle Cloud Infrast.txt"
+  },
+  {
+    "company_paying": "oracle",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "OCI Supercluster can scale up to 64k NVIDIA Blackwell GPUs or GB200 Grace Blackwell Superchips",
+    "confidence": 0.7,
+    "date": "2024-06-11",
+    "source_file": "OpenAI Selects Oracle Cloud Infrast.txt"
+  },
+  {
+    "company_paying": "xai",
+    "company_receiving": "oracle",
+    "amount_usd": null,
+    "snippet": "xAI, and others use OCI Supercluster to train and inference next-generation AI models.",
+    "confidence": 0.75,
+    "date": "2024-06-11",
+    "source_file": "OpenAI Selects Oracle Cloud Infrast.txt"
+  },
+  {
+    "company_paying": "oracle",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Oracle is the first public cloud provider to support the NVIDIA HGX-2 platform on Oracle Cloud Infrastructure",
+    "confidence": 0.65,
+    "date": "2018-10-10",
+    "source_file": "Oracle and NVIDIA Bring the Power o.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "oracle",
+    "amount_usd": null,
+    "snippet": "Oracle Database@Azure delivers the high performance of Oracle Exadata natively within Azure...new partner program will enable Microsoft and Oracle partners to resell Oracle Database@Azure",
+    "confidence": 0.55,
+    "date": "2025-10-14",
+    "source_file": "Oracle Database@Azure Powers Cloud.txt"
+  },
+  {
+    "company_paying": "oracle",
+    "company_receiving": "nvidia",
+    "amount_usd": null,
+    "snippet": "Oracle today announced that NVIDIA AI Enterprise...will be available on Oracle Cloud Infrastructure (OCI).",
+    "confidence": 0.7,
+    "date": "2025-03-18",
+    "source_file": "Oracle Expands Distributed Cloud Ca.txt"
+  },
+  {
+    "company_paying": "amazon",
+    "company_receiving": "oracle",
+    "amount_usd": null,
+    "snippet": "Oracle Database@AWS is a new offering that allows customers to access Oracle Autonomous Database on dedicated infrastructure and Oracle Exadata Database Service within AWS.",
+    "confidence": 0.45,
+    "date": "2024-09-11",
+    "source_file": "Oracle Expands Multicloud Capabilit.txt"
+  },
+  {
+    "company_paying": "microsoft",
+    "company_receiving": "oracle",
+    "amount_usd": null,
+    "snippet": "Oracle now operates and manages Oracle Exadata Database Service, Oracle Autonomous Database...running on OCI in six Microsoft Azure regions.",
+    "confidence": 0.45,
+    "date": "2024-09-11",
+    "source_file": "Oracle Expands Multicloud Capabilit.txt"
+  },
+  {
+    "company_paying": "google",
+    "company_receiving": "oracle",
+    "amount_usd": null,
+    "snippet": "Oracle Database@Google Cloud is now generally available in four Google Cloud regions across the United States and Europe.",
+    "confidence": 0.45,
+    "date": "2024-09-11",
+    "source_file": "Oracle Expands Multicloud Capabilit.txt"
+  }
+]

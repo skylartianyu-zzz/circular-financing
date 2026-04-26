@@ -1,0 +1,96 @@
+SOURCE_URL: https://newsroom.intel.com/tech101/how-a-semiconductor-factory-works
+SCRAPED_AT: 2026-04-10T16:43:33.009742
+COMPANY: intel
+TYPE: ir
+TITLE: How a Semiconductor Factory WorksDiscover how semiconductors come to life in some of the largest, most complex factories in the world.June 9, 2023
+DATE: 2026-04-10
+COMPANIES_MENTIONED: intel
+---
+
+Discover how semiconductors come to life in some of the largest, most complex factories in the world.
+Share
+In this article:
+What does it take to build a fab?
+An Intel semiconductor factory, or “fab,” is a manufacturing marvel. Every hour, every day, the 70-foot-tall structure produces thousands of computer chips, the most complex products on Earth and each not much bigger than a fingernail.
+A typical fab includes 1,200 multimillion-dollar tools and 1,500 pieces of utility equipment. It costs about $10 billion and takes three to five years and 6,000 construction workers to complete. Three of the fab’s four levels support the clean room, the home to chip production.
+An inside look at the four levels of an Intel fab
+First level: Interstitial and fan deck
+The fan deck houses systems that keep the air in the clean room particle-free and precisely maintained at the right temperature and humidity for production.
+Second level: Clean room level
+A clean room is made up of more than 1,200 factory tools that take pizza-size silicon wafers and eventually turn them into hundreds of computer chips. Clean room workers wear bunny suits to keep lint, hair and skin flakes off the wafers.
+Fun fact:
+Clean rooms are usually lit with yellow lights. They are necessary in photolithography to prevent unwanted exposure of photoresist to light of shorter wavelengths.
+Third level: Clean sub fab level
+The clean sub fab contains thousands of pumps, transformers, power cabinets and other systems that support the clean room.
+Large pipes called “laterals” carry gases, liquids, waste and exhaust to and from production tools. Workers don’t wear bunny suits here, but they do wear hard hats, safety glasses, gloves and shoe covers.
+Fourth level: Utility level
+Electrical panels that support the fab are located here, along with the “mains” — large utility pipes and  ductwork that feed up to the lateral pipes in the clean sub fab. Chiller and compressor systems also are placed here. Workers who monitor the equipment on this level wear street clothes, hard hats and safety glasses.
+What does it take to build a single Intel factory?
+The heaviest cargo is the
+50,00
+0
+kilogram chiller. That is the equivalent of
+12
+average-size male African elephants.
+600,000
+cubic meters of concrete are poured,
+plus
+75,000
+tons of steel reinforcement. That
+is
+2 time
+s more than what was used to build
+the Burj Khalifa in Dubai
+More than
+1 million
+cubic meters of soil and
+rock are removed. That is the equivalent of
+400
+Olympic-size swimming pools.
+35,000
+tons of structural steel will be
+used. That is
+5
+times the weight of the
+Eiffel Tower.
+About
+6,000
+construction workers contribute
+their expertise.
+9
+million meters of cable is installed. That
+is a distance equal to
+214
+full marathons.
+Where are Intel’s fabs?
+Intel is upgrading or expanding new fabs in Oregon, Israel, Arizona, New Mexico and Ireland. New fabs are under construction in Ohio and planned for Germany.
+Summary
+Semiconductor factories, or “fabs,” produce some of the most complex products on Earth.
+Fabs have four levels – the interstitial and fan deck, the clean room level, the clean sub fab level and the utility level – each with its own unique functions to bring semiconductors to life.
+Intel has fabs across the globe. And the company is growing its manufacturing footprint in the United States and European Union.
+Download this
+Tech 101
+Ready to discover more?
+The Intel Tech 101 series mixes visuals and descriptions to break down complex subjects and demystify the technology we use every day.
+» Read more
+Manufacturing
+Tech 101
+Download all media
+Copy text from article
+Related Posts
+Corporate
+Intel Announces 2026 EPIC Supplier Award Recipients
+Annual program recognizes suppliers that exemplify Intel’s standard of excellence.
+March 19, 2026
+Artificial Intelligence
+Argonne National Laboratory Celebrates Aurora Exascale Computer
+Intel, HPE and DOE leaders and researchers gather to celebrate the collaboration, which is already revolutionizing how scientists use artificial intelligence and simulations.
+July 18, 2025
+Data Center
+From Circuits to Scale: Intel’s Path to Exascale
+As the Aurora Supercomputer reaches its ceremonial opening, three of Intel's team members reflect on the unique scope and challenges of the project.
+July 15, 2025
+Intel Foundry
+How the Science of Burning Buildings Paves the Way to Advances in AI
+Behind the Builders: Rajiv Mongia and Intel’s thermal team are pushing boundaries to keep the heat off Moore’s Law and big AI chips that are getting bigger and more powerful.
+May 27, 2025

@@ -1,0 +1,11 @@
+SOURCE_URL: https://news.microsoft.com/2025/03/17/microsoft-responds-to-trc-capitals-mini-tender-offer/
+SCRAPED_AT: 2026-04-10T16:41:28.053782
+COMPANY: microsoft
+TYPE: ir
+TITLE: Microsoft responds to TRC Capital’s “mini-tender” offer
+DATE: Mon, 17 Ma
+COMPANIES_MENTIONED: microsoft
+---
+
+<p>REDMOND, Wash. — March 17, 2025 — Microsoft Corp. has received notice of an unsolicited “mini-tender” offer by TRC Capital Investment Corporation (TRC) dated Feb.21, 2025, to purchase up to 300,000 shares of Microsoft’s common stock at a price of $391.00 per share in cash. The offer represents less than 0.01% of Microsoft’s outstanding common <span aria-label="ellipsis">[…]</span></p>
+<p>The post <a href="https://news.microsoft.com/2025/03/17/microsoft-responds-to-trc-capitals-mini-tender-offer/">Microsoft responds to TRC Capital’s “mini-tender” offer</a> appeared first on <a href="https://news.microsoft.com">Stories</a>.</p>

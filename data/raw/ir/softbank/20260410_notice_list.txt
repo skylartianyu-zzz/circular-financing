@@ -1,0 +1,70 @@
+SOURCE_URL: https://group.softbank/en/news/info
+SCRAPED_AT: 2026-04-10T16:49:25.790336
+COMPANY: softbank
+TYPE: ir
+TITLE: Notice List
+DATE: 2026-04-10
+COMPANIES_MENTIONED: softbank
+---
+
+News
+Notices
+Year
+2026
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+2015
+2014
+2013
+2012
+2011
+2010
+2006
+All
+Corporate
+IR
+Sustainability
+Warning
+Others
+2026
+IR
+Apr. 2, 2026
+Live Webcasts − Earnings Results Briefing for FY2025
+Corporate
+Mar. 21, 2026
+Live Webcasts − Groundbreaking Ceremony at the PORTS Technology Campus
+Sustainability
+Feb. 19, 2026
+SoftBank Group Selected for Fifth Consecutive Year as Sustainability Yearbook Member in S&P Global Sustainability Assessment
+IR
+Feb. 12, 2026
+[Archived video] Earnings Results Briefing for Q3 FY2025
+IR
+Feb. 12, 2026
+SoftBank Group Q3 FY2025 Earnings Highlights / CFO Yoshimitsu Goto
+IR
+Feb. 12, 2026
+Earnings Results Briefing for Q3 FY2025（Consolidated Financial Report）
+IR
+Jan. 6, 2026
+Live Webcasts − Earnings Results Briefing for Q3 FY2025
+Releases, announcements, presentations and other information available from this page and elsewhere
+                    on this website were prepared based on information available and views held at the time of
+                    preparation and speak only as of the respective dates on which they are filed or used by SoftBank
+                    Group Corp. or the applicable group company, as the case may be. Such information is subject to
+                    change and may become out-of-date. Such information may also contain forward-looking statements
+                    which are by their nature subject to various risks and uncertainties that may cause actual results
+                    and future developments to differ materially from those expressed or implied by such statements.
+                    Please read
+legal notices
+in its entirety prior to viewing any
+                    information available on this website.

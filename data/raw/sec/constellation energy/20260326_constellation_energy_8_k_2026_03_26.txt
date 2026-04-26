@@ -1,0 +1,36 @@
+SOURCE_URL: https://www.sec.gov/Archives/edgar/data/1868275/000186827526000041/ceg-20260323.htm
+SCRAPED_AT: 2026-04-10T16:41:18.434554
+COMPANY: constellation energy
+TYPE: sec
+TITLE: CONSTELLATION ENERGY 8-K 2026-03-26
+DATE: 2026-03-26
+FILING_TYPE: 8-K
+ACCESSION: 0001868275-26-000041
+COMPANIES_MENTIONED: constellation energy, arm
+---
+
+ceg-20260323
+Pennsylvania
+1310 Point Street
+Baltimore
+Maryland
+21231-3380
+(833)
+883-0162
+☐
+0001868275
+False
+0001868275
+2026-03-23
+2026-03-23
+Section 5 – Corporate Governance and Management
+Item 5.02(b). Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers.
+On March 23, 2026, Alan Armstrong notified the Board of Directors (the “Board”) of Constellation Energy Corporation (the “Company”) of his resignation from the Board. His resignation is effective March 23, 2026.
+Section 9 - Financial Statements and Exhibits
+Item 9.01.  Financial Statements and Exhibits
+(d)
+Exhibits.
+SIGNATURE
+Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned hereunto duly authorized.
+March 26, 2026
+EXHIBIT INDEX

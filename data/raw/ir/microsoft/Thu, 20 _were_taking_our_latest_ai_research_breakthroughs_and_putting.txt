@@ -1,0 +1,10 @@
+SOURCE_URL: https://www.linkedin.com/posts/satyanadella_introducing-azure-ai-foundry-labs-a-hub-activity-7298071158258614273-TIiL
+SCRAPED_AT: 2026-04-10T16:41:30.969207
+COMPANY: microsoft
+TYPE: ir
+TITLE: We’re taking our latest AI research breakthroughs and putting them in the hands of devs everywhere, with Azure AI Foundry Labs.
+DATE: Thu, 20 Fe
+COMPANIES_MENTIONED: microsoft
+---
+
+<p>The post <a href="https://www.linkedin.com/posts/satyanadella_introducing-azure-ai-foundry-labs-a-hub-activity-7298071158258614273-TIiL">We’re taking our latest AI research breakthroughs and putting them in the hands of devs everywhere, with Azure AI Foundry Labs.</a> appeared first on <a href="https://news.microsoft.com">Stories</a>.</p>

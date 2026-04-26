@@ -1,0 +1,56 @@
+SOURCE_URL: https://group.softbank/en/news/press/20260321
+SCRAPED_AT: 2026-04-10T16:49:18.108459
+COMPANY: softbank
+TYPE: ir
+TITLE: OthersMar. 21, 2026Launch of the “Portsmouth Consortium” under the U.S.-Japan Strategic Trade and Investment Agreement
+DATE: 2026-04-10
+COMPANIES_MENTIONED: 
+---
+
+Launch of the “Portsmouth Consortium” under the U.S.-Japan Strategic Trade and Investment Agreement
+March 21, 2026
+(Ohio: March 20, 2026)
+Portsmouth Consortium
+Leading Japanese and U.S. companies – including major suppliers and financial institutions – today announced the launch of the “Portsmouth Consortium” (the “Consortium”) with the aim of participating in the large-scale power generation and AI infrastructure development project at the Department of Energy Portsmouth Site in Piketon, Ohio, under the U.S.-Japan Strategic Trade and Investment Agreement.
+Through the participation of Japanese and U.S. companies in the 9.2 GW Portsmouth Powered Land Project, the largest natural gas generation projects in the world announced by the U.S. government on February 17, the Consortium will seek to maximize business opportunities.
+Companies and Financial Institutions Expressing Intent to Participate
+(Listed in alphabetical order)
+The following 21 companies have expressed their intention to participate.
+<Japan>
+Fujikura Ltd.
+Hitachi, Ltd.
+Mitsubishi Electric Corporation
+Mizuho Bank, Ltd.
+MUFG Bank, Ltd.
+Murata Manufacturing Co., Ltd.
+Panasonic Holdings Corporation
+SoftBank Group Corp.
+Sumitomo Electric Industries, Ltd.
+Sumitomo Mitsui Banking Corporation
+TDK Corporation
+Toshiba Corporation
+<United States>
+Bechtel Global Corporation
+Carrier Global Corporation
+Citi
+GE Vernova, Inc.
+Goldman Sachs
+J.P. Morgan
+Kiewit Corporation
+Kinder Morgan, Inc.
+Morgan Stanley
+Overview of the Consortium
+Name
+Portsmouth Consortium
+Launch Date
+March 21, 2026
+Purpose
+To participate in the large-scale power generation and AI infrastructure construction project in Portsmouth, designated under the U.S.-Japan Strategic Trade and Investment Agreement, and to maximize business opportunities.
+Secretariat
+SoftBank Group Corp.
+Releases, announcements, presentations and other information available from this page and elsewhere on this website were prepared based on information available and views held at the time of preparation and speak only as of the respective dates on which they are filed or used by SoftBank Group Corp. or the applicable group company, as the case may be. Such information is subject to change and may become out-of-date. Such information may also contain forward-looking statements which are by their nature subject to various risks and uncertainties that may cause actual results and future developments to differ materially from those expressed or implied by such statements. Please read
+legal notices
+in its entirety prior to viewing any information available on this website.
+Back to the list
+Previous News
+Next News

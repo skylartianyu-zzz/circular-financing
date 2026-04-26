@@ -1,0 +1,11 @@
+SOURCE_URL: https://news.microsoft.com/2025/03/03/microsoft-dragon-copilot-provides-the-healthcare-industrys-first-unified-voice-ai-assistant-that-enables-clinicians-to-streamline-clinical-documentation-surface-information-and-automate-task/
+SCRAPED_AT: 2026-04-10T16:41:28.657797
+COMPANY: microsoft
+TYPE: ir
+TITLE: Microsoft Dragon Copilot provides the healthcare industry’s first unified voice AI assistant that enables clinicians to streamline clinical documentation, surface information and automate tasks
+DATE: Mon, 03 Ma
+COMPANIES_MENTIONED: microsoft
+---
+
+<p>By combining and extending the proven capabilities of Dragon Medical One (DMO) and DAX Copilot (DAX), Dragon Copilot promotes clinician well-being, increases efficiency, improves patient experiences and drives financial impact REDMOND, Wash. — March 3, 2025 — On Monday, Microsoft Corp. is unveiling Microsoft Dragon Copilot, the first AI assistant for clinical workflow that brings <span aria-label="ellipsis">[…]</span></p>
+<p>The post <a href="https://news.microsoft.com/2025/03/03/microsoft-dragon-copilot-provides-the-healthcare-industrys-first-unified-voice-ai-assistant-that-enables-clinicians-to-streamline-clinical-documentation-surface-information-and-automate-task/">Microsoft Dragon Copilot provides the healthcare industry’s first unified voice AI assistant that enables clinicians to streamline clinical documentation, surface information and automate tasks</a> appeared first on <a href="https://news.microsoft.com">Stories</a>.</p>

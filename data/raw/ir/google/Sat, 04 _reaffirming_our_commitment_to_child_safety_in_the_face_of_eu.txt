@@ -1,0 +1,10 @@
+SOURCE_URL: https://blog.google/company-news/inside-google/around-the-globe/google-europe/reaffirming-commitment-to-child-safety/
+SCRAPED_AT: 2026-04-10T16:41:47.861015
+COMPANY: google
+TYPE: ir
+TITLE: Reaffirming our commitment to child safety in the face of European Union inaction
+DATE: Sat, 04 Ap
+COMPANIES_MENTIONED: google
+---
+
+<img src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Joint_Statement_CSAM_3_April_20.max-600x600.format-webp.webp">Today, because of the expiry of the ePrivacy derogation enabling the use of technology to detect child sexual abuse material (CSAM), Europe risks leaving children across…

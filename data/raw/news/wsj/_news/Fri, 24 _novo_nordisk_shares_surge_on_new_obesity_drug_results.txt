@@ -1,0 +1,16 @@
+SOURCE_URL: https://www.wsj.com/articles/novo-nordisk-shares-surge-on-new-obesity-drug-results-416670ee?mod=pls_whats_news_us_business_f
+SCRAPED_AT: 2026-04-10T16:50:00.435517
+COMPANY: _news
+TYPE: news/wsj
+TITLE: Novo Nordisk Shares Surge on New Obesity Drug Results
+DATE: Fri, 24 Ja
+MENTIONED_COMPANIES: arm
+SOURCE: wsj_business
+COMPANIES_MENTIONED: arm
+---
+
+HEADLINE: Novo Nordisk Shares Surge on New Obesity Drug Results
+
+SUMMARY: Novo Nordisk shares rose sharply after the Danish pharmaceutical giant said an experimental weight-loss shot helped patients lose 22% of their body weight in a clinical trial.
+
+FULL ARTICLE: https://www.wsj.com/articles/novo-nordisk-shares-surge-on-new-obesity-drug-results-416670ee?mod=pls_whats_news_us_business_f

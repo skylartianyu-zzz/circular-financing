@@ -1,0 +1,70 @@
+SOURCE_URL: https://www.sec.gov/Archives/edgar/data/1809104/000162828026021571/alit-20260324.htm
+SCRAPED_AT: 2026-04-10T16:41:23.510134
+COMPANY: blue owl
+TYPE: sec
+TITLE: BLUE OWL 8-K 2026-03-27
+DATE: 2026-03-27
+FILING_TYPE: 8-K
+ACCESSION: 0001628280-26-021571
+COMPANIES_MENTIONED: blue owl
+---
+
+alit-20260324
+0001809104
+FALSE
+Alight, Inc. / Delaware
+0001809104
+2026-03-24
+2026-03-24
+UNITED STATES
+SECURITIES AND EXCHANGE COMMISSION
+WASHINGTON, D.C. 20549
+__________________________________________
+FORM
+8-K
+__________________________________________
+CURRENT REPORT
+Pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934
+Date of Report (Date of earliest event reported):
+March 24, 2026
+__________________________________________
+Alight, Inc.
+(Exact name of Registrant as Specified in Its Charter)
+__________________________________________
+Registrant’s Telephone Number, Including Area Code:
+(224)
+737-7000
+Not Applicable
+(Former Name or Former Address, if Changed Since Last Report)
+__________________________________________
+Check the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions:
+o
+Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)
+o
+Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)
+o
+Pre-commencement communications pursuant to Rule 14d-2(b) under the Exchange Act (17 CFR 240.14d-2(b))
+o
+Pre-commencement communications pursuant to Rule 13e-4(c) under the Exchange Act (17 CFR 240.13e-4(c))
+Securities registered pursuant to Section 12(b) of the Act:
+Indicate by check mark whether the registrant is an emerging growth company as defined in Rule 405 of the Securities Act of 1933 (§ 230.405 of this chapter) or Rule 12b-2 of the Securities Exchange Act of 1934 (§ 240.12b-2 of this chapter).
+Emerging growth company
+o
+If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act.
+o
+Item 3.01    Notice of Delisting or Failure to Satisfy a Continued Listing Rule or Standard; Transfer of Listing.
+On
+March 24, 2026
+, Alight, Inc. (the “Company” or “Alight”) received a written notice (the “Notice”) from the New York Stock Exchange (the “NYSE”) that it was not in compliance with the continued listing standard set forth in Section 802.01C of the NYSE’s Listed Company Manual (“Section 802.01C”), as the average closing price of the Company’s Class A common stock, par value $0.0001 per share (the “Common Stock”), was less than $1.00 per share over a consecutive 30 trading-day period ending March 20, 2026. The Notice does not affect the Company’s ongoing business operations or its U.S. Securities and Exchange Commission reporting requirements and has no immediate impact on the listing of the Company’s Common Stock on the NYSE, subject to the Company’s compliance with the NYSE’s other continued listing requirements.
+The Company has responded to the NYSE with respect to its commitment to cure the deficiency and that it is considering available alternatives
+including, but not limited to, a reverse stock split, subject to stockholder approval no later than at the Company’s next annual meeting of stockholders. Pursuant to Section 802.01C, the Company has a period of six months following the receipt of the Notice to regain compliance with the minimum share price requirement. The Company may regain compliance at any time during the six-month cure period if on the last trading day of any calendar month during the six-month cure period the Common Stock has a closing share price of at least $1.00 and an average closing share price of at least $1.00 over the 30 trading-day period ending on the last trading day of that month.
+7.01    Regulation FD Disclosure.
+As required by Section 802.01C, the Company issued a press release on March 27, 2026 announcing that it had received the notice from the NYSE described in Item 3.01 of this Current Report on Form 8-K (the “Report”) and that the Company intends to regain compliance.
+A copy of this press release is furnished as Exhibit 99.1 to this Report. The information in Item 7.01 and Exhibit 99.1 of this Report is intended to be furnished and shall not be deemed “filed” for purposes of Section 18 of the Securities Exchange Act of 1934, as amended (the “Exchange Act”), nor shall it be deemed incorporated by reference in any filing under the Securities Act of 1933, as amended, or the Exchange Act, except as expressly set forth by specific reference in such filing.
+Item 9.01    Financial Statements and Exhibits.
+(d)
+Exhibits.
+Forward-Looking Statements
+This Report contains forward-looking statements within the meaning of Section 27A of the Securities Act of 1933, as amended, and Section 21E of the Securities Exchange Act of 1934, as amended. These statements include, but are not limited to, Company’s intentions regarding regaining compliance with the minimum price condition of NYSE and the Company’s intended methods to cure such related deficiency. In some cases, these forward-looking statements can be identified by the use of words such as “outlook,” “believes,” “expects,” “potential,” “continues,” “may,” “will,” “would,” “should,” “could,” “seeks,” “projects,” “predicts,” “intends,” “plans,” “estimates,” “anticipates” or the negative version of these words or other comparable words. Such forward-looking statements are subject to various risks and uncertainties including those described in the forward-looking statements can be found under the section entitled “Risk Factors” of Alight’s Annual Report on Form 10-K, filed with the Securities and Exchange Commission (the “SEC”) on February 24, 2026, as such factors may be updated from time to time in Alight's filings with the SEC, which are, or will be, accessible on the SEC's website at www.sec.gov. Accordingly, there are or will be important factors that could cause actual outcomes or results to differ materially from those indicated in these statements. These factors should not be construed as exhaustive and should be considered along with other factors noted in Alight’s filings with the SEC. Alight undertakes no obligation to publicly update or review any forward-looking statement, whether as a result of new information, future developments or otherwise, except as required by law.
+SIGNATURES
+Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned hereunto duly authorized.

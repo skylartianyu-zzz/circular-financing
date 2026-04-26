@@ -1,0 +1,90 @@
+SOURCE_URL: https://www.nscale.com/blog/nscale-london-a-strategic-hub-for-our-european-growth
+SCRAPED_AT: 2026-04-10T16:45:32.833019
+COMPANY: nscale
+TYPE: ir
+TITLE: CompanyAllNscale London: A Strategic Hub for EuropeNscale are proud to share the opening of our new office in the heart of Mayfair.
+DATE: 2026-04-10
+COMPANIES_MENTIONED: nscale
+---
+
+Blogs /
+Nscale London: A Strategic Hub for Our European Growth
+Company
+Nscale London: A Strategic Hub for Our European Growth
+Josh Payne
+September 2, 2025
+•
+Josh Payne
+September 2, 2025
+•
+Share
+Nscale are proud to share the opening of our new office in the heart of Mayfair.
+Today, I’m proud to share another milestone for Nscale: the opening of our new office in London. Located at 16, New Burlington Place in the heart of Mayfair, this space reflects the ambition, energy and momentum of our team as we continue to scale.
+‍
+More than a market
+Europe has always been more than a market. It is a proving ground for how technology can serve society — balancing innovation with responsibility, and ambition with trust. From pioneering research to forward-looking regulation, Europe is helping to define what the next era of AI will look like. At Nscale, we see this as a once-in-a-generation opportunity: to build the infrastructure that ensures Europe can lead on its own terms, with sovereignty, sustainability and scale at the heart of progress.
+‍
+London is a natural anchor for this vision. As one of the world’s most dynamic hubs for technology, finance and policy, it connects us to customers, partners and policymakers across the continent. It also gives us a base from which to deepen collaboration and accelerate the adoption of AI across industries and public life.
+‍
+But this is about more than an address. It is about creating a space that brings people together, sparks new ideas, and reflects the values we believe should define the AI era: openness, ambition and purpose.
+‍
+Laying Foundations
+Our journey has always been about laying foundations. For sustainable AI infrastructure, for strong partnerships, and for the people who make it possible. This new office is another foundation stone, and we couldn’t be more excited about what lies ahead.
+‍
+We look forward to welcoming partners, customers and friends into our new home in London as we continue building what’s next.
+Blog Contents
+Recommended for you
+No items found.
+Josh Payne
+Founder & CEO
+Josh is the Founder and CEO of Nscale, with a proven record of turning opportunities into high-growth businesses. An entrepreneur from an early age, he has built companies across recruitment, capital markets, and supercomputing infrastructure, consistently anticipating market shifts from GPUs to AI.
+Explore More
+AI roaming: Extending the AI grid
+April 1, 2026
+•
+5 minutes
+Chris Coates
+From bits to tokens: The inference opportunity for Telcos
+March 26, 2026
+•
+4 minutes
+Arno van Huyssteen
+AI grid workloads: Insights from Nokia’s Marika Mentula
+March 27, 2026
+•
+4 minutes
+Astrid Sandoval
+Bare-metal performance without the complexity
+March 23, 2026
+•
+4 minutes
+Nick Jones
+Access thousands of GPUs tailored to your needs
+Reserve GPUs
+PRODUCT
+GPU Nodes
+Fine-tuning
+Marketplace
+Inference Service
+Training Clusters
+Serverless
+SOLUTIONS
+Model Training
+Model Fine-Tuning
+AI & ML Inference
+AI Development
+COMPANY
+About
+Blog
+Newsroom
+Media Kit
+Careers
+Contact
+LinkedIn
+X (Twitter)
+YouTube
+NEWSLETTER SIGNUP
+©2026 NScale Global Holdings Limited. All rights reserved
+Transparency & Human Rights
+Privacy Policy
+Terms & Conditions

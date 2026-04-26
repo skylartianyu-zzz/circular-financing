@@ -1,0 +1,17 @@
+SOURCE_URL: https://group.softbank/en/news/webcast/arm20260330
+SCRAPED_AT: 2026-04-10T16:49:27.116864
+COMPANY: softbank
+TYPE: ir
+TITLE: 1:29:07Mar. 30, 2026Arm Business Briefing
+DATE: 2026-04-10
+COMPANIES_MENTIONED: softbank, arm
+---
+
+Arm Business Briefing
+March 30, 2026
+Releases, announcements, presentations and other information available from this page and elsewhere on this website were prepared based on information available and views held at the time of preparation and speak only as of the respective dates on which they are filed or used by SoftBank Group Corp. or the applicable group company, as the case may be. Such information is subject to change and may become out-of-date. Such information may also contain forward-looking statements which are by their nature subject to various risks and uncertainties that may cause actual results and future developments to differ materially from those expressed or implied by such statements. Please read
+legal notices
+in its entirety prior to viewing any information available on this website.
+Back to the list
+Previous News
+Next News

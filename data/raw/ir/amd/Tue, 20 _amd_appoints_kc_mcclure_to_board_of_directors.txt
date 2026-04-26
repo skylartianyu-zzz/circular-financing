@@ -1,0 +1,33 @@
+SOURCE_URL: https://ir.amd.com/news-events/press-releases/detail/1275/amd-appoints-kc-mcclure-to-board-of-directors
+SCRAPED_AT: 2026-04-10T16:43:13.021835
+COMPANY: amd
+TYPE: ir
+TITLE: AMD Appoints KC McClure to Board of Directors
+DATE: Tue, 20 Ja
+COMPANIES_MENTIONED: amd
+---
+
+AMD Appoints KC McClure to Board of Directors
+January 20, 2026 4:15 pm EST
+Download as PDF
+SANTA CLARA, Calif., Jan.  20, 2026  (GLOBE NEWSWIRE) --
+AMD
+(NASDAQ: AMD) today announced the appointment of KC McClure to its board of directors.
+McClure most recently served as a senior advisor to Accenture and was previously Chief Financial Officer of Accenture from 2019 to 2024. Throughout her more than 37-year tenure at Accenture, McClure held multiple finance and accounting leadership roles, including overseeing financial operations and investor relations.
+“We are delighted to welcome KC to AMD’s Board of Directors,” said Dr. Lisa Su, AMD chair and CEO. “KC is a proven finance leader whose operating expertise and global perspective will be an asset as we execute our strategy and extend AMD’s leadership in high-performance and AI computing.”
+McClure holds a Bachelor of Science degree in accounting and business administration from Pennsylvania State University’s Smeal College of Business. She currently serves on the Smeal College of Business Board of Visitors and on the board of Goldman Sachs.
+About AMD
+AMD (NASDAQ: AMD) drives innovation in high-performance and AI computing to solve the world’s most important challenges. Today, AMD technology powers billions of experiences across cloud and AI infrastructure, embedded systems, AI PCs and gaming. With a broad portfolio of AI-optimized CPUs, GPUs, networking and software, AMD delivers full-stack AI solutions that provide the performance and scalability needed for a new era of intelligent computing. Learn more at
+www.amd.com
+.
+Contact:
+Brandi Martina
+AMD Communications
+(512) 705-1720
+brandi.martina@amd.com
+Liz Stein
+AMD Investor Relations
+(720) 652-3965
+liz.stine@amd.com
+Source: Advanced Micro Devices, Inc.
+Released January 20, 2026

@@ -1,0 +1,115 @@
+SOURCE_URL: https://news.skhynix.com.cn/
+SCRAPED_AT: 2026-04-10T16:45:57.289173
+COMPANY: sk hynix
+TYPE: ir
+TITLE: Chinese(中文)
+DATE: 2026-04-10
+COMPANIES_MENTIONED: 
+---
+
+SK海力士亮相英伟达GTC 2026，展示面向AI的存储器竞争力
+SK海力士携手闪迪，启动下一代存储HBF全球标准化
+SK海力士发布2025财年及第四季度财务报告
+1
+/
+6
+新闻稿
+显示全部
+显示全部
+新闻稿
+SK海力士亮相英伟达GTC 2026，展示面向AI的存储器竞争力
+2026年03月16日
+新闻稿
+SK海力士与闪迪公司正式启动下一代存储器“HBF”全球标准化进程
+2026年02月25日
+新闻稿
+SK海力士发布2025财年及第四季度财务报告
+2026年01月28日
+新闻稿
+2025年第四季度财报 – 电话会议邀请
+2026年01月22日
+新闻稿
+SK海力士于CES 2026亮相面向AI的下一代存储器创新成果
+2026年01月05日
+新闻稿
+SK海力士基于32Gb单片的256GB服务器DDR5 RDIMM，业界首获英特尔数据中心兼容性认证
+2025年12月17日
+商业
+显示全部
+显示全部
+商业
+SK海力士LPDDR5X获得车载存储器功能安全最高等级ASIL-D认证
+2026年01月19日
+商业
+SK海力士携HBM4及面向AI的存储器产品组合亮相2025国际电脑展
+2025年06月05日
+商业
+SK海力士宋清基TL荣庸发明日铜塔产业勋章：“以HBM和下一代存储器相关的300多项专利推动技术创新”
+2025年05月29日
+商业
+SK海力士都承勇副社长荣获铜塔产业勋章：“以基于AI/DT的智能工厂，提升HBM等制造技术的竞争力”
+2025年05月02日
+商业
+[CES 2025视频] 与SK海力士携手掀起人工智能浪潮
+2025年01月10日
+商业
+SK海力士在CES 2025展示人工智能驱动的创新成果，助力可持续未来
+2025年01月07日
+显示全部
+显示全部
+最新发布
+企业文化和员工
+[One-Team Spirit] SK海力士的未来愿景，将为历史再创惊喜
+2025年07月16日
+企业文化和员工
+[One-Team Spirit] 321层的奇迹，SK海力士以NAND技术强势崛起，展现对技术的不懈追求
+2025年07月07日
+企业文化和员工
+[One-Team Spirit] “发丝直径的万分之一？”持续突破微细工艺极限，SK海力士彰显DRAM技术领导力
+2025年06月27日
+企业文化和员工
+[One-Team Spirit] SK海力士HBM，行业领军者鲜为人知的隐秘历史
+2025年06月17日
+企业文化和员工
+[One-Team Spirit] “一个团队”协作精神铸就SK海力士奇迹：从半导体行业后进者到面向AI的存储器市场领跑者
+2025年05月21日
+企业文化和员工
+[2025年新高管访谈] SK海力士HBM业务规划组织崔俊龙副社长：以加强HBM业务领导力，促进未来增长
+2025年04月16日
+多媒体
+显示全部
+显示全部
+https://news.skhynix.com.cn/the-unseen-power-driving-our-data-centric-world-in-the-ai-era/
+AI时代驱动数据世界的隐秘力量
+DOWNLOAD
+https://news.skhynix.com.cn/ces-2025-teaser-video-dive-into-the-ai-wave-with-sk-hynix/
+[CES 2025预告视频] 与SK海力士携手探索人工智能浪潮
+DOWNLOAD
+https://news.skhynix.com.cn/unlocking-endless-possibilities-in-the-ai-era/
+解锁AI时代的无限可能
+DOWNLOAD
+https://news.skhynix.com.cn/ces-2025-video-ride-the-ai-wave-with-sk-hynix/
+[CES 2025视频] 与SK海力士携手掀起人工智能浪潮
+DOWNLOAD
+https://news.skhynix.com.cn/ces-2024-video-experience-an-ai-powered-world-with-sk-hynix/
+与SK海力士共同体验由人工智能驱动的新世界
+https://news.skhynix.com.cn/who-are-the-rulebreakers/
+谁是打破常规者
+DOWNLOAD
+https://news.skhynix.com.cn/the-unseen-power-driving-our-data-centric-world-in-the-ai-era/
+AI时代驱动数据世界的隐秘力量
+DOWNLOAD
+https://news.skhynix.com.cn/ces-2025-teaser-video-dive-into-the-ai-wave-with-sk-hynix/
+[CES 2025预告视频] 与SK海力士携手探索人工智能浪潮
+DOWNLOAD
+https://news.skhynix.com.cn/unlocking-endless-possibilities-in-the-ai-era/
+解锁AI时代的无限可能
+DOWNLOAD
+https://news.skhynix.com.cn/ces-2025-video-ride-the-ai-wave-with-sk-hynix/
+[CES 2025视频] 与SK海力士携手掀起人工智能浪潮
+DOWNLOAD
+https://news.skhynix.com.cn/ces-2024-video-experience-an-ai-powered-world-with-sk-hynix/
+与SK海力士共同体验由人工智能驱动的新世界
+https://news.skhynix.com.cn/who-are-the-rulebreakers/
+谁是打破常规者
+DOWNLOAD

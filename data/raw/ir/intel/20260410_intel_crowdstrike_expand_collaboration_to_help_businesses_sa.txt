@@ -1,0 +1,40 @@
+SOURCE_URL: https://newsroom.intel.com/client-computing/intel-crowdstrike-expand-collaboration-help-businesses-adopt-ai
+SCRAPED_AT: 2026-04-10T16:43:26.193234
+COMPANY: intel
+TYPE: ir
+TITLE: Intel, CrowdStrike Expand Collaboration to Help Businesses Safely Adopt AICrowdStrike Falcon® platform combines with Intel® AI PC architectures to enable real-time threat detection and enhanced data protection without impacting performanceMarch 25, 2026
+DATE: 2026-04-10
+COMPANIES_MENTIONED: intel
+---
+
+CrowdStrike Falcon® platform combines with Intel® AI PC architectures to enable real-time threat detection and enhanced data protection without impacting performance
+Share
+In this article:
+As AI workloads become more accessible across the enterprise, so does the threat of new security risks – both in the cloud, and on the device. This requires businesses to adopt stronger protection capabilities, built directly into their fleet of PCs, to help ensure that valuable information remains secure. To address this need, Intel and CrowdStrike have extended a multi-year collaboration to optimize the CrowdStrike Falcon® platform for Intel-powered AI PCs.
+Leveraging Intel’s on-device AI acceleration across the CPU, GPU and NPU ‒enhanced by silicon-level telemetry through Intel Threat Detection Technology and Intel vPro’s hardware-assisted recovery‒ the Falcon platform enables consistent, high-performance security at enterprise scale. This enables real-time protection that helps stop breaches and prevent generative AI data leaks without slowing PC performance, giving businesses more confidence to use AI tools to drive innovation and efficiency while improving overall cost.
+“By combining Intel’s AI PC architectures with the CrowdStrike Falcon platform, we’re enabling real-time security and data protection on the device without compromising performance or user experience, expanding our joint roadmap and co-engineering pipeline to further accelerate delivery of AI-based security at the edge,"
+Jen Larson
+, General Manager, Commercial Client Segments, Client Computing Group, Intel.
+Read CrowdStrike’s announcemen
+t and hear more from Alex Ionescu, Chief Technology Innovation Officer, CrowdStrike.
+Artificial Intelligence
+Client Computing
+Security
+Intel® AI PC architecture
+Download all media
+Copy text from article
+Related Posts
+Data Center
+Intel, Google Deepen Collaboration to Advance AI Infrastructure
+April 9, 2026
+Artificial Intelligence
+Intel and SambaNova Advance Agentic AI with Xeon 6
+April 8, 2026
+Artificial Intelligence
+Intel Delivers Open, Scalable AI Performance in MLPerf Inference v6.0
+MLPerf Inference v6.0 benchmarks showcase Intel Xeon 6 and Intel Arc Pro B-Series GPUs delivering powerful, low-latency AI inference for workstations and edge systems
+April 1, 2026
+Data Center
+Intel Xeon 6 used as Host CPUs in NVIDIA DGX Rubin NVL8 Systems
+Intel Xeon is used as host CPU, underscoring its role to orchestrate, scale and secure modern AI infrastructure
+March 16, 2026

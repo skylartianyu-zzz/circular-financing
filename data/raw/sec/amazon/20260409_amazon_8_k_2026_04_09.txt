@@ -1,0 +1,117 @@
+SOURCE_URL: https://www.sec.gov/Archives/edgar/data/1018724/000110465926041034/tm263815d2_8k.htm
+SCRAPED_AT: 2026-04-10T16:40:47.544564
+COMPANY: amazon
+TYPE: sec
+TITLE: AMAZON 8-K 2026-04-09
+DATE: 2026-04-09
+FILING_TYPE: 8-K
+ACCESSION: 0001104659-26-041034
+COMPANIES_MENTIONED: amazon
+---
+
+false
+0001018724
+AMAZON COM INC
+0001018724
+2026-04-09
+2026-04-09
+0001018724
+AMZN:CommonStockParValue.01PerShareMember
+2026-04-09
+2026-04-09
+0001018724
+AMZN:FloatingRateNotesDue2028Member
+2026-04-09
+2026-04-09
+0001018724
+AMZN:Sec2.800NotesDue2028Member
+2026-04-09
+2026-04-09
+0001018724
+AMZN:Sec3.100NotesDue2030Member
+2026-04-09
+2026-04-09
+0001018724
+AMZN:Sec3.350NotesDue2032Member
+2026-04-09
+2026-04-09
+0001018724
+AMZN:Sec3.700NotesDue2035Member
+2026-04-09
+2026-04-09
+0001018724
+AMZN:Sec4.050NotesDue2039Member
+2026-04-09
+2026-04-09
+0001018724
+AMZN:Sec4.450NotesDue2045Member
+2026-04-09
+2026-04-09
+0001018724
+AMZN:Sec4.850NotesDue2064Member
+2026-04-09
+2026-04-09
+iso4217:USD
+xbrli:shares
+iso4217:USD
+xbrli:shares
+Table of Contents
+UNITED STATES
+SECURITIES AND EXCHANGE COMMISSION
+W
+ASHINGTON
+,
+D.C. 20549
+FORM
+8-K
+CURRENT REPORT
+Pursuant
+to Section 13 or 15(d) of the
+Securities
+Exchange Act of 1934
+April 9, 2026
+Date of Report
+(Date of earliest
+event reported)
+AMAZON.COM, INC.
+(Exact name of
+registrant as specified in its charter)
+410 Terry Avenue North
+,
+Seattle
+,
+Washington
+98109-5210
+(Address of principal
+executive offices, including Zip Code)
+(
+206
+)
+266-1000
+(Registrant’s
+telephone number, including area code)
+Check the appropriate box below if the Form 8-K filing is intended
+to simultaneously satisfy the filing obligation of the registrant under any of the following provisions:
+Securities registered pursuant to Section 12(b) of
+the Act:
+Indicate by check mark whether the registrant is an emerging growth company as defined in Rule 405 of the Securities Act of 1933 (§230.405 of this chapter) or Rule 12b-2 of the Securities Exchange Act of 1934 (§240.12b-2 of this chapter).
+Table of Contents
+TABLE OF CONTENTS
+2
+Table of Contents
+ITEM 7.01.
+REGULATION
+FD DISCLOSURE.
+The Company’s
+Letter to Shareholders, which accompanies its Annual Report for the Year Ended December 31, 2025, is attached as Exhibit 99.1, and a
+reconciliation of a non-GAAP financial measure included in the Letter to Shareholders to the most directly comparable financial
+measure calculated and presented in accordance with GAAP is included as Exhibit 99.2.
+ITEM 9.01.  FINANCIAL STATEMENTS AND EXHIBITS.
+(d) Exhibits.
+3
+Table of Contents
+SIGNATURES
+Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the
+undersigned hereunto duly authorized.
+Dated: April 9, 2026
+4

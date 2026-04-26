@@ -1,0 +1,85 @@
+SOURCE_URL: https://newsroom.intel.com/tech101/what-is-artificial-intelligence
+SCRAPED_AT: 2026-04-10T16:43:29.594888
+COMPANY: intel
+TYPE: ir
+TITLE: What is Artificial Intelligence?Generative AI uses new approaches like transformers and diffusion models to produce human-like text, images and code.April 7, 2025
+DATE: 2026-04-10
+COMPANIES_MENTIONED: intel
+---
+
+Generative AI uses new approaches like transformers and diffusion  models to produce human-like text, images and code.
+Share
+In this article:
+Humans have dreamed of building intelligent machines since at least the time of the ancient Greeks, but it wasn’t until digital computers arrived that AI became possible. John McCarthy, a Dartmouth College professor, coined the term "artificial intelligence" in 1955, and despite fluctuating periods of progress and stagnation, AI has been progressively woven into the fabric of daily life. Today,
+AI is everywhere
+, from machine learning-powered recommendation systems (Amazon, Netflix), digital assistants (Siri, Alexa) and robot vacuums by the millions.
+What is AI and Where Did It Come from?
+In essence, AI harnesses computers to discern patterns and predict outcomes from datasets large or small, whether climate trends, personal buying patterns or stacks of pictures. An AI model is a system that can learn from data and make decisions or predictions without being explicitly programmed to do so.
+The field's acceleration owes much to Moore's Law and rapid technological innovation, but several structural changes have been pivotal:
+Big Data:
+An explosion of data generation, including the internet's publicly available information, has empowered AI training
+Parallel Processing:
+AI has adopted techniques from supercomputing and cloud computing, enabling the simultaneous use of thousands of processors.
+Hardware Accelerators:
+Specialized hardware dramatically increases the speed of certain types of computation, like matrix multiplication. Accelerators span from dedicated devices to dedicated pieces of silicon to IP blocks built into a microprocessor.
+Low/Mixed-Precision Computing:
+AI has benefited from representing numbers with fewer bits, enhancing speed without compromising accuracy.
+In parallel with these technological changes were advances in a core component that had been part of AI since the beginning: neural networks.
+A type of mathematical model inspired by the human brain, neural networks take input (i.e., pictures of cars), pass it through neurons, or nodes within hidden layers of the network, to produce an output (a model of a “car”).
+How AI is Built
+The first major step to build an AI model is called
+training
+, which can require immense computational speed and scale (or a lot of patience).
+By traversing the neural network forward and backward in a rapid-fire feedback loop, and fitting it to known aspects of the dataset, the AI model “learns” internal variables, also known as
+parameters
+, which are adjusted during training to help the model make accurate predictions. The behavior of the network depends on the strengths (or
+weights
+) of the connections between neurons.
+Next is
+fine-tuning
+, where the pre-trained AI model is adjusted to incorporate new information or better fit a specific dataset or task.
+Once a model is trained, it can be applied again and again for inference, which uses the model to take new inputs and generate new, relevant outputs.
+From AI that Makes Decisions to AI that Makes Stuff
+Deep learning
+supercharged neural networks by incorporating multiple layers that enhance accuracy and training efficiency. Neural networks and deep learning are behind a lot of the most popular and powerful tools in AI. (They’re not the only ones: Knowledge graphs, reinforcement learning and neuro-symbolic AI are a few other approaches having an impact.)
+The most recent technological leaps delivered generative AI (GenAI), where machines can craft human-like responses and original visual content – sort of like having a super-smart, creative assistant that can respond to your questions and iterate on its creations. Today’s GenAI comes in different “flavors,” with each made possible by several key innovations.
+Transformers
+are a type of neural network architecture introduced by Google in 2017. Transformers are trained on large bodies of text and require no human supervision as they process entire sentences simultaneously, improving the understanding of words in context by paying attention to the most relevant words. Examples: GPT (Generative Pre-trained Transformer), BERT (Bidirectional Encoder Representations from Transformers). Transformers, and the
+large language models
+(LLMs) they have enabled, revolutionized language translation, chatbots and content creation. They’ve even demonstrated emergent capabilities in text generation, coding and weather prediction.
+Examples:
+GPT-3, GPT-4.
+For image generation,
+Diffusion models
+– conceptualized at Stanford in 2015 and inspired by diffusion processes in physics – have shown incredible progress and abilities. Examples: DALL-E 2, Stable Diffusion.
+Multimodal models
+, capable of interpreting various data types, have furthered AI’s comprehension and versatility. Examples: CLIP (Contrastive Language-Image Pretraining), DALL-E.
+We’re still in the early days of AI. The field’s potential to transform almost every aspect of life is driving fervent investment in computing capacity and research and development; at the same time, it is generating excitement and concern globally.
+Summary
+AI emerged thanks to faster processors, more data, larger compute clusters and new algorithms.
+AI is a broad field – encompassing machine learning, computer vision, neural networks and much more.
+Generative AI uses new approaches like transformers and diffusion models to produce human-like text, images and code.
+Download this
+Tech 101
+Ready to discover more?
+The Intel Tech 101 series mixes visuals and descriptions to break down complex subjects and demystify the technology we use every day.
+» Read more
+Artificial Intelligence
+Tech 101
+Download all media
+Copy text from article
+Related Posts
+Data Center
+Intel, Google Deepen Collaboration to Advance AI Infrastructure
+April 9, 2026
+Artificial Intelligence
+Intel and SambaNova Advance Agentic AI with Xeon 6
+April 8, 2026
+Artificial Intelligence
+Intel Delivers Open, Scalable AI Performance in MLPerf Inference v6.0
+MLPerf Inference v6.0 benchmarks showcase Intel Xeon 6 and Intel Arc Pro B-Series GPUs delivering powerful, low-latency AI inference for workstations and edge systems
+April 1, 2026
+Client Computing
+Intel, CrowdStrike Expand Collaboration to Help Businesses Safely Adopt AI
+CrowdStrike Falcon® platform combines with Intel® AI PC architectures to enable real-time threat detection and enhanced data protection without impacting performance
+March 25, 2026

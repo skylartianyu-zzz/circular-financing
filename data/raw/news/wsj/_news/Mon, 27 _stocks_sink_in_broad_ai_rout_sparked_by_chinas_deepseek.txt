@@ -1,0 +1,16 @@
+SOURCE_URL: https://www.wsj.com/articles/nikkei-may-rise-as-weak-yen-raises-earnings-hopes-776a8056?mod=rss_markets_main
+SCRAPED_AT: 2026-04-10T16:49:59.577469
+COMPANY: _news
+TYPE: news/wsj
+TITLE: Stocks Sink in Broad AI Rout Sparked by China's DeepSeek
+DATE: Mon, 27 Ja
+MENTIONED_COMPANIES: nvidia
+SOURCE: wsj_markets
+COMPANIES_MENTIONED: nvidia
+---
+
+HEADLINE: Stocks Sink in Broad AI Rout Sparked by China's DeepSeek
+
+SUMMARY: U.S. stocks were mostly lower, with the Nasdaq leading declines as makers of AI infrastructure suffered steep falls, many in the double digits. Nvidia was down 16%.
+
+FULL ARTICLE: https://www.wsj.com/articles/nikkei-may-rise-as-weak-yen-raises-earnings-hopes-776a8056?mod=rss_markets_main

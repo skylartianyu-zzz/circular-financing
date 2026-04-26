@@ -1,0 +1,16 @@
+SOURCE_URL: https://www.wsj.com/articles/google-to-put-warnings-on-u-k-businesses-using-fake-online-reviews-eb75c038?mod=pls_whats_news_us_business_f
+SCRAPED_AT: 2026-04-10T16:50:00.436764
+COMPANY: _news
+TYPE: news/wsj
+TITLE: Google to Put Warnings on U.K. Businesses Using Fake Online Reviews
+DATE: Fri, 24 Ja
+MENTIONED_COMPANIES: google
+SOURCE: wsj_business
+COMPANIES_MENTIONED: google
+---
+
+HEADLINE: Google to Put Warnings on U.K. Businesses Using Fake Online Reviews
+
+SUMMARY: The search giant has offered to start punishing British businesses that boost their star ratings with fake reviews and the people that post them, ending the U.K. competition watchdog’s investigation into online reviews.
+
+FULL ARTICLE: https://www.wsj.com/articles/google-to-put-warnings-on-u-k-businesses-using-fake-online-reviews-eb75c038?mod=pls_whats_news_us_business_f

@@ -1,0 +1,908 @@
+SOURCE_URL: https://lambda.ai/blog/jax-on-nvidia-gpus-part-2-a-practical-guide-for-ml-engineers
+SCRAPED_AT: 2026-04-10T16:44:40.450887
+COMPANY: lambda labs
+TYPE: ir
+TITLE: JAX on NVIDIA GPUs Part 2: A practical guide for ML engineers
+DATE: 2026-04-10
+COMPANIES_MENTIONED: nvidia
+---
+
+JAX on NVIDIA GPUs Part 2: A practical guide for ML engineers
+Jessica Nicholson
+January 8, 2026
+• 84 min read
+This guide demonstrates how to scale JAX-based LLM training from a single GPU to multi-node clusters on NVIDIA Blackwell infrastructure. We present a methodologically rigorous performance analysis with controlled experiments that reveal both the power and limitations of distributed training for language models.
+Executive summary
+Experimental setup
+Model architecture
+Dataset details
+Prepare code on different servers
+Create directories on all servers
+Send script to all servers
+Add bash script
+Benchmark results
+Implementation guide
+Conclusion
+Code Appendix
+Complete training script
+Bash script
+Executive summary
+We trained a 27M parameter Transformer model on 4.9 million tokens across three configurations:
+Configuration
+NVIDIA GPUs
+Nodes
+Time
+Speedup
+Efficiency
+Throughput
+Final accuracy
+Single GPU
+1
+1
+43.7s
+1.0x
+100%
+112,364 tok/s
+24.0%
+Multi-GPU
+8
+1
+18.9s
+2.31x
+28.9%
+259,885 tok/s
+21.8%
+Multi-node
+16
+2
+10.7s
+4.08x
+25.5%
+458,147 tok/s
+20.7%
+Key findings:
+Consistent convergence:
+All configurations achieved similar accuracy (20-24%), validating our controlled experimental methodology
+Real speedup:
+Multi-GPU training was 2.3x faster; multi-node was 4.1x faster
+Scaling limitations:
+27M parameter model is too small to fully utilize 8+ GPUs, communication overhead dominates computation time
+For production workloads:
+Larger models (100M+ parameters) typically achieve 6-7x speedup on 8 GPUs and 12-14x on 16 GPUs, since computation time dominates communication overhead.
+Experimental setup
+Hardware configuration:
+2 nodes × 8 NVIDIA HGX B200 = 16 GPUs total
+Controlled variables:
+To ensure scientifically valid results, we controlled three key variables:
+Fixed token budget
+All configurations processed exactly
+4,915,200 tokens
+:
+def
+calculate_training_steps(target_tokens,
+seq_len,
+global_batch_size):
+"""Calculate steps needed to process target_tokens"""
+tokens_per_step
+=
+seq_len
+*
+global_batch_size
+steps
+=
+target_tokens
+//
+tokens_per_step
+return steps
+Constant batch per GPU
+Every GPU processed
+8 samples
+regardless of configuration:
+Single GPU: 8 samples/step × 1 GPU = 8 global batch
+Multi-GPU : 8 samples/step × 8 GPUs = 64 global batch
+Multi-Node: 8 samples/step × 16 GPUs = 128 global batch
+Learning rate scaling
+Learning rate scaled by √(batch_size_ratio) to maintain convergence:
+base_lr = 2e-4
+batch_scale = global_batch_size / batch_per_gpu  # Number of GPUs
+learning_rate = base_lr * jnp.sqrt(batch_scale)
+# Results:
+# Single GPU:  2.00e-04 (base)
+# Multi-GPU:   5.66e-04 (base × √8)
+# Multi-Node:  8.00e-04 (base × √16)
+This scaling rule (
+Goyal et al., 2017
+) ensures that all configurations converge to similar accuracy despite different batch sizes.
+Model architecture
+SimpleWordLLM specifications:
+Model type
+: Decoder-only Transformer (GPT-style)
+Parameter count
+: ~42 Million parameters
+Model dimensions
+: 512d embedding dimension
+Context length
+: 64 tokens (word-level)
+Vocabulary size
+: 2,000 words (dynamic based on dataset)
+Architecture components:
+Component
+Specification
+Details
+Embedding layer
+Token + positional
+512d embeddings for tokens and positions
+Transformer blocks
+8 layers
+Each with attention + feed-forward
+Attention heads
+8 heads per layer
+Multi-head self-attention (64d per head)
+Feed-forward dimension
+2,048-dimensional
+4x model dimension with ReLU activation
+Layer normalization
+Pre-norm (
+LayerNorm)
+Applied before attention and FFN
+Output layer
+Linear projection
+Projects to vocabulary size
+Training configuration:
+Optimizer
+: AdamW (lr=2e-4, weight_decay=0.01, β₁=0.9, β₂=0.95)
+Gradient clipping
+: Global norm clipping at 1.0
+Sequence length
+: 64 tokens
+Batch sizes
+:
+Single GPU: 8 samples
+Multi-GPU: 32 total (8 per GPU)
+Multi-server: 24 total (8 per server)
+Dataset details
+TinyShakespeare Corpus:
+https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt
+Fallback
+: Built-in Hamlet soliloquy repeated 50x for offline testing
+Dataset statistics:
+Raw text size
+: ~1.1 MB (approximately 1,115,394 characters)
+Word count
+: ~200,000 words after preprocessing
+Vocabulary
+: Top 2,000 most frequent words +
+<PAD>
+token
+Content
+: Complete works of William Shakespeare
+Preprocessing pipeline
+Text normalization:
+# Add spaces around punctuation
+text = re.sub(r'([.!?,:;()])', r' \1 ', text)
+# Normalize whitespace
+text = re.sub(r'\s+', ' ', text)
+spaces
+Tokenization strategy
+:
+Level
+: Word-level (not character or subword)
+Vocabulary building
+: Frequency-based selection
+Special tokens
+:
+<PAD>
+(index 0) for padding
+OOV handling
+: Unknown words mapped to
+<PAD>
+Sequence generation
+:
+Method
+: Sliding window with 25% overlap
+Window size
+: 64 words
+Step size
+: 16 words (seq_len // 4)
+Target
+: Next word prediction (shifted by 1)
+Training data splits:
+Training examples
+: ~12,000 sequences (64 words each)
+Batching
+: Sequences grouped into batches based on training mode
+Distribution
+:
+Single server: All data on one node
+Multi-server: Data split evenly across ranks
+Distributed data handling:
+Single GPU
+: Full dataset, standard batching
+Multi-GPU
+: Data replicated across GPUs, synchronized gradients
+Multi-server
+: Data partitioned by rank, distributed training
+Prepare code on different servers
+Create directories on all servers:
+ssh mle-team-node-001 "mkdir -p ~/jax_llm_test"
+ssh mle-team-node-002 "mkdir -p ~/jax_llm_test"
+Send script to all servers:
+scp jax_scaling_benchmark.py mle-team-node-001:~/jax_llm_test/
+scp jax_scaling_benchmark.py mle-team-node-002:~/jax_llm_test/
+Install all necessary packages:
+pip install jax[cuda12] flax optax requests numpy
+Add bash script:
+nano run_jax_benchmark.sh
+Key JAX patterns
+Pattern 1: Single GPU training
+@jit
+def single_gpu_train_step(state, batch):
+"""Standard JAX training step with JIT compilation"""
+def loss_fn(params):
+metrics = compute_metrics(params, state.apply_fn, batch)
+return metrics['loss']
+# Compute loss and gradients
+loss, grads = jax.value_and_grad(loss_fn)(state.params)
+# Update parameters
+new_state = state.apply_gradients(grads=grads)
+metrics = compute_metrics(new_state.params, state.apply_fn, batch)
+return new_state, metrics
+Key JAX features:
+@jax.jit
+: JIT compilation for performance
+jax.value_and_grad()
+: Automatic differentiation
+jax.device_put()
+: Explicit device placement
+Pattern 2: Multi-GPU training (single node)
+@partial(pmap, axis_name='devices')
+def multi_gpu_train_step(state, batch):
+"""Parallel training across multiple GPUs"""
+def loss_fn(params):
+metrics = compute_metrics(params, state.apply_fn, batch)
+return metrics['loss']
+loss, grads = jax.value_and_grad(loss_fn)(state.params)
+# KEY DIFFERENCE: Synchronize gradients across GPUs
+grads = jax.lax.pmean(grads, axis_name='devices')
+new_state = state.apply_gradients(grads=grads)
+metrics = compute_metrics(new_state.params, state.apply_fn, batch)
+# Synchronize metrics across GPUs
+metrics = jax.lax.pmean(metrics, axis_name='devices')
+return new_state, metrics
+Key JAX features:
+@partial(pmap, axis_name='devices')
+: Parallel map across GPUs
+jax.lax.pmean()
+: All-reduce for gradient averaging
+jax.device_put_replicated()
+: Replicate model state across devices
+Pattern 3: Multi-node training (distributed)
+# Step 1: Initialize JAX distributed
+jax.distributed.initialize(
+coordinator_address=f"{coordinator_ip}:{port}",
+num_processes=world_size,
+process_id=rank,
+initialization_timeout=300
+)
+# Step 2: Define training step (simpler than pmap!)
+def simple_distributed_step(state, batch):
+def loss_fn(params):
+metrics = compute_metrics(params, state.apply_fn, batch)
+return metrics['loss']
+# Compute gradients locally
+loss, grads = jax.value_and_grad(loss_fn)(state.params)
+# JAX distributed automatically synchronizes gradients
+new_state = state.apply_gradients(grads=grads)
+metrics = compute_metrics(new_state.params, state.apply_fn, batch)
+return new_state, metrics
+distributed_step_jit = jit(simple_distributed_step)
+Key JAX features:
+jax.distributed.initialize()
+: Multi-server setup
+Automatic gradient synchronization
+(no explicit
+pmean
+needed!)
+Environment variables for coordinator configuration
+Pattern comparison
+Feature
+Single GPU
+Multi-GPU (pmap)
+Multi-node (distributed)
+Decorator
+@jax.jit
+@partial(pmap, axis_name='devices')
+@jax.jit
+Gradient sync
+Not needed
+jax.lax.pmean(grads, 'devices')
+Automatic
+Device management
+jax.device_put()
+jax.device_put_replicated()
+Environment variables
+Data shape
+[batch, seq]
+[devices, batch_per_device, seq]
+[local_batch, seq]
+Complexity
+Simple
+Medium
+Simple (JAX handles sync)
+Benchmark results
+Configuration comparison
+Mode
+GPUs
+Steps
+Batch
+Learning rate
+Time (s)
+Loss
+Accuracy
+Single GPU
+1
+9,600
+8
+2.00e-04
+43.7
+3.9696
+0.240
+Multi-GPU
+8
+1,200
+64
+5.66e-04
+18.9
+4.2123
+0.218
+Multi-server
+16
+600
+128
+8.00e-04
+10.7
+4.3686
+0.207
+Scaling efficiency analysis
+Mode
+GPUs
+Speedup
+Efficiency
+Throughput (tokens/sec)
+Single GPU
+1
+1.00x
+100.0%
+112,364
+Multi-GPU
+8
+2.31x
+28.9%
+259,885
+Multi-server
+16
+4.08x
+25.5%
+458,147
+Why not 8x/16x speedup?
+Our efficiency numbers (28.9% for 8 GPUs, 25.5% for 16 GPUs) are honest reflections of three bottlenecks:
+1. Model size bottleneck
+The 27M parameter model is too small to saturate modern GPUs:
+Each GPU completes its computation quickly
+GPUs spend more time waiting for gradient synchronization than computing
+Rule of thumb:
+Need ~100M+ parameters to efficiently utilize 8+ GPUs
+2. Communication overhead
+Gradient synchronization dominates for small models:
+# Multi-GPU uses NCCL all-reduce
+grads = jax.lax.pmean(grads, axis_name='devices')  # ← Time cost increases with GPUs
+Breakdown for our 27M model:
+Single GPU: 0% time on communication (no sync needed)
+8 GPUs: ~70% time on communication vs. computation
+16 GPUs: ~75% time on communication (inter-node adds latency)
+3. JIT compilation overhead
+JAX's JIT compilation adds fixed startup costs:
+First step: ~5-10 seconds for compilation
+Subsequent steps: Fast execution
+For short training runs, compilation is a higher percentage of total time
+Implementation guide
+Prerequisites
+# Install JAX with CUDA support
+pip install --upgrade "jax[cuda12]"
+# Install Flax and dependencies
+pip install flax optax requests numpy
+# Verify installation
+python3 -c "import jax; print(f'JAX devices: {jax.devices()}')"
+Step 1: Single GPU training
+python3 jax_scaling_benchmark.py \
+--mode single \
+--target-tokens 4915200 \
+--seq-len 64 \
+--batch-per-gpu 8 \
+--save-results single_gpu_results.json
+Step 2: Multi-GPU training (single node)
+python3 jax_scaling_benchmark.py \
+--mode multi-gpu \
+--gpus 8 \
+--target-tokens 4915200 \
+--seq-len 64 \
+--batch-per-gpu 8 \
+--save-results multi_gpu_results.json
+Step 3: Multi-node training (distributed)
+./run_jax_benchmark.sh
+Conclusion
+This guide demonstrates:
+JAX scales effectively
+from single GPU to multi-node clusters
+Controlled experiments
+reveal true scaling characteristics
+Communication overhead
+is real but manageable for large models
+Three distinct JAX patterns
+for different scaling scenarios
+Key takeaways:
+Small models (< 50M params): Limited scaling efficiency
+Medium models (100M-1B params): Good scaling to 8-16 GPUs
+Large models (1B+ params): Excellent scaling to 64+ GPUs
+Code appendix
+Complete training script:
+#!/usr/bin/env python3
+"""
+JAX LLM Scaling Benchmark - Properly Controlled with Learning Rate Scaling
+==========================================================================
+Measures pure scaling efficiency by controlling for total tokens processed
+with proper learning rate scaling for different batch sizes.
+Key principles:
+- Same total tokens processed across all configurations
+- Learning rate scaled by sqrt(batch_size_ratio)
+- Batch size per GPU kept constant (default: 8)
+- Steps adjusted inversely to global batch size
+Usage:
+python3 jax_scaling_benchmark.py --mode single --target-tokens 4915200
+python3 jax_scaling_benchmark.py --mode multi-gpu --gpus 8 --target-tokens 4915200
+python3 jax_scaling_benchmark.py --mode multi-server --rank 0 --world-size 2 --coordinator-ip 172.26.135.55 --target-tokens 4915200
+"""
+import os
+import sys
+import time
+import gc
+import re
+import argparse
+import json
+from typing import List, Tuple, Dict, Any
+from functools import partial
+def parse_args():
+parser = argparse.ArgumentParser(description='JAX LLM Scaling Benchmark with Controlled Variables')
+parser.add_argument('--mode', choices=['single', 'multi-gpu', 'multi-server', 'all', 'compare'],
+default='all', help='Which experiment to run')
+# Critical: Control total tokens, not epochs
+parser.add_argument('--target-tokens', type=int, default=4915200,
+help='Total tokens to process (controls training duration)')
+parser.add_argument('--seq-len', type=int, default=64,
+help='Sequence length')
+# Batch size PER GPU (kept constant for fair comparison)
+parser.add_argument('--batch-per-gpu', type=int, default=8,
+help='Batch size per GPU (kept constant across configs)')
+# Multi-GPU args
+parser.add_argument('--gpus', type=int, default=8, help='Number of GPUs for multi-GPU mode')
+# Multi-server args
+parser.add_argument('--rank', type=int, help='Rank for multi-server mode')
+parser.add_argument('--world-size', type=int, default=2, help='World size for multi-server mode')
+parser.add_argument('--coordinator-ip', type=str, help='Coordinator IP for multi-server mode')
+parser.add_argument('--coordinator-port', type=int, default=12345, help='Coordinator port')
+# Results management
+parser.add_argument('--save-results', type=str, default='jax_scaling_results.json',
+help='File to save results')
+parser.add_argument('--load-results', type=str, help='File to load previous results from')
+return parser.parse_args()
+def calculate_training_steps(target_tokens: int, seq_len: int, global_batch_size: int) -> int:
+"""
+Calculate number of training steps needed to process target_tokens.
+Key formula: steps = target_tokens / (seq_len * global_batch_size)
+"""
+tokens_per_step = seq_len * global_batch_size
+steps = target_tokens // tokens_per_step
+print(f"📊 Training budget:")
+print(f"   Target tokens: {target_tokens:,}")
+print(f"   Tokens per step: {tokens_per_step:,} (seq_len={seq_len} × batch={global_batch_size})")
+print(f"   Required steps: {steps:,}")
+return steps
+def configure_environment(args):
+"""Configure JAX environment based on mode"""
+print("🔧 Configuring environment...")
+# Basic JAX configuration
+os.environ['XLA_PYTHON_CLIENT_PREALLOCATE'] = 'false'
+os.environ['XLA_PYTHON_CLIENT_MEM_FRACTION'] = '0.8'
+os.environ['XLA_FLAGS'] = '--xla_gpu_enable_triton_gemm=false'
+# Multi-server specific configuration
+if args.mode == 'multi-server' and args.rank is not None:
+coordinator_address = f"{args.coordinator_ip}:{args.coordinator_port}"
+os.environ['JAX_COORDINATOR_ADDRESS'] = coordinator_address
+os.environ['JAX_PROCESS_COUNT'] = str(args.world_size)
+os.environ['JAX_PROCESS_INDEX'] = str(args.rank)
+# NCCL settings
+os.environ['NCCL_DEBUG'] = 'WARN'
+os.environ['NCCL_TREE_THRESHOLD'] = '0'
+os.environ['NCCL_P2P_DISABLE'] = '1'
+print(f"✓ Distributed environment configured for rank {args.rank}")
+else:
+print("✓ Single-node environment configured")
+# Parse arguments and configure environment
+args = parse_args()
+configure_environment(args)
+# Now import JAX and dependencies
+import jax
+import jax.numpy as jnp
+from jax import random, jit, grad, pmap
+import flax.linen as nn
+from flax.training import train_state
+import optax
+import numpy as np
+import requests
+# Initialize distributed if needed
+if args.mode == 'multi-server' and args.rank is not None:
+print(f"🌐 Initializing JAX distributed for rank {args.rank}...")
+try:
+jax.distributed.initialize(
+coordinator_address=os.environ.get('JAX_COORDINATOR_ADDRESS'),
+num_processes=int(os.environ.get('JAX_PROCESS_COUNT', '1')),
+process_id=int(os.environ.get('JAX_PROCESS_INDEX', '0')),
+initialization_timeout=300
+)
+print(f"✓ JAX distributed initialized for rank {args.rank}")
+except Exception as e:
+print(f"❌ Distributed initialization failed: {e}")
+sys.exit(1)
+print(f"📱 Available devices: {len(jax.devices())} ({jax.devices()})")
+# =============================================================================
+# DATA PROCESSING
+# =============================================================================
+def download_shakespeare():
+"""Download TinyShakespeare dataset with fallback"""
+print("📚 Downloading TinyShakespeare dataset...")
+url = "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt"
+try:
+response = requests.get(url, timeout=30)
+response.raise_for_status()
+text = response.text
+print(f"✓ Downloaded {len(text):,} characters")
+return text
+except Exception as e:
+print(f"⚠️  Download failed, using fallback...")
+fallback = """HAMLET:
+To be, or not to be, that is the question:
+Whether 'tis nobler in the mind to suffer
+The slings and arrows of outrageous fortune,
+Or to take arms against a sea of troubles
+And by opposing end them. To die: to sleep;
+No more; and by a sleep to say we end
+The heart-ache and the thousand natural shocks
+That flesh is heir to, 'tis a consummation
+Devoutly to be wish'd. To die, to sleep;
+To sleep: perchance to dream: ay, there's the rub;
+For in that sleep of death what dreams may come
+When we have shuffled off this mortal coil,
+Must give us pause: there's the respect
+That makes calamity of so long life.
+""" * 50
+print(f"✓ Using fallback text ({len(fallback):,} characters)")
+return fallback
+class SimpleWordTokenizer:
+"""Word-level tokenizer for Shakespeare text"""
+def __init__(self, text: str):
+text = re.sub(r'([.!?,:;()])', r' \1 ', text)
+text = re.sub(r'\s+', ' ', text)
+words = [w for w in text.split() if w.strip()]
+word_counts = {}
+for word in words:
+word_counts[word] = word_counts.get(word, 0) + 1
+vocab_words = ['<PAD>']
+sorted_words = sorted(word_counts.items(), key=lambda x: x[1], reverse=True)
+for word, count in sorted_words[:2000]:
+if word not in vocab_words:
+vocab_words.append(word)
+self.vocab_size = len(vocab_words)
+self.word_to_idx = {word: i for i, word in enumerate(vocab_words)}
+self.idx_to_word = {i: word for i, word in enumerate(vocab_words)}
+self.processed_words = words
+print(f"📝 Tokenizer: {self.vocab_size} vocab, {len(words):,} words")
+def encode(self, text: str) -> List[int]:
+text = re.sub(r'([.!?,:;()])', r' \1 ', text)
+text = re.sub(r'\s+', ' ', text)
+words = [w for w in text.split() if w.strip()]
+return [self.word_to_idx.get(word, 0) for word in words]
+def decode(self, tokens: List[int]) -> str:
+words = []
+for tok in tokens:
+if tok == 0:
+continue
+word = self.idx_to_word.get(tok, '')
+if word:
+words.append(word)
+text = ' '.join(words)
+text = re.sub(r' ([.!?,:;()])', r'\1', text)
+return text.strip()
+def create_training_data(text: str, seq_len: int, batch_size: int, num_steps: int,
+mode: str = 'single', num_devices: int = 1,
+rank: int = 0, world_size: int = 1):
+"""
+Create training data with controlled number of steps.
+Key: We generate exactly num_steps batches to control total tokens processed.
+"""
+tokenizer = SimpleWordTokenizer(text)
+tokens = [tokenizer.word_to_idx.get(word, 0) for word in tokenizer.processed_words]
+sequences = []
+labels = []
+# Generate sequences with sliding window
+step_size = seq_len // 4
+for i in range(0, len(tokens) - seq_len, step_size):
+if i + seq_len + 1 < len(tokens):
+seq = tokens[i:i + seq_len]
+label = tokens[i + 1:i + seq_len + 1]
+sequences.append(seq)
+labels.append(label)
+sequences = jnp.array(sequences, dtype=jnp.int32)
+labels = jnp.array(labels, dtype=jnp.int32)
+# We'll cycle through data if needed to hit exact num_steps
+total_examples_needed = num_steps * batch_size
+if mode == 'single':
+# Replicate data if needed to hit target steps
+if len(sequences) < total_examples_needed:
+repeats = (total_examples_needed // len(sequences)) + 1
+sequences = jnp.tile(sequences, (repeats, 1))[:total_examples_needed]
+labels = jnp.tile(labels, (repeats, 1))[:total_examples_needed]
+else:
+sequences = sequences[:total_examples_needed]
+labels = labels[:total_examples_needed]
+sequences = sequences.reshape(num_steps, batch_size, seq_len)
+labels = labels.reshape(num_steps, batch_size, seq_len)
+batches = [(sequences[i], labels[i]) for i in range(num_steps)]
+elif mode == 'multi-gpu':
+batch_per_device = batch_size // num_devices
+if len(sequences) < total_examples_needed:
+repeats = (total_examples_needed // len(sequences)) + 1
+sequences = jnp.tile(sequences, (repeats, 1))[:total_examples_needed]
+labels = jnp.tile(labels, (repeats, 1))[:total_examples_needed]
+else:
+sequences = sequences[:total_examples_needed]
+labels = labels[:total_examples_needed]
+sequences = sequences.reshape(num_steps, num_devices, batch_per_device, seq_len)
+labels = labels.reshape(num_steps, num_devices, batch_per_device, seq_len)
+batches = [(sequences[i], labels[i]) for i in range(num_steps)]
+elif mode == 'multi-server':
+# Each rank gets 1/world_size of the data
+local_batch_size = batch_size // world_size
+local_examples_needed = num_steps * local_batch_size
+# Partition data by rank
+examples_per_rank = len(sequences) // world_size
+start_idx = rank * examples_per_rank
+end_idx = start_idx + examples_per_rank
+rank_sequences = sequences[start_idx:end_idx]
+rank_labels = labels[start_idx:end_idx]
+if len(rank_sequences) < local_examples_needed:
+repeats = (local_examples_needed // len(rank_sequences)) + 1
+rank_sequences = jnp.tile(rank_sequences, (repeats, 1))[:local_examples_needed]
+rank_labels = jnp.tile(rank_labels, (repeats, 1))[:local_examples_needed]
+else:
+rank_sequences = rank_sequences[:local_examples_needed]
+rank_labels = rank_labels[:local_examples_needed]
+rank_sequences = rank_sequences.reshape(num_steps, local_batch_size, seq_len)
+rank_labels = rank_labels.reshape(num_steps, local_batch_size, seq_len)
+batches = [(rank_sequences[i], rank_labels[i]) for i in range(num_steps)]
+print(f"📊 Data created: {len(batches)} batches (exactly {num_steps} steps)")
+print(f"   Total tokens this config will process: {num_steps * batch_size * seq_len:,}")
+return batches, tokenizer
+# =============================================================================
+# MODEL ARCHITECTURE
+# =============================================================================
+class SimpleAttention(nn.Module):
+d_model: int
+num_heads: int
+def setup(self):
+assert self.d_model % self.num_heads == 0
+self.head_dim = self.d_model // self.num_heads
+self.qkv_proj = nn.Dense(3 * self.d_model, use_bias=False)
+self.out_proj = nn.Dense(self.d_model, use_bias=False)
+def __call__(self, x, training=False):
+batch_size, seq_len = x.shape[:2]
+qkv = self.qkv_proj(x)
+qkv = qkv.reshape(batch_size, seq_len, 3, self.num_heads, self.head_dim)
+qkv = qkv.transpose(2, 0, 3, 1, 4)
+q, k, v = qkv[0], qkv[1], qkv[2]
+scale = 1.0 / jnp.sqrt(self.head_dim)
+attn_scores = jnp.einsum('bhqd,bhkd->bhqk', q, k) * scale
+mask = jnp.tril(jnp.ones((seq_len, seq_len)))
+attn_scores = jnp.where(mask, attn_scores, -1e9)
+attn_weights = jax.nn.softmax(attn_scores, axis=-1)
+attn_out = jnp.einsum('bhqk,bhkd->bhqd', attn_weights, v)
+attn_out = attn_out.transpose(0, 2, 1, 3).reshape(batch_size, seq_len, self.d_model)
+return self.out_proj(attn_out)
+class SimpleFeedForward(nn.Module):
+d_model: int
+d_ff: int
+def setup(self):
+self.w1 = nn.Dense(self.d_ff, use_bias=False)
+self.w2 = nn.Dense(self.d_model, use_bias=False)
+def __call__(self, x, training=False):
+return self.w2(jax.nn.relu(self.w1(x)))
+class TransformerBlock(nn.Module):
+d_model: int
+num_heads: int
+d_ff: int
+def setup(self):
+self.ln1 = nn.LayerNorm()
+self.ln2 = nn.LayerNorm()
+self.attention = SimpleAttention(self.d_model, self.num_heads)
+self.feed_forward = SimpleFeedForward(self.d_model, self.d_ff)
+def __call__(self, x, training=False):
+x = x + self.attention(self.ln1(x), training=training)
+x = x + self.feed_forward(self.ln2(x), training=training)
+return x
+class SimpleWordLLM(nn.Module):
+vocab_size: int
+d_model: int = 512
+num_heads: int = 8
+num_layers: int = 8
+d_ff: int = 2048
+max_seq_len: int = 64
+def setup(self):
+self.token_embedding = nn.Embed(self.vocab_size, self.d_model)
+self.position_embedding = nn.Embed(self.max_seq_len, self.d_model)
+self.blocks = [
+TransformerBlock(
+d_model=self.d_model,
+num_heads=self.num_heads,
+d_ff=self.d_ff
+) for _ in range(self.num_layers)
+]
+self.ln_final = nn.LayerNorm()
+self.output_proj = nn.Dense(self.vocab_size, use_bias=False)
+def __call__(self, input_ids, training=False):
+batch_size, seq_len = input_ids.shape
+token_emb = self.token_embedding(input_ids)
+pos_ids = jnp.arange(seq_len)[None, :]
+pos_emb = self.position_embedding(pos_ids)
+x = token_emb + pos_emb
+for block in self.blocks:
+x = block(x, training=training)
+x = self.ln_final(x)
+logits = self.output_proj(x)
+return logits
+# =============================================================================
+# TRAINING FUNCTIONS
+# =============================================================================
+def create_train_state(rng, model, input_shape, learning_rate=2e-4):
+print(f"🔧 Initializing model...")
+print(f"   Learning rate: {learning_rate:.2e}")
+dummy_input = jnp.ones(input_shape, dtype=jnp.int32)
+params = model.init(rng, dummy_input, training=False)
+param_count = sum(x.size for x in jax.tree_util.tree_leaves(params))
+print(f"✓ Model: {param_count:,} parameters ({param_count/1e6:.1f}M)")
+optimizer = optax.chain(
+optax.clip_by_global_norm(1.0),
+optax.adamw(learning_rate, weight_decay=0.01, b1=0.9, b2=0.95)
+)
+return train_state.TrainState.create(
+apply_fn=model.apply,
+params=params,
+tx=optimizer
+)
+def compute_metrics(params, apply_fn, batch):
+inputs, labels = batch
+logits = apply_fn(params, inputs, training=True)
+loss = optax.softmax_cross_entropy_with_integer_labels(
+logits.reshape(-1, logits.shape[-1]),
+labels.reshape(-1)
+)
+mean_loss = jnp.mean(loss)
+predictions = jnp.argmax(logits, axis=-1)
+accuracy = jnp.mean(predictions == labels)
+perplexity = jnp.exp(mean_loss)
+return {
+'loss': mean_loss,
+'accuracy': accuracy,
+'perplexity': perplexity
+}
+@jit
+def single_gpu_train_step(state, batch):
+def loss_fn(params):
+metrics = compute_metrics(params, state.apply_fn, batch)
+return metrics['loss']
+loss, grads = jax.value_and_grad(loss_fn)(state.params)
+new_state = state.apply_gradients(grads=grads)
+metrics = compute_metrics(new_state.params, state.apply_fn, batch)
+return new_state, metrics
+@partial(pmap, axis_name='devices')
+def multi_gpu_train_step(state, batch):
+def loss_fn(params):
+metrics = compute_metrics(params, state.apply_fn, batch)
+return metrics['loss']
+loss, grads = jax.value_and_grad(loss_fn)(state.params)
+grads = jax.lax.pmean(grads, axis_name='devices')
+new_state = state.apply_gradients(grads=grads)
+metrics = compute_metrics(new_state.params, state.apply_fn, batch)
+metrics = jax.lax.pmean(metrics, axis_name='devices')
+return new_state, metrics
+# =============================================================================
+# TRAINING MODES WITH CONTROLLED TOKEN BUDGET AND LR SCALING
+# =============================================================================
+def run_single_gpu_training(text: str, target_tokens: int, seq_len: int, batch_per_gpu: int):
+"""Run single GPU training with controlled token budget"""
+print(f"\n{'='*60}")
+print(f"SINGLE GPU TRAINING")
+print(f"{'='*60}")
+device = jax.devices("gpu")[0] if jax.devices("gpu") else jax.devices()[0]
+print(f"🖥️  Device: {device}")
+# Calculate training parameters
+global_batch_size = batch_per_gpu  # Only 1 GPU
+num_steps = calculate_training_steps(target_tokens, seq_len, global_batch_size)
+# Base learning rate for single GPU
+base_lr = 2e-4
+learning_rate = base_lr
+print(f"📊 Training configuration:")
+print(f"   Batch per GPU: {batch_per_gpu}")
+print(f"   Global batch size: {global_batch_size}")
+print(f"   Learning rate: {learning_rate:.2e} (base)")
+# Create data
+train_batches, tokenizer = create_training_data(
+text, seq_len=seq_len, batch_size=global_batch_size,
+num_steps=num_steps, mode='single'
+)
+# Create model
+model = SimpleWordLLM(
+vocab_size=tokenizer.vocab_size,
+d_model=512, num_heads=8, num_layers=8, d_ff=2048, max_seq_len=seq_len
+)
+rng = random.PRNGKey(42)
+state = create_train_state(rng, model, (global_batch_size, seq_len), learning_rate=learning_rate)
+state = jax.device_put(state, device)
+print(f"\n🚀 Starting training...")
+print(f"   Steps: {num_steps}")
+print(f"   Global batch size: {global_batch_size}")
+print(f"   Target tokens: {target_tokens:,}")
+start_time = time.time()
+# Training loop
+step_losses = []
+step_accuracies = []
+for step in range(num_steps):
+batch = train_batches[step]
+batch = jax.device_put(batch, device)
+state, metrics = single_gpu_train_step(state, batch)
+step_losses.append(float(metrics['loss']))
+step_accuracies.append(float(metrics['accuracy']))
+# Progress logging every 10% of steps
+if (step + 1) % max(1, num_steps // 10) == 0:
+avg_loss = sum(step_losses) / len(step_losses)
+avg_acc = sum(step_accuracies) / len(step_accuracies)
+elapsed = time.time() - start_time
+tokens_processed = (step + 1) * global_batch_size * seq_len
+tokens_per_sec = tokens_processed / elapsed if elapsed > 0 else 0
+print(f"   Step {step+1:4d}/{num_steps}: Loss={avg_loss:.4f}, Acc={avg_acc:.3f}, "
+f"Tokens/sec={tokens_per_sec:,.0f}")
+total_time = time.time() - start_time
+final_loss = sum(step_losses[-100:]) / min(100, len(step_losses))
+final_accuracy = sum(step_accuracies[-100:]) / min(100, len(step_accuracies))
+tokens_per_sec = target_tokens / total_time
+print(f"\n✅ Single GPU training complete!")
+print(f"   Total time: {total_time:.1f}s")
+print(f"   Final loss: {final_loss:.4f}")
+print(f"   Final accuracy: {final_accuracy:.3f}")
+print(f"   Throughput: {tokens_per_sec:,.0f} tokens/sec")
+results = {
+'mode': 'single-gpu',
+'training_time': total_time,
+'final_loss': final_loss,
+'final_accuracy': final_accuracy,
+'gpus': 1,
+'global_batch_size': global_batch_size,
+'batch_per_gpu': batch_per_gpu,
+'steps': num_steps,
+'target_tokens': target_tokens,
+'tokens_per_sec': tokens_per_sec,
+'learning_rate': learning_rate,
+'speedup': 1.0,
+'efficiency': 1.0
+}
+return results
+def run_multi_gpu_training(text: str, num_gpus: int, target_tokens: int, seq_len: int, batch_per_gpu: int):
+"""Run multi-GPU traini

@@ -1,0 +1,29 @@
+SOURCE_URL: https://lambda.ai/blog/lambda-appoints-charles-fisher-as-chief-financial-officer
+SCRAPED_AT: 2026-04-10T16:44:31.275265
+COMPANY: lambda labs
+TYPE: ir
+TITLE: Lambda appoints Charles Fisher as Chief Financial Officer
+DATE: 2026-04-10
+COMPANIES_MENTIONED: intel, lambda
+---
+
+Lambda appoints Charles Fisher as Chief Financial Officer
+Lambda
+February 19, 2026
+• 2 min read
+Seasoned finance executive brings decades of experience to support Lambda’s continued growth
+SAN FRANCISCO, CA, FEBRUARY 19, 2026
+—
+Lambda,
+the Superintelligence Cloud, today announced the appointment of Charles Fisher as Chief Financial Officer. Fisher will lead Lambda’s capital strategy and financial operations as the company enters its next phase of growth.
+Fisher joins from Turo, the world’s largest car-sharing marketplace, where he served as Chief Financial Officer and, prior to that, as EVP of Corporate Finance & Development at Charter Communications, the second largest broadband provider in the US. With his deep experience managing large, complex balance sheets, he’ll be instrumental in expanding Lambda’s capital markets capabilities to support its continued rapid growth.
+"Lambda is building the world’s AI infrastructure; this effort requires the thoughtful formation and allocation of capital at a massive scale,” said Stephen Balaban, co-founder and CEO of Lambda. “Charles brings decades of experience from some of the fastest-growing and most capital-intensive businesses in America.”
+Fisher succeeds Heather Planishek, who stepped into the CFO role from Lambda’s Board of Directors to strengthen Lambda’s financial operations and scale the team during this critical phase in the company’s evolution. Fisher’s appointment comes as Lambda continues to expand its leadership in AI infrastructure, serving a growing base of enterprise and hyperscale customers.
+“Lambda is building critical foundations for the AI-driven economy,” said Fisher. “I’m energized by the company’s ambition and the scale of the opportunity ahead. Building the financial infrastructure and capital framework to support sustained, long-term growth will be a key priority as Lambda continues to rise to meet the growing need for hyperscale AI infrastructure.”
+About Lambda
+Lambda, The Superintelligence Cloud, is a leader in AI cloud infrastructure serving tens of thousands of customers.
+Founded in 2012 by machine learning engineers published at NeurIPS and ICCV, Lambda builds supercomputers for AI training and inference.
+The company’s customers range from AI researchers to enterprises and hyperscalers.
+Lambda's mission is to make compute as ubiquitous as electricity and give everyone the power of superintelligence. One person, one GPU.
+Media contact
+pr@lambda.ai
