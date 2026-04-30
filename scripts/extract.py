@@ -170,7 +170,7 @@ def extract_from_text(client: anthropic.Anthropic, text: str, filename: str) -> 
         raw = re.sub(r"\n?```$", "", raw)
         rows = json.loads(raw)
     except (json.JSONDecodeError, IndexError, anthropic.APIError) as exc:
-        print(f"    ⚠  parse/API error for {filename}: {exc}")
+        print(f"    [!] parse/API error for {filename}: {exc}")
         return []
 
     out = []
@@ -190,7 +190,15 @@ def extract_from_text(client: anthropic.Anthropic, text: str, filename: str) -> 
     return out
 
 
+_GARBAGE_PATTERNS = ("skip_to_", "footer", "main_content", "cookie", "navigation")
+
 def build_graph(extractions: list[dict]) -> dict:
+    # Filter out scraper artifacts (navigation elements, footers, etc.)
+    extractions = [
+        e for e in extractions
+        if not any(pat in (e.get("source_file") or "").lower() for pat in _GARBAGE_PATTERNS)
+    ]
+
     # Count company appearances to derive node size
     counts: dict[str, int] = {}
     for e in extractions:
@@ -206,7 +214,9 @@ def build_graph(extractions: list[dict]) -> dict:
         size = max(1, min(5, 1 + raw_size // 2))
         nodes.append({"id": company, "size": size})
 
-    # Deduplicate edges: keep highest-confidence row per (src, tgt) pair
+    # Deduplicate edges: keep highest-confidence row per (src, tgt, source_file) triplet.
+    # This preserves multiple real transactions between the same pair (different articles)
+    # while collapsing repeated extractions from the same article.
     best: dict[tuple, dict] = {}
     for e in extractions:
         src  = e.get("company_paying")
@@ -214,12 +224,29 @@ def build_graph(extractions: list[dict]) -> dict:
         conf = float(e.get("confidence") or 0)
         if not src or not tgt or conf < MIN_CONFIDENCE:
             continue
-        key = (src, tgt)
-        if key not in best or conf > float(best[key].get("confidence", 0)):
+        source_file = e.get("source_file") or ""
+        key = (src, tgt, source_file)
+        if key not in best:
             best[key] = e
+        else:
+            cur_conf = float(best[key].get("confidence", 0))
+            cur_has_url = bool(best[key].get("source_url"))
+            new_has_url = bool(e.get("source_url"))
+            if conf > cur_conf or (new_has_url and not cur_has_url and conf >= cur_conf - 0.1):
+                best[key] = e
 
+    # Sort by (src, tgt, confidence desc) so highest-confidence edges come first
+    sorted_best = sorted(best.items(), key=lambda kv: (kv[0][0], kv[0][1], -float(kv[1].get("confidence", 0))))
+
+    # Cap parallel edges per (src, tgt) direction to keep the scene readable
+    MAX_PARALLEL = 5
+    pair_count: dict[tuple, int] = {}
     edges = []
-    for (src, tgt), e in sorted(best.items()):
+    for (src, tgt, _), e in sorted_best:
+        pair = (src, tgt)
+        if pair_count.get(pair, 0) >= MAX_PARALLEL:
+            continue
+        pair_count[pair] = pair_count.get(pair, 0) + 1
         edge: dict = {
             "source":      src,
             "target":      tgt,
@@ -252,9 +279,32 @@ def get_source_url(path: Path) -> str:
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 def main() -> None:
-    client = anthropic.Anthropic()
+    import argparse
+    parser = argparse.ArgumentParser(description="Extract financial relationships from scraped articles")
+    parser.add_argument("--rebuild-only", action="store_true",
+                        help="Rebuild graph.json from existing extractions only — no API calls")
+    args = parser.parse_args()
 
     OUT_DIR.mkdir(exist_ok=True)
+
+    # ── Load existing extractions ────────────────────────────────────────────
+    existing_extractions: list[dict] = []
+    already_processed: set[str] = set()
+    if EXTRACTIONS_OUT.exists():
+        try:
+            existing_extractions = json.loads(EXTRACTIONS_OUT.read_text(encoding="utf-8"))
+            already_processed = {e["source_file"] for e in existing_extractions if "source_file" in e}
+        except Exception:
+            pass
+
+    if args.rebuild_only:
+        print(f"--rebuild-only: rebuilding graph from {len(existing_extractions)} existing extractions…")
+        graph = build_graph(existing_extractions)
+        GRAPH_OUT.write_text(json.dumps(graph, indent=2), encoding="utf-8")
+        print(f"Built graph: {len(graph['nodes'])} nodes, {len(graph['edges'])} edges -> {GRAPH_OUT}")
+        return
+
+    client = anthropic.Anthropic()
 
     # Collect all .txt files from both raw scrape dirs and demo dir
     txt_files = []
@@ -264,16 +314,6 @@ def main() -> None:
 
     # Skip metadata-only files (header lines only, < 300 chars)
     txt_files = [p for p in txt_files if p.stat().st_size > 300]
-
-    # ── Load existing extractions so we only process new files ───────────────
-    existing_extractions: list[dict] = []
-    already_processed: set[str] = set()
-    if EXTRACTIONS_OUT.exists():
-        try:
-            existing_extractions = json.loads(EXTRACTIONS_OUT.read_text(encoding="utf-8"))
-            already_processed = {e["source_file"] for e in existing_extractions if "source_file" in e}
-        except Exception:
-            pass
 
     # ── Build filename → path index for backfilling source_url ───────────────
     file_index: dict[str, Path] = {}
@@ -294,7 +334,7 @@ def main() -> None:
                     backfilled += 1
     if backfilled:
         print(f"Backfilled source_url for {backfilled} existing extraction(s)")
-        EXTRACTIONS_OUT.write_text(json.dumps(existing_extractions, indent=2, ensure_ascii=False))
+        EXTRACTIONS_OUT.write_text(json.dumps(existing_extractions, indent=2, ensure_ascii=False), encoding='utf-8')
 
     new_files = [p for p in txt_files if p.name not in already_processed]
     print(f"Found {len(txt_files)} total file(s), {len(already_processed)} already processed, "
@@ -303,7 +343,7 @@ def main() -> None:
     if not new_files:
         print("Nothing new to process. Re-building graph from existing extractions…")
         graph = build_graph(existing_extractions)
-        GRAPH_OUT.write_text(json.dumps(graph, indent=2))
+        GRAPH_OUT.write_text(json.dumps(graph, indent=2), encoding='utf-8')
         print(f"Built graph: {len(graph['nodes'])} nodes, {len(graph['edges'])} edges → {GRAPH_OUT}")
         return
 
@@ -328,12 +368,12 @@ def main() -> None:
         new_extractions.extend(rows)
 
     all_extractions = existing_extractions + new_extractions
-    EXTRACTIONS_OUT.write_text(json.dumps(all_extractions, indent=2))
+    EXTRACTIONS_OUT.write_text(json.dumps(all_extractions, indent=2), encoding='utf-8')
     print(f"\nSaved {len(all_extractions)} total extractions "
           f"(+{len(new_extractions)} new) → {EXTRACTIONS_OUT}")
 
     graph = build_graph(all_extractions)
-    GRAPH_OUT.write_text(json.dumps(graph, indent=2))
+    GRAPH_OUT.write_text(json.dumps(graph, indent=2), encoding='utf-8')
     print(f"Built graph: {len(graph['nodes'])} nodes, {len(graph['edges'])} edges → {GRAPH_OUT}")
     print("\nDone. Open http://localhost:8000 (run server.py first) to view.")
 

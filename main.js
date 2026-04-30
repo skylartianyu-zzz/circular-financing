@@ -138,11 +138,13 @@ let lastCapsRefresh = null;
 const edgeObjects  = [];  // { tube, hitMesh, arrowMesh, tubeMat, arrowMat, edgeData, sweepProg }
 const nodeObjects  = [];  // { mesh, nodeData, iconSprite }
 
-// Costco scale reference
-let costcoMesh      = null;
-let costcoLabel     = null;   // CSS2DObject
-let costcoVisible   = true;
-const costcoNDC     = new THREE.Vector2(-0.80, -0.76);  // screen-space anchor
+// Scale reference spheres
+const SCALE_REFS = [
+  { key: '_costco', name: 'COSTCO', icon: 'costco.png', color: 0xcc3333 },
+  { key: '_mattel', name: 'MATTEL', icon: 'mattel.jpg',  color: 0x3355cc },
+];
+let scaleMeshes  = [];   // [{ mesh, iconSprite, key }]
+let scaleVisible = false;
 
 const texLoader = new THREE.TextureLoader();
 
@@ -388,15 +390,13 @@ function addNode(nodeData) {
   mesh.position.set(nodeData.px, nodeData.py, nodeData.pz);
   scene.add(mesh);
 
-  // Billboard label: company name + market cap line
+  // CSS2DObject label — crisp browser-rendered font; position updated per frame
   const wrap = document.createElement('div');
   wrap.className = 'node-label-wrap';
-
   const nameLine = document.createElement('div');
   nameLine.className   = 'node-name';
   nameLine.textContent = nodeData.id.toUpperCase();
   wrap.appendChild(nameLine);
-
   const cap = capLabel(nodeData.id);
   if (cap) {
     const capLine = document.createElement('div');
@@ -404,10 +404,12 @@ function addNode(nodeData) {
     capLine.textContent = cap;
     wrap.appendChild(capLine);
   }
-
   const label = new CSS2DObject(wrap);
-  label.position.set(0, r + 0.72, 0);
+  label.position.set(0, r, 0); // animate() moves it to the camera-facing surface each frame
   mesh.add(label);
+
+  // Logo icon sphere size (used to offset label above logo)
+  const logoH = Math.min(r * 1.1, r * 1.8);
 
   // Icon sprite — always faces camera, centered on sphere
   const iconFile = ICON_MAP[nodeData.id];
@@ -418,32 +420,26 @@ function addNode(nodeData) {
       tex => {
         tex.colorSpace = THREE.SRGBColorSpace;
         const spriteMat = new THREE.SpriteMaterial({
-          map:         tex,
-          transparent: true,
-          depthTest:   true,
-          sizeAttenuation: true,
+          map: tex, transparent: true, depthTest: true, sizeAttenuation: true,
         });
-        const sprite  = new THREE.Sprite(spriteMat);
-        const base    = r * 1.55;
-        const aspect  = tex.image ? (tex.image.width / tex.image.height) : 1;
-        sprite.scale.set(base * aspect, base, 1);
+        const sprite = new THREE.Sprite(spriteMat);
+        const aspect = tex.image ? (tex.image.width / tex.image.height) : 1;
+        const base   = Math.min(r * 1.1, r * 1.8);
+        sprite.scale.set(Math.min(base * aspect, r * 1.8), base, 1);
         sprite.position.copy(mesh.position);
         sprite.renderOrder = 2;
         scene.add(sprite);
-        // Store on the node entry (findIndex safe since load is async but nodeObjects is already pushed)
         const entry = nodeObjects.find(o => o.mesh === mesh);
         if (entry) entry.iconSprite = sprite;
       },
-      undefined,
-      () => { /* icon file not found — skip silently */ }
+      undefined, () => {}
     );
   }
 
-  // Glow light parented to mesh so it moves with it
   const glowLight = new THREE.PointLight(satHex, 0, r * 10);
   mesh.add(glowLight);
 
-  nodeObjects.push({ mesh, nodeData, iconSprite: null, label, satColor, pastColor, selected: false, glowLight, baseY: nodeData.py });
+  nodeObjects.push({ mesh, nodeData, iconSprite: null, label, logoH, satColor, pastColor, selected: false, glowLight, baseY: nodeData.py });
 }
 
 // ─── Add Edge ─────────────────────────────────────────────────────────────────
@@ -465,15 +461,15 @@ function addEdge(edgeData, posMap, allEdges) {
   let perp = new THREE.Vector3().crossVectors(dirN, new THREE.Vector3(0, 1, 0)).normalize();
   if (perp.lengthSq() < 0.01) perp.set(1, 0, 0);
 
-  const hasReverse = allEdges.some(e => e.source === edgeData.target && e.target === edgeData.source);
-  const firstIdx   = allEdges.findIndex(e =>
-    (e.source === edgeData.source && e.target === edgeData.target) ||
-    (e.source === edgeData.target && e.target === edgeData.source)
-  );
-  const sign = hasReverse && allEdges.indexOf(edgeData) !== firstIdx ? -1 : 1;
+  // Spread parallel edges: each A→B edge gets a unique bend offset
+  const sameDirEdges = allEdges.filter(e => e.source === edgeData.source && e.target === edgeData.target);
+  const sameDirIdx   = sameDirEdges.indexOf(edgeData);
+  // Lexicographic sign keeps A→B and B→A consistently on opposite sides
+  const lexSign    = edgeData.source < edgeData.target ? 1 : -1;
+  const bendFactor = lexSign * (0.28 + 0.18 * sameDirIdx);
 
   const mid     = new THREE.Vector3().addVectors(start, end).multiplyScalar(0.5);
-  const control = mid.clone().add(perp.clone().multiplyScalar(sign * len * 0.30));
+  const control = mid.clone().add(perp.clone().multiplyScalar(bendFactor * len));
   const curve   = new THREE.QuadraticBezierCurve3(start, control, end);
 
   // ── Visual tube with sweep shader ─────────────────────────────────────────
@@ -525,7 +521,7 @@ function addEdge(edgeData, posMap, allEdges) {
   edgeObjects.push({
     tube, hitMesh, arrowMesh, tubeMat, arrowMat, edgeData,
     sweepProg: -1.0,   // -1 = idle
-    sign, curve, amountAnchor,
+    bendFactor, curve, amountAnchor,
   });
 }
 
@@ -551,7 +547,7 @@ function rebuildEdge(obj) {
   if (perp.lengthSq() < 0.01) perp.set(1, 0, 0);
 
   const mid     = new THREE.Vector3().addVectors(start, end).multiplyScalar(0.5);
-  const control = mid.clone().add(perp.clone().multiplyScalar(obj.sign * len * 0.30));
+  const control = mid.clone().add(perp.clone().multiplyScalar(obj.bendFactor * len));
   const curve   = new THREE.QuadraticBezierCurve3(start, control, end);
   obj.curve     = curve;
 
@@ -575,94 +571,148 @@ function rebuildEdge(obj) {
   if (obj.amountAnchor) obj.amountAnchor.position.copy(curve.getPoint(0.5));
 }
 
-// ─── Costco scale sphere ──────────────────────────────────────────────────────
-function buildCostcoSphere() {
-  const cap = marketCaps['_costco'] || 0;
-  const r   = cap > 0
-    ? Math.max(SPHERE_MIN, Math.min(SPHERE_MAX, SPHERE_FACTOR * Math.cbrt(cap / SPHERE_REF_CAP)))
-    : 1.00;
+// ─── Scale reference spheres ──────────────────────────────────────────────────
+function buildScaleSpheres() {
+  SCALE_REFS.forEach(ref => {
+    const cap = marketCaps[ref.key] || 0;
+    const r   = cap > 0
+      ? Math.max(SPHERE_MIN, Math.min(SPHERE_MAX, SPHERE_FACTOR * Math.cbrt(cap / SPHERE_REF_CAP)))
+      : 0.70;
 
-  const geo          = new THREE.SphereGeometry(r, 48, 48);
-  const costcoSatCol = new THREE.Color(0xcc3333);
-  const mat = new THREE.MeshPhysicalMaterial({
-    color:       toPastel(0xcc3333),
-    emissive:    costcoSatCol,
-    emissiveIntensity: 0,
-    metalness:   0.0,
-    roughness:   0.28,
-    transmission: 0.30,
-    thickness:   r * 1.2,
-    ior:         1.35,
-    iridescence: 0.20,
-    iridescenceIOR: 1.25,
-    iridescenceThicknessRange: [60, 180],
-    envMapIntensity: 0.9,
-    clearcoat:   0.3,
-    clearcoatRoughness: 0.3,
+    const geo    = new THREE.SphereGeometry(r, 48, 48);
+    const satCol = new THREE.Color(ref.color);
+    const mat    = new THREE.MeshPhysicalMaterial({
+      color:       toPastel(ref.color),
+      emissive:    satCol,
+      emissiveIntensity: 0,
+      metalness:   0.0,
+      roughness:   0.28,
+      transmission: 0.30,
+      thickness:   r * 1.2,
+      ior:         1.35,
+      iridescence: 0.20,
+      iridescenceIOR: 1.25,
+      iridescenceThicknessRange: [60, 180],
+      envMapIntensity: 0.9,
+      clearcoat:   0.3,
+      clearcoatRoughness: 0.3,
+    });
+
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.renderOrder = 0;
+    mesh.visible = scaleVisible;
+    scene.add(mesh);
+
+    const entry = { mesh, iconSprite: null, key: ref.key };
+    scaleMeshes.push(entry);
+
+    texLoader.load(`./icons/${ref.icon}`, tex => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const sm  = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true });
+      const sp  = new THREE.Sprite(sm);
+      const base   = Math.min(r * 1.1, r * 1.8);
+      const aspect = tex.image ? (tex.image.width / tex.image.height) : 1;
+      sp.scale.set(Math.min(base * aspect, r * 1.8), base, 1);
+      sp.renderOrder = 2;
+      sp.visible = scaleVisible;
+      scene.add(sp);
+      entry.iconSprite = sp;
+    }, undefined, () => {});
+
+    const wrap = document.createElement('div');
+    wrap.className = 'costco-label';
+    const capStr = cap > 0 ? `MCAP ${fmtUSD(cap)}  ·  PUBLIC` : '—';
+    wrap.innerHTML = `<div class="costco-name">${ref.name}</div>
+                      <div class="costco-cap">${capStr}</div>
+                      <div class="costco-sub">↑ FOR SCALE</div>`;
+    document.body.appendChild(wrap);
+    entry.labelEl = wrap;
   });
-
-  costcoMesh = new THREE.Mesh(geo, mat);
-  costcoMesh.renderOrder = 0;
-  scene.add(costcoMesh);
-
-  // Costco icon sprite
-  texLoader.load('./icons/costco.png', tex => {  // add costco.png to icons/ to enable
-    tex.colorSpace = THREE.SRGBColorSpace;
-    const sm = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
-    const sp      = new THREE.Sprite(sm);
-    const base    = r * 1.5;
-    const aspect  = tex.image ? (tex.image.width / tex.image.height) : 1;
-    sp.scale.set(base * aspect, base, 1);
-    sp.renderOrder = 3;
-    scene.add(sp);
-    costcoMesh.userData.iconSprite = sp;
-  }, undefined, () => {});
-
-  // Label
-  const wrap = document.createElement('div');
-  wrap.className = 'costco-label';
-  wrap.innerHTML = `<div class="costco-name">COSTCO</div>
-                    <div class="costco-sub">↑ FOR SCALE</div>
-                    <div class="costco-cap">${fmtUSD(cap)}</div>`;
-  costcoLabel = new CSS2DObject(wrap);
-  costcoLabel.position.set(0, r + 0.45, 0);
-  costcoMesh.add(costcoLabel);
+  if (document.documentElement.classList.contains('mobile')) buildMobileScaleRow();
 }
 
-function updateCostcoPosition() {
-  if (!costcoMesh || !costcoVisible) return;
+function buildMobileScaleRow() {
+  document.getElementById('m-scale-row')?.remove();
+  const row = document.createElement('div');
+  row.id = 'm-scale-row';
 
-  const d = camera.position.distanceTo(controls.target);
+  SCALE_REFS.forEach(ref => {
+    const cap = marketCaps[ref.key] || 0;
+    const r   = cap > 0
+      ? Math.max(SPHERE_MIN, Math.min(SPHERE_MAX, SPHERE_FACTOR * Math.cbrt(cap / SPHERE_REF_CAP)))
+      : SPHERE_MIN;
+    const pxR  = Math.max(5, Math.min(40, (r / SPHERE_FACTOR) * 20));
+    const diam = Math.round(pxR * 2);
+    const hex  = '#' + ref.color.toString(16).padStart(6, '0');
+
+    const item = document.createElement('div');
+    item.className = 'm-scale-item';
+
+    const ball = document.createElement('div');
+    ball.className = 'm-scale-ball';
+    ball.style.cssText = `width:${diam}px;height:${diam}px;background:${hex};opacity:0.80`;
+
+    const name = document.createElement('div');
+    name.className = 'm-scale-name';
+    name.textContent = ref.name;
+
+    const capLbl = document.createElement('div');
+    capLbl.className = 'm-scale-cap';
+    capLbl.textContent = cap > 0 ? fmtUSD(cap) : '—';
+
+    item.append(ball, name, capLbl);
+    row.append(item);
+  });
+
+  document.getElementById('m-scene-controls')?.append(row);
+}
+
+function updateScalePositions() {
+  if (!scaleMeshes.length || !scaleVisible) return;
+  if (document.documentElement.classList.contains('mobile')) return;
+
+  const d    = camera.position.distanceTo(controls.target);
   const vFOV = THREE.MathUtils.degToRad(camera.fov);
   const hFOV = 2 * Math.atan(Math.tan(vFOV / 2) * camera.aspect);
-
   const forward = controls.target.clone().sub(camera.position).normalize();
   const right   = new THREE.Vector3().crossVectors(forward, camera.up).normalize();
   const up      = new THREE.Vector3().crossVectors(right, forward);
 
-  // Anchor sphere centre just above the HIDE SCALE button
-  const btn = document.getElementById('costco-toggle');
-  let ndcX = -0.84, ndcY = -0.78;
+  // Desktop: anchor above the toggle button
+  let btn = document.getElementById('costco-toggle');
+  let btnCx  = window.innerWidth  * 0.08;
+  let btnTop = window.innerHeight * 0.88;
   if (btn) {
-    const rect   = btn.getBoundingClientRect();
-    const cx     = rect.left + rect.width / 2;
-    const r      = costcoMesh.geometry.parameters.radius;
-    const pxAbove = 18 + r * (window.innerHeight / (2 * Math.tan(vFOV / 2) * d));
-    const cy     = rect.top - pxAbove;
-    ndcX = (cx / window.innerWidth)  * 2 - 1;
-    ndcY = 1 - (cy / window.innerHeight) * 2;
+    const rect = btn.getBoundingClientRect();
+    if (rect.width > 0) { btnCx = rect.left + rect.width / 2; btnTop = rect.top; }
   }
 
-  const xOff = Math.tan(hFOV / 2) * d * ndcX;
-  const yOff = Math.tan(vFOV / 2) * d * ndcY;
+  const n = scaleMeshes.length;
+  scaleMeshes.forEach((s, i) => {
+    const r        = s.mesh.geometry.parameters.radius;
+    const spreadPx = 110;
+    const groupLeft = Math.max(btnCx - ((n - 1) / 2) * spreadPx, spreadPx * 0.55);
+    const xPx      = groupLeft + i * spreadPx;
+    const pxAbove  = 18 + r * (window.innerHeight / (2 * Math.tan(vFOV / 2) * d));
+    const yPx      = btnTop - pxAbove;
 
-  costcoMesh.position.copy(camera.position)
-    .addScaledVector(forward, d)
-    .addScaledVector(right, xOff)
-    .addScaledVector(up, yOff);
+    const ndcX = (xPx / window.innerWidth)  * 2 - 1;
+    const ndcY = 1 - (yPx / window.innerHeight) * 2;
+    const xOff = Math.tan(hFOV / 2) * d * ndcX;
+    const yOff = Math.tan(vFOV / 2) * d * ndcY;
 
-  const icon = costcoMesh.userData.iconSprite;
-  if (icon) icon.position.copy(costcoMesh.position);
+    s.mesh.position.copy(camera.position)
+      .addScaledVector(forward, d)
+      .addScaledVector(right, xOff)
+      .addScaledVector(up, yOff);
+    if (s.iconSprite) s.iconSprite.position.copy(s.mesh.position);
+
+    if (s.labelEl) {
+      const spherePxR = r * (window.innerHeight / (2 * Math.tan(vFOV / 2) * d));
+      s.labelEl.style.left = `${xPx}px`;
+      s.labelEl.style.top  = `${yPx - spherePxR - 6}px`;
+    }
+  });
 }
 
 // ─── Hover / Sweep ────────────────────────────────────────────────────────────
@@ -734,7 +784,7 @@ function onMouseMove(e) {
 
 function onMouseClick(e) {
   if (e.target.closest('#popup') || e.target.closest('#info-panel') ||
-      e.target.closest('#notes-panel') || e.target.closest('#nav-popup')) return;
+      e.target.closest('#notes-panel') || e.target.closest('#left-column')) return;
 
   const hitNode = pickNode(e.clientX, e.clientY);
   if (hitNode) {
@@ -921,12 +971,15 @@ function animate() {
     }
   });
 
-  // Float + glow for selected nodes AND nodes connected to the open-popup edge
+  // Float + glow for selected/hovered nodes and nodes connected to active/hovered edges
   const selSrc = selectedEdge?.edgeData.source;
   const selTgt = selectedEdge?.edgeData.target;
+  const hvSrc  = hoveredEdge?.edgeData.source;
+  const hvTgt  = hoveredEdge?.edgeData.target;
   nodeObjects.forEach(o => {
     const id = o.nodeData.id;
-    const active = o.selected || id === selSrc || id === selTgt;
+    const active = o.selected || id === selSrc || id === selTgt
+                || o === hoveredNode || id === hvSrc || id === hvTgt;
     const targetY = o.baseY + (active ? 0.55 : 0);
     o.mesh.position.y += (targetY - o.mesh.position.y) * 0.07;
     const targetGlow = active ? 2.8 : 0;
@@ -946,44 +999,245 @@ function animate() {
     });
   }
 
-  // Update icon sprites: always face camera, sit just in front of sphere surface
-  nodeObjects.forEach(({ mesh, iconSprite }) => {
-    if (!iconSprite) return;
-    const camDir = camera.position.clone().sub(mesh.position).normalize();
-    const r = mesh.geometry.parameters.radius;
-    iconSprite.position.copy(mesh.position).addScaledVector(camDir, r * 1.02);
-  });
-
-  // Occlusion culling for labels: hide if another sphere blocks the line-of-sight
+  // Update icon sprites + CSS2D label positions every frame
   {
-    const sphereMeshes = nodeObjects.map(o => o.mesh);
-    nodeObjects.forEach(({ mesh, label, iconSprite }) => {
-      const worldPos = new THREE.Vector3();
-      mesh.getWorldPosition(worldPos);
-      const dir = worldPos.clone().sub(camera.position);
-      const dist = dir.length();
-      occRaycaster.set(camera.position, dir.normalize());
-      occRaycaster.near = 0;
-      occRaycaster.far  = dist - mesh.geometry.parameters.radius * 0.5;
-      const hits = occRaycaster.intersectObjects(sphereMeshes, false);
-      const occluded = hits.some(h => h.object !== mesh);
-      if (label) label.element.style.opacity = occluded ? '0' : '';
+    const camDir   = new THREE.Vector3();
+    const right    = new THREE.Vector3();
+    const screenUp = new THREE.Vector3();
+    nodeObjects.forEach(({ mesh, iconSprite, label, logoH }) => {
+      const r = mesh.geometry.parameters.radius;
+      camDir.copy(camera.position).sub(mesh.position).normalize();
+
+      if (iconSprite) {
+        iconSprite.position.copy(mesh.position).addScaledVector(camDir, r * 1.02);
+      }
+
+      if (label) {
+        // Place CSS2D anchor on sphere's camera-facing surface, above the logo.
+        // label.position is in mesh LOCAL space (mesh has no rotation).
+        right.crossVectors(camDir, camera.up).normalize();
+        screenUp.crossVectors(right, camDir).normalize();
+        // Anchor = camDir*r*1.02 + screenUp*(logoH/2 + gap), in local space
+        const localCam = camDir.clone().multiplyScalar(r * 1.02);
+        const localUp  = screenUp.clone().multiplyScalar(logoH / 2 + 1.1);
+        label.position.copy(localCam).add(localUp);
+      }
     });
   }
 
-  // Costco sphere: keep pinned to bottom-left corner
-  updateCostcoPosition();
-  if (costcoMesh) {
-    const icon = costcoMesh.userData.iconSprite;
-    if (icon) {
-      const r = costcoMesh.geometry.parameters.radius;
-      const camDir = camera.position.clone().sub(costcoMesh.position).normalize();
-      icon.position.copy(costcoMesh.position).addScaledVector(camDir, r * 0.02);
-    }
+  // Raycasting occlusion: hide labels behind other spheres
+  {
+    const sphereMeshes = nodeObjects.map(o => o.mesh);
+    nodeObjects.forEach(({ mesh, label }) => {
+      if (!label) return;
+      const worldPos = new THREE.Vector3();
+      mesh.getWorldPosition(worldPos);
+      const dir  = worldPos.clone().sub(camera.position);
+      const dist = dir.length();
+      occRaycaster.set(camera.position, dir.normalize());
+      occRaycaster.near = 0;
+      occRaycaster.far  = dist - mesh.geometry.parameters.radius * 0.05;
+      const hits     = occRaycaster.intersectObjects(sphereMeshes, false);
+      const occluded = hits.some(h => h.object !== mesh);
+      label.element.style.opacity = occluded ? '0' : '';
+    });
   }
+
+  // Scale reference spheres: keep pinned above HIDE SCALE button
+  updateScalePositions();
+  scaleMeshes.forEach(s => {
+    if (s.iconSprite) {
+      const r      = s.mesh.geometry.parameters.radius;
+      const camDir = camera.position.clone().sub(s.mesh.position).normalize();
+      s.iconSprite.position.copy(s.mesh.position).addScaledVector(camDir, r * 1.02);
+    }
+  });
 
   renderer.render(scene, camera);
   labelRenderer.render(scene, camera);
+
+  // Append perspective scale to each CSS2D label AFTER labelRenderer sets its transform
+  {
+    nodeObjects.forEach(({ mesh, label }) => {
+      if (!label) return;
+      const dist = camera.position.distanceTo(mesh.position);
+      const s = Math.max(0.3, Math.min(1.8, 110 / dist));
+      label.element.style.transform     += ` scale(${s})`;
+      label.element.style.transformOrigin = 'center center';
+    });
+  }
+}
+
+// ─── Mobile layout ────────────────────────────────────────────────────────────
+function initMobile() {
+  const isMobile = document.documentElement.classList.contains('mobile');
+  if (!isMobile) return;
+
+  // In Opera DevTools emulation, window.innerHeight/Width reflect the TRUE desktop
+  // viewport, not the emulated one. We pin everything to actual innerWidth/Height
+  // so the layout works correctly regardless of environment.
+  const W = window.innerWidth;
+  const H = window.innerHeight;
+  const root = document.documentElement;
+  root.style.setProperty('--mvw', `${W}px`);
+  root.style.setProperty('--mvh', `${H}px`);
+
+  const mScroll   = document.getElementById('m-scroll');
+  const mHeader   = document.getElementById('m-header');
+  const mControls = document.getElementById('m-scene-controls');
+  const carousel  = document.getElementById('m-carousel');
+  const dots      = document.querySelectorAll('.m-dot');
+  const mHint     = document.getElementById('m-enter-hint');
+
+  // Carousel: update dots on scroll
+  carousel?.addEventListener('scroll', () => {
+    const idx = Math.round(carousel.scrollLeft / carousel.clientWidth);
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  }, { passive: true });
+
+  // Dots: click to jump to slide
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const i = parseInt(dot.dataset.slide ?? '0', 10);
+      carousel?.scrollTo({ left: i * carousel.clientWidth, behavior: 'smooth' });
+    });
+  });
+
+  let inScene = false;
+
+  function enterScene() {
+    if (inScene) return;
+    inScene = true;
+    mHeader?.classList.add('scene-active');
+    // Snap fully to scene section so intro content is fully out of view
+    if (mScroll) {
+      mScroll.scrollTop = H;
+      mScroll.style.overflowY = 'hidden';
+      mScroll.style.pointerEvents = 'none';
+    }
+    if (mHint) mHint.classList.remove('show');
+    if (mControls) mControls.style.display = 'flex';
+  }
+
+  function exitScene() {
+    if (!inScene) return;
+    inScene = false;
+    mHeader?.classList.remove('scene-active');
+    if (mControls) mControls.style.display = 'none';
+    if (mScroll) {
+      mScroll.style.overflowY = 'auto';
+      mScroll.style.pointerEvents = '';
+      // rAF ensures overflow:auto is applied before the scroll assignment
+      requestAnimationFrame(() => { mScroll.scrollTop = 0; });
+    }
+  }
+
+  // Entering scene via downward scroll
+  mScroll?.addEventListener('scroll', () => {
+    if (!inScene && mScroll.scrollTop >= H * 0.85) enterScene();
+  }, { passive: true });
+
+  document.getElementById('m-back-btn')?.addEventListener('click', exitScene);
+
+  // FAB toggle
+  const fabBtn     = document.getElementById('m-fab-btn');
+  const fabWrap    = document.getElementById('m-fab-wrap');
+  const fabActions = document.getElementById('m-fab-actions');
+  fabBtn?.addEventListener('click', e => {
+    e.stopPropagation();
+    const open = fabActions?.classList.toggle('open');
+    fabBtn.classList.toggle('open', open);
+    fabWrap?.classList.toggle('fab-open', open);
+  });
+  // Close FAB when tapping elsewhere
+  document.addEventListener('click', () => {
+    fabActions?.classList.remove('open');
+    fabBtn?.classList.remove('open');
+    fabWrap?.classList.remove('fab-open');
+  });
+
+  // SHOW/HIDE SCALE (now inside FAB)
+  const mScaleBtn = document.getElementById('m-scale-btn');
+  function applyScaleVisibility() {
+    const isMob = document.documentElement.classList.contains('mobile');
+    scaleMeshes.forEach(s => {
+      const vis = scaleVisible && !isMob;
+      s.mesh.visible = vis;
+      if (s.iconSprite) s.iconSprite.visible = vis;
+      if (s.labelEl) s.labelEl.style.display = vis ? '' : 'none';
+    });
+    const mScaleRow = document.getElementById('m-scale-row');
+    if (mScaleRow) mScaleRow.style.display = (scaleVisible && isMob) ? 'flex' : 'none';
+    if (mScaleBtn) mScaleBtn.textContent = scaleVisible ? 'HIDE SCALE' : 'SHOW SCALE';
+    const dBtn = document.getElementById('costco-toggle');
+    if (dBtn) dBtn.textContent = scaleVisible ? 'HIDE SCALE' : 'SHOW SCALE';
+  }
+  mScaleBtn?.addEventListener('click', () => {
+    scaleVisible = !scaleVisible;
+    applyScaleVisibility();
+  });
+  applyScaleVisibility(); // apply initial hidden state
+
+  // Status bar collapse toggle
+  const sceneStatusBar  = document.getElementById('m-scene-status-bar');
+  const statusChevron   = document.getElementById('m-scene-status-chevron');
+  sceneStatusBar?.addEventListener('click', () => {
+    const collapsed = sceneStatusBar.classList.toggle('collapsed');
+    if (statusChevron) statusChevron.textContent = collapsed ? '▸ SHOW' : '▾ HIDE';
+  });
+
+  // Mobile scrape button
+  document.getElementById('m-scrape-btn')?.addEventListener('click', triggerScrape);
+
+  // Mirror desktop status text → mobile status elements
+  const desktopScrapeEl = document.getElementById('scrape-time');
+  const desktopCapsEl   = document.getElementById('caps-refresh');
+  const mScrapeEl       = document.getElementById('m-scrape-status');
+  const mCapsEl         = document.getElementById('m-caps-status');
+  if (desktopScrapeEl && mScrapeEl) {
+    mScrapeEl.textContent = desktopScrapeEl.textContent;
+    new MutationObserver(() => { mScrapeEl.textContent = desktopScrapeEl.textContent; })
+      .observe(desktopScrapeEl, { childList: true, subtree: true, characterData: true });
+  }
+  if (desktopCapsEl && mCapsEl) {
+    mCapsEl.textContent = desktopCapsEl.textContent;
+    new MutationObserver(() => { mCapsEl.textContent = desktopCapsEl.textContent; })
+      .observe(desktopCapsEl, { childList: true, subtree: true, characterData: true });
+  }
+
+  // Mirror loading overlay → mobile loading status + enter hint
+  const overlay      = document.getElementById('loading-overlay');
+  const mLoadingEl   = document.getElementById('m-loading-status');
+  function showExploreHint() {
+    if (!mHint) return;
+    mHint.textContent = 'SCROLL DOWN TO EXPLORE ↓';
+    mHint.classList.add('show');
+  }
+  if (overlay && mLoadingEl) {
+    new MutationObserver(() => {
+      const loading = !overlay.classList.contains('hidden');
+      mLoadingEl.classList.toggle('hidden', !loading);
+      if (!loading) showExploreHint();
+    }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
+    // Show hint immediately if already loaded
+    if (overlay.classList.contains('hidden')) showExploreHint();
+  } else {
+    showExploreHint();
+  }
+
+  // Mirror scrape/caps status into scene-mode status bar
+  const mSceneScrapeEl = document.getElementById('m-scene-scrape');
+  const mSceneCapsEl   = document.getElementById('m-scene-caps');
+  if (desktopScrapeEl && mSceneScrapeEl) {
+    mSceneScrapeEl.textContent = desktopScrapeEl.textContent;
+    new MutationObserver(() => { mSceneScrapeEl.textContent = desktopScrapeEl.textContent; })
+      .observe(desktopScrapeEl, { childList: true, subtree: true, characterData: true });
+  }
+  if (desktopCapsEl && mSceneCapsEl) {
+    mSceneCapsEl.textContent = desktopCapsEl.textContent;
+    new MutationObserver(() => { mSceneCapsEl.textContent = desktopCapsEl.textContent; })
+      .observe(desktopCapsEl, { childList: true, subtree: true, characterData: true });
+  }
 }
 
 // ─── Scene init ───────────────────────────────────────────────────────────────
@@ -1009,7 +1263,7 @@ function initScene() {
   labelRenderer = new CSS2DRenderer();
   labelRenderer.setSize(innerWidth, innerHeight);
   Object.assign(labelRenderer.domElement.style, {
-    position: 'absolute', top: '0', left: '0', pointerEvents: 'none',
+    position: 'absolute', top: '0', left: '0', pointerEvents: 'none', zIndex: '5',
   });
   document.body.appendChild(labelRenderer.domElement);
 
@@ -1017,7 +1271,7 @@ function initScene() {
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
   controls.minDistance   = 3;
-  controls.maxDistance   = 160;
+  controls.maxDistance   = 400;
 
   scene.add(new THREE.AmbientLight(0xffffff, 0.35));
   const p1 = new THREE.PointLight(0x6688ff, 3.5, 70); p1.position.set(14, 18, 12);  scene.add(p1);
@@ -1055,20 +1309,31 @@ async function main() {
     e.stopPropagation();
     document.getElementById('notes-panel').classList.add('hidden');
   });
+  document.getElementById('nav-btn')?.addEventListener('click', e => {
+    e.stopPropagation();
+    document.getElementById('nav-popup').classList.toggle('hidden');
+  });
   document.getElementById('nav-close')?.addEventListener('click', e => {
     e.stopPropagation();
-    document.getElementById('nav-popup').style.display = 'none';
+    document.getElementById('nav-popup').classList.add('hidden');
+  });
+  document.getElementById('info-btn')?.addEventListener('click', e => {
+    e.stopPropagation();
+    document.getElementById('info-panel').classList.toggle('hidden');
+  });
+  document.getElementById('info-close')?.addEventListener('click', e => {
+    e.stopPropagation();
+    document.getElementById('info-panel').classList.add('hidden');
   });
   document.getElementById('costco-toggle')?.addEventListener('click', () => {
-    costcoVisible = !costcoVisible;
-    if (costcoMesh) {
-      costcoMesh.visible = costcoVisible;
-      costcoMesh.children.forEach(c => { c.visible = costcoVisible; });
-      if (costcoMesh.userData.iconSprite)
-        costcoMesh.userData.iconSprite.visible = costcoVisible;
-      const btn = document.getElementById('costco-toggle');
-      if (btn) btn.textContent = costcoVisible ? 'HIDE SCALE' : 'SHOW SCALE';
-    }
+    scaleVisible = !scaleVisible;
+    scaleMeshes.forEach(s => {
+      s.mesh.visible = scaleVisible;
+      if (s.iconSprite) s.iconSprite.visible = scaleVisible;
+      if (s.labelEl) s.labelEl.style.display = scaleVisible ? '' : 'none';
+    });
+    const btn = document.getElementById('costco-toggle');
+    if (btn) btn.textContent = scaleVisible ? 'HIDE SCALE' : 'SHOW SCALE';
   });
 
   // Fetch market caps first so spheres are correctly sized from the start
@@ -1079,18 +1344,25 @@ async function main() {
 
   computeLayout(graph.nodes, graph.edges);
 
+  // Wait for web fonts (Silkscreen) so canvas text renders correctly
+  await document.fonts.ready;
+
   const posMap = {};
   graph.nodes.forEach(n => { posMap[n.id] = new THREE.Vector3(n.px, n.py, n.pz); });
 
   graph.nodes.forEach(n => addNode(n));
   graph.edges.forEach(e => addEdge(e, posMap, graph.edges));
 
-  buildCostcoSphere();
+  buildScaleSpheres();
+  // Sync desktop button text to initial hidden state
+  const dCostcoBtn = document.getElementById('costco-toggle');
+  if (dCostcoBtn) dCostcoBtn.textContent = scaleVisible ? 'HIDE SCALE' : 'SHOW SCALE';
 
   document.getElementById('node-count').textContent = `Nodes: ${graph.nodes.length}`;
   document.getElementById('edge-count').textContent = `Edges: ${graph.edges.length}`;
 
   fetchAndShowScrapeStatus();
+  initMobile();
   animate();
 }
 

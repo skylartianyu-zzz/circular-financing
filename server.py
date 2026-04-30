@@ -79,8 +79,9 @@ TICKER_MAP = {
     "softbank":             "9984.T",
     "sk hynix":             "000660.KS",
     "samsung":              "005930.KS",
-    # Scale reference
+    # Scale references
     "_costco":              "COST",
+    "_mattel":              "MAT",
 }
 
 

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+venv/
+env/
+
+# Raw scraped articles — too large/noisy for repo; regenerate with scraper.py
+data/raw/
+
+# Auto-generated market cap cache (fetched live at runtime)
+data/market_caps.json
+data/scrape_status.json
+
+# Claude Code memory (personal, not project)
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db

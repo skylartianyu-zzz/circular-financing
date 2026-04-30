@@ -7,6 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
+  <script>
+    if (window.innerWidth <= 768 || new URLSearchParams(location.search).has('mobile'))
+      document.documentElement.classList.add('mobile');
+  </script>
 </head>
 <body>
   <div id="bg">
@@ -15,6 +19,105 @@
     <div class="blob blob-indigo"></div>
     <div class="blob blob-rose"></div>
   </div>
+
+  <!-- ══ MOBILE LAYOUT ══════════════════════════════════════════════════════ -->
+
+  <!-- Mobile fixed header -->
+  <div id="m-header">
+    <span class="m-hline1">AI CIRCULAR</span>
+    <span class="m-hline2">FINANCING</span>
+  </div>
+
+  <!-- Mobile scroll container: two snap sections -->
+  <div id="m-scroll">
+
+    <!-- Section 1: Intro carousel -->
+    <section id="m-intro">
+      <div id="m-swipe-hint">← SWIPE →</div>
+      <div id="m-carousel">
+
+        <!-- Slide 1: About -->
+        <div class="m-slide">
+          <div class="m-slide-title">Introduction</div>
+          <div class="m-slide-body">
+            <p>Money in AI doesn't flow in one direction — it <em>circles</em>. Cloud providers invest in AI labs that spend on compute right back to those same providers. Chipmakers fund the buyers of their chips. The same dollar appears multiple times across the ecosystem.</p>
+            <p>Each sphere is a company, sized by market cap. Arrows show real capital flows: investments, GPU purchases, cloud spend commitments, and debt financing.</p>
+          </div>
+        </div>
+
+        <!-- Slide 2: How to Navigate -->
+        <div class="m-slide">
+          <div class="m-slide-title">How to Navigate</div>
+          <div class="m-slide-body">
+            <div class="m-nav-row"><span class="m-nav-key">DRAG</span><span class="m-nav-desc">Orbit the scene</span></div>
+            <div class="m-nav-row"><span class="m-nav-key">PINCH</span><span class="m-nav-desc">Zoom in / out</span></div>
+            <div class="m-nav-row"><span class="m-nav-key">TWO FINGER DRAG</span><span class="m-nav-desc">Pan</span></div>
+            <div class="m-nav-row"><span class="m-nav-key">TAP EDGE</span><span class="m-nav-desc">View deal details</span></div>
+            <div class="m-nav-row"><span class="m-nav-key">TAP SPHERE</span><span class="m-nav-desc">Select / deselect</span></div>
+          </div>
+        </div>
+
+        <!-- Slide 3: Notes from Skylar -->
+        <div class="m-slide">
+          <div class="m-slide-title">Notes from Skylar</div>
+          <div class="m-slide-body">
+            <p>Hi, this is Skylar — ex data scientist, now animator/motion designer.</p>
+            <p>This is a fun personal project to experiment with vibe coding and data visualization. The circular financing within the AI industry pumping up the bubble is concerning — so I used AI tools to visualize it. Ironic, right?</p>
+            <p>I used <em>Claude Code</em> for building this site and writing scrapers, and the <em>Claude API</em> to parse text data. Market cap via Yahoo Finance API.</p>
+            <p>Parsed data could be wrong — hit <em>Report Inaccuracy</em> if you catch Claude hallucinating!</p>
+            <p>Ideas or thoughts? <a href="mailto:skylar.tianyu@gmail.com" class="notes-link">skylar.tianyu@gmail.com</a></p>
+          </div>
+        </div>
+
+      </div><!-- /#m-carousel -->
+
+      <!-- Carousel dots -->
+      <div id="m-dots">
+        <span class="m-dot active" data-slide="0"></span>
+        <span class="m-dot" data-slide="1"></span>
+        <span class="m-dot" data-slide="2"></span>
+      </div>
+
+      <!-- Status / loading area -->
+      <div id="m-status">
+        <span id="m-loading-status" class="hidden">FETCHING LIVE MARKET CAPS…</span>
+        <span id="m-scrape-status">NEVER SCRAPED</span>
+        <span id="m-caps-status">CAPS —</span>
+      </div>
+
+      <!-- Swipe-down hint (shown after data loads) -->
+      <div id="m-enter-hint">SWIPE DOWN FOR SCENE ↓</div>
+    </section>
+
+    <!-- Section 2: transparent scene viewport -->
+    <section id="m-scene"></section>
+
+  </div><!-- /#m-scroll -->
+
+  <!-- Mobile scene controls: fixed overlay, JS-shown when in scene -->
+  <div id="m-scene-controls">
+    <button id="m-back-btn">↑ INTRO</button>
+
+    <!-- Status bar: scrape + caps timestamps, tap to collapse -->
+    <div id="m-scene-status-bar">
+      <span id="m-scene-scrape"></span>
+      <span id="m-scene-caps"></span>
+      <span id="m-scene-status-chevron">▾ HIDE</span>
+    </div>
+
+    <!-- FAB: circle + expanding action buttons (SHOW SCALE now inside) -->
+    <div id="m-fab-wrap">
+      <div id="m-fab-actions">
+        <button id="m-scale-btn">SHOW SCALE</button>
+        <button id="m-scrape-btn">SCRAPE NOW</button>
+        <a id="m-report-btn" href="mailto:skylar.tianyu@gmail.com?subject=AI%20Circular%20Financing%20-%20Data%20Issue&body=Hi%20Skylar%2C%0A%0AI%20noticed%20a%20potential%20data%20issue%3A%0A%0ACompanies%20involved%3A%0ADescription%3A%0ASource%20(if%20any)%3A%0A" target="_blank" rel="noopener noreferrer">REPORT INACCURACY</a>
+        <a id="m-submit-btn" href="mailto:skylar.tianyu@gmail.com?subject=AI%20Circular%20Financing%20-%20New%20Data%20-%20Company%20A%20to%20Company%20B&body=Company%20A%3A%20%0ACompany%20B%3A%20%0ADirection%20(A%20pays%20B%20or%20B%20pays%20A)%3A%20%0AAmount%20(USD)%3A%20%0ADate%3A%20%0ASource%20URL%3A%20%0ADescription%3A%20" target="_blank" rel="noopener noreferrer">+ SUBMIT NEWS</a>
+      </div>
+      <button id="m-fab-btn" aria-label="More actions">&#xB7;&#xB7;&#xB7;</button>
+    </div>
+  </div>
+
+  <!-- ══ END MOBILE LAYOUT ═════════════════════════════════════════════════ -->
 
   <!-- Centered loading overlay -->
   <div id="loading-overlay" class="hidden">
@@ -54,7 +157,16 @@
     <a id="popup-report" href="#" target="_blank" rel="noopener noreferrer" class="popup-report-btn">REPORT INACCURACY</a>
   </div>
 
-  <!-- Navigation popup — above info panel, visible by default -->
+  <!-- Left column: nav + info panels stacked -->
+  <div id="left-column">
+
+  <!-- Left panel toggle buttons -->
+  <div id="left-btns">
+    <button id="nav-btn">HOW TO NAVIGATE</button>
+    <button id="info-btn">AI CIRCULAR FINANCING</button>
+  </div>
+
+  <!-- Navigation popup -->
   <div id="nav-popup">
     <button id="nav-close">&#215;</button>
     <div class="nav-title">HOW TO NAVIGATE</div>
@@ -66,7 +178,7 @@
     <div class="nav-row"><span class="nav-key">CLICK SPHERE</span><span class="nav-desc">Select / deselect</span></div>
   </div>
 
-  <!-- Info panel left side -->
+  <!-- Info panel -->
   <div id="info-panel">
     <div id="info-header">
       <span id="info-title">AI Circular Financing</span>
@@ -75,6 +187,8 @@
     <p>Money in AI doesn't flow in one direction — it <em>circles</em>. Cloud providers invest in AI labs that spend on compute right back to those same providers. Chipmakers fund the buyers of their chips. The same dollar appears multiple times across the ecosystem.</p>
     <p>Each sphere is a company, sized by market cap. Arrows show real capital flows: investments, GPU purchases, cloud spend commitments, and debt financing.</p>
   </div>
+
+  </div><!-- /#left-column -->
 
   <!-- Costco scale toggle (bottom-left) -->
   <button id="costco-toggle">HIDE SCALE</button>

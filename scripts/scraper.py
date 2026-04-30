@@ -307,6 +307,13 @@ NEWS_RSS_FEEDS = [
     ("wsj_business", "https://feeds.a.dj.com/rss/WSJcomUSBusiness.xml"),
     ("reuters_tech",    "https://feeds.reuters.com/reuters/technologyNews"),
     ("reuters_finance", "https://feeds.reuters.com/reuters/businessNews"),
+    # TechCrunch — comprehensive AI/funding coverage, fully free
+    ("techcrunch",      "https://techcrunch.com/feed/"),
+    # Bloomberg — headlines may be paywalled but article links are specific
+    ("bloomberg_tech",  "https://feeds.bloomberg.com/technology/news.rss"),
+    ("bloomberg_mkts",  "https://feeds.bloomberg.com/markets/news.rss"),
+    # Axios — short-form AI/finance deal reporting, free
+    ("axios_tech",      "https://api.axios.com/feed/technology"),
 ]
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
