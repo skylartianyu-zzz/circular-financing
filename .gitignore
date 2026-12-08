@@ -1,19 +1,25 @@
 # Python
 __pycache__/
 *.py[cod]
-*.egg-info/
-.env
+.pytest_cache/
 venv/
+.venv/
 env/
 
-# Raw scraped articles — too large/noisy for repo; regenerate with scraper.py
+# Secrets (SEC contact email, API keys)
+.env
+
+# Document text: third-party content, kept local / in the CI cache only
+data/corpus/
+data/ledger/passages/
 data/raw/
 
-# Auto-generated market cap cache (fetched live at runtime)
+# Runtime caches
 data/market_caps.json
 data/scrape_status.json
 
-# Claude Code memory (personal, not project)
+# Local references, not part of the project
+ref pics/
 .claude/
 
 # OS

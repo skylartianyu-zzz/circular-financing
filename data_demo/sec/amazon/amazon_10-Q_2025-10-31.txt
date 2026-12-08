@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<Error><Code>NoSuchKey</Code><Message>The specified key does not exist.</Message><Key>edgar/data/1018724/000101872425000123/amzn-20250930.txt</Key><RequestId>39DW4SZ2Y3B09SJ1</RequestId><HostId>YpQVUQf6ENxetJ9IXzZPQrEi2ovUlOzGek1GYEu25KbfzYYdRU2m9tKlqcEXpspGrrUh7LdQenk=</HostId></Error>

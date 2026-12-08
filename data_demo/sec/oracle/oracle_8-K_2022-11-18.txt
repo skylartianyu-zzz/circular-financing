@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<Error><Code>NoSuchKey</Code><Message>The specified key does not exist.</Message><Key>edgar/data/1341439/000119312522288990/d420527d8k.txt</Key><RequestId>614THDXZTWARSK8G</RequestId><HostId>Y9a4Om2svH/KFzI5hn2E5iusf0FCoWzFZRXka/auHXujyUwNRJJxeArrukCPiUjErV81Z5wUR+0=</HostId></Error>

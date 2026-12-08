@@ -4,8 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Circular Financing</title>
+  <meta name="description" content="An audited, auto-refreshing ledger of capital flows between AI companies, extracted from SEC filings and company announcements with LLMs and verified against source text." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <script>
     if (window.innerWidth <= 768 || new URLSearchParams(location.search).has('mobile'))
@@ -21,197 +24,165 @@
   </div>
 
   <!-- ══ MOBILE LAYOUT ══════════════════════════════════════════════════════ -->
-
-  <!-- Mobile fixed header -->
   <div id="m-header">
-    <span class="m-hline1">AI CIRCULAR</span>
-    <span class="m-hline2">FINANCING</span>
+    <span class="m-hline1">AI Circular</span>
+    <span class="m-hline2">Financing</span>
   </div>
 
-  <!-- Mobile scroll container: two snap sections -->
   <div id="m-scroll">
-
-    <!-- Section 1: Intro carousel -->
     <section id="m-intro">
-      <div id="m-swipe-hint">← SWIPE →</div>
+      <div id="m-swipe-hint">← swipe →</div>
       <div id="m-carousel">
-
-        <!-- Slide 1: About -->
         <div class="m-slide">
-          <div class="m-slide-title">Introduction</div>
+          <div class="m-slide-title">What this shows</div>
           <div class="m-slide-body">
-            <p>Money in AI doesn't flow in one direction — it <em>circles</em>. Cloud providers invest in AI labs that spend on compute right back to those same providers. Chipmakers fund the buyers of their chips. The same dollar appears multiple times across the ecosystem.</p>
-            <p>Each sphere is a company, sized by market cap. Arrows show real capital flows: investments, GPU purchases, cloud spend commitments, and debt financing.</p>
+            <p>In AI, money often <em>circles</em>: a chipmaker invests in a lab, the lab commits to a cloud, the cloud buys the chipmaker's GPUs. The same dollar can show up as revenue several times.</p>
+            <p>Spheres are companies, sized by market cap or last private valuation. <span class="lg-fin">Orange</span> arrows are financing (investments, debt, purchase and compute commitments). Thin <span class="lg-rel">blue</span> arrows are relationships with no disclosed money.</p>
           </div>
         </div>
-
-        <!-- Slide 2: How to Navigate -->
         <div class="m-slide">
-          <div class="m-slide-title">How to Navigate</div>
+          <div class="m-slide-title">How to navigate</div>
           <div class="m-slide-body">
-            <div class="m-nav-row"><span class="m-nav-key">DRAG</span><span class="m-nav-desc">Orbit the scene</span></div>
-            <div class="m-nav-row"><span class="m-nav-key">PINCH</span><span class="m-nav-desc">Zoom in / out</span></div>
-            <div class="m-nav-row"><span class="m-nav-key">TWO FINGER DRAG</span><span class="m-nav-desc">Pan</span></div>
-            <div class="m-nav-row"><span class="m-nav-key">TAP EDGE</span><span class="m-nav-desc">View deal details</span></div>
-            <div class="m-nav-row"><span class="m-nav-key">TAP SPHERE</span><span class="m-nav-desc">Select / deselect</span></div>
+            <div class="m-nav-row"><span class="m-nav-key">Drag</span><span class="m-nav-desc">Orbit the scene</span></div>
+            <div class="m-nav-row"><span class="m-nav-key">Pinch</span><span class="m-nav-desc">Zoom</span></div>
+            <div class="m-nav-row"><span class="m-nav-key">Two-finger drag</span><span class="m-nav-desc">Pan</span></div>
+            <div class="m-nav-row"><span class="m-nav-key">Tap arrow</span><span class="m-nav-desc">Deals, amounts, sources</span></div>
+            <div class="m-nav-row"><span class="m-nav-key">Tap sphere</span><span class="m-nav-desc">Highlight a company</span></div>
           </div>
         </div>
-
-        <!-- Slide 3: Notes from Skylar -->
         <div class="m-slide">
-          <div class="m-slide-title">Notes from Skylar</div>
-          <div class="m-slide-body">
-            <p>Hi, this is Skylar — ex data scientist, now animator/motion designer.</p>
-            <p>This is a fun personal project to experiment with vibe coding and data visualization. The circular financing within the AI industry pumping up the bubble is concerning — so I used AI tools to visualize it. Ironic, right?</p>
-            <p>I used <em>Claude Code</em> for building this site and writing scrapers, and the <em>Claude API</em> to parse text data. Market cap via Yahoo Finance API.</p>
-            <p>Parsed data could be wrong — hit <em>Report Inaccuracy</em> if you catch Claude hallucinating!</p>
-            <p>Ideas or thoughts? <a href="mailto:skylar.tianyu@gmail.com" class="notes-link">skylar.tianyu@gmail.com</a></p>
+          <div class="m-slide-title">Methodology</div>
+          <div class="m-slide-body methodology-body">
+            <!-- filled from the same template as the desktop panel -->
           </div>
         </div>
-
-      </div><!-- /#m-carousel -->
-
-      <!-- Carousel dots -->
+      </div>
       <div id="m-dots">
         <span class="m-dot active" data-slide="0"></span>
         <span class="m-dot" data-slide="1"></span>
         <span class="m-dot" data-slide="2"></span>
       </div>
-
-      <!-- Status / loading area -->
       <div id="m-status">
-        <span id="m-loading-status" class="hidden">FETCHING LIVE MARKET CAPS…</span>
-        <span id="m-scrape-status">NEVER SCRAPED</span>
-        <span id="m-caps-status">CAPS —</span>
+        <span id="m-loading-status" class="hidden">Loading market data…</span>
+        <span id="m-scrape-status">—</span>
+        <span id="m-caps-status">—</span>
       </div>
-
-      <!-- Swipe-down hint (shown after data loads) -->
-      <div id="m-enter-hint">SWIPE DOWN FOR SCENE ↓</div>
+      <div id="m-enter-hint">Swipe down for the network ↓</div>
     </section>
-
-    <!-- Section 2: transparent scene viewport -->
     <section id="m-scene"></section>
+  </div>
 
-  </div><!-- /#m-scroll -->
-
-  <!-- Mobile scene controls: fixed overlay, JS-shown when in scene -->
   <div id="m-scene-controls">
-    <button id="m-back-btn">↑ INTRO</button>
-
-    <!-- Status bar: scrape + caps timestamps, tap to collapse -->
+    <button id="m-back-btn">↑ Intro</button>
     <div id="m-scene-status-bar">
       <span id="m-scene-scrape"></span>
       <span id="m-scene-caps"></span>
-      <span id="m-scene-status-chevron">▾ HIDE</span>
+      <span id="m-scene-status-chevron">▾ hide</span>
     </div>
-
-    <!-- FAB: circle + expanding action buttons (SHOW SCALE now inside) -->
     <div id="m-fab-wrap">
       <div id="m-fab-actions">
-        <button id="m-scale-btn">SHOW SCALE</button>
-        <button id="m-scrape-btn">SCRAPE NOW</button>
-        <a id="m-report-btn" href="mailto:skylar.tianyu@gmail.com?subject=AI%20Circular%20Financing%20-%20Data%20Issue&body=Hi%20Skylar%2C%0A%0AI%20noticed%20a%20potential%20data%20issue%3A%0A%0ACompanies%20involved%3A%0ADescription%3A%0ASource%20(if%20any)%3A%0A" target="_blank" rel="noopener noreferrer">REPORT INACCURACY</a>
-        <a id="m-submit-btn" href="mailto:skylar.tianyu@gmail.com?subject=AI%20Circular%20Financing%20-%20New%20Data%20-%20Company%20A%20to%20Company%20B&body=Company%20A%3A%20%0ACompany%20B%3A%20%0ADirection%20(A%20pays%20B%20or%20B%20pays%20A)%3A%20%0AAmount%20(USD)%3A%20%0ADate%3A%20%0ASource%20URL%3A%20%0ADescription%3A%20" target="_blank" rel="noopener noreferrer">+ SUBMIT NEWS</a>
+        <button id="m-scale-btn">Show scale</button>
+        <a id="m-ledger-btn" href="ledger.html">Deal ledger</a>
+        <a id="m-flag-btn" class="flag-link" href="#" target="_blank" rel="noopener noreferrer">Flag a data issue</a>
       </div>
       <button id="m-fab-btn" aria-label="More actions">&#xB7;&#xB7;&#xB7;</button>
     </div>
   </div>
-
   <!-- ══ END MOBILE LAYOUT ═════════════════════════════════════════════════ -->
 
-  <!-- Centered loading overlay -->
   <div id="loading-overlay" class="hidden">
-    <span id="loading-text">FETCHING LIVE MARKET CAPS</span>
+    <span id="loading-text">Loading market data</span>
     <span class="ldot">.</span><span class="ldot">.</span><span class="ldot">.</span>
   </div>
 
-  <!-- Page title top-left -->
-  <div id="page-title">AI Circular Financing</div>
-
-  <!-- HUD top-left -->
-  <div id="hud">
-    <span id="hud-label">SCENE</span>
-    <span id="hud-check">&#10003;</span>
-    <span id="node-count">Nodes: —</span>
-    <span id="hud-sep">|</span>
-    <span id="edge-count">Edges: —</span>
-  </div>
-
-  <!-- Status bar top-right -->
-  <div id="status-bar">
-    <div id="status-lines">
-      <span id="scrape-time">NEVER SCRAPED</span>
-      <span id="caps-refresh">CAPS —</span>
+  <!-- Header bar: title + key numbers; sits above node labels -->
+  <header id="topbar">
+    <div id="page-title">AI Circular Financing</div>
+    <div id="hud">
+      <span id="node-count">— companies</span>
+      <span class="hud-sep">·</span>
+      <span id="edge-count">— deals</span>
+      <span class="hud-sep">·</span>
+      <span id="fin-total">—</span>
     </div>
-    <button id="scrape-btn">SCRAPE NOW</button>
-  </div>
+    <nav id="top-links">
+      <a href="ledger.html">Deal ledger &amp; analysis</a>
+      <a id="repo-link" href="https://github.com/skylartianyu-zzz/circular-financing" target="_blank" rel="noopener noreferrer">Code</a>
+    </nav>
+    <div id="status-bar">
+      <span id="scrape-time">—</span>
+      <span id="caps-refresh">—</span>
+    </div>
+  </header>
 
-  <!-- Edge info popup -->
-  <div id="popup" class="hidden">
+  <!-- Edge popup: one entry per deal on the clicked link -->
+  <div id="popup" class="hidden" role="dialog" aria-label="Deal details">
     <button id="popup-close" aria-label="Close">&#215;</button>
-    <div id="popup-date"></div>
     <div id="popup-title"></div>
-    <div id="popup-amount"></div>
-    <div id="popup-snippet"></div>
-    <div id="popup-source"></div>
-    <a id="popup-report" href="#" target="_blank" rel="noopener noreferrer" class="popup-report-btn">REPORT INACCURACY</a>
+    <div id="popup-sub"></div>
+    <div id="popup-body"></div>
   </div>
 
-  <!-- Left column: nav + info panels stacked -->
+  <!-- Left column: toggles + panels (all collapsed on load) -->
   <div id="left-column">
-
-  <!-- Left panel toggle buttons -->
-  <div id="left-btns">
-    <button id="nav-btn">HOW TO NAVIGATE</button>
-    <button id="info-btn">AI CIRCULAR FINANCING</button>
-  </div>
-
-  <!-- Navigation popup -->
-  <div id="nav-popup">
-    <button id="nav-close">&#215;</button>
-    <div class="nav-title">HOW TO NAVIGATE</div>
-    <div class="nav-row"><span class="nav-key">DRAG</span><span class="nav-desc">Orbit the scene</span></div>
-    <div class="nav-row"><span class="nav-key">SCROLL</span><span class="nav-desc">Zoom in / out</span></div>
-    <div class="nav-row"><span class="nav-key">RIGHT DRAG</span><span class="nav-desc">Pan</span></div>
-    <div class="nav-row"><span class="nav-key">HOVER EDGE</span><span class="nav-desc">Trace capital flow</span></div>
-    <div class="nav-row"><span class="nav-key">CLICK EDGE</span><span class="nav-desc">View deal details</span></div>
-    <div class="nav-row"><span class="nav-key">CLICK SPHERE</span><span class="nav-desc">Select / deselect</span></div>
-  </div>
-
-  <!-- Info panel -->
-  <div id="info-panel">
-    <div id="info-header">
-      <span id="info-title">AI Circular Financing</span>
-      <button id="info-close">&#215;</button>
+    <div id="left-btns">
+      <button id="info-btn" aria-expanded="false">About</button>
+      <button id="method-btn" aria-expanded="false">Methodology</button>
+      <button id="loops-btn" aria-expanded="false">Loops</button>
+      <button id="nav-btn" aria-expanded="false">Controls</button>
     </div>
-    <p>Money in AI doesn't flow in one direction — it <em>circles</em>. Cloud providers invest in AI labs that spend on compute right back to those same providers. Chipmakers fund the buyers of their chips. The same dollar appears multiple times across the ecosystem.</p>
-    <p>Each sphere is a company, sized by market cap. Arrows show real capital flows: investments, GPU purchases, cloud spend commitments, and debt financing.</p>
-  </div>
 
-  </div><!-- /#left-column -->
+    <div id="info-panel" class="panel hidden">
+      <button class="panel-close" data-close="info-panel">&#215;</button>
+      <div class="panel-title">What this shows</div>
+      <p>In AI, money often <em>circles</em>: a chipmaker invests in a lab, the lab commits to a cloud, the cloud buys the chipmaker's GPUs. The same dollar can show up as revenue several times.</p>
+      <p>Spheres are companies, sized by live market cap (public) or last disclosed valuation (private). Click an arrow for every deal between two companies, with the source quote and link.</p>
+    </div>
 
-  <!-- Costco scale toggle (bottom-left) -->
-  <button id="costco-toggle">HIDE SCALE</button>
+    <div id="method-panel" class="panel hidden">
+      <button class="panel-close" data-close="method-panel">&#215;</button>
+      <div class="panel-title">Methodology</div>
+      <div class="methodology-body" id="methodology-src">
+        <p><b>Sources.</b> SEC EDGAR full-text search (8-K exhibits, 10-K/10-Q, 6-K, 20-F) for filings in which one tracked company names another; company newsrooms (sitemaps and RSS); primary sources located by web search for private companies. Reported backlog and capex come from SEC XBRL.</p>
+        <p><b>Extraction.</b> A small model screens each document; Claude Opus then extracts every relationship into a fixed schema (parties, direction, type, amount, gigawatts, date, verbatim quote) using strict structured outputs.</p>
+        <p><b>Verification.</b> A deterministic checker rejects any row whose quote is not found in the source, and strips any amount not written in that quote. Rows describing the same deal across documents are merged into one deal, so it is counted once.</p>
+        <p><b>Evaluation.</b> Precision and recall are measured against a hand-labeled set of documents; see <a href="ledger.html#method">the ledger page</a>.</p>
+        <p><b>Freshness.</b> A scheduled job re-runs the pipeline; market caps update live. <span id="method-stats"></span></p>
+      </div>
+    </div>
 
-  <!-- Notes from Skylar panel — visible by default -->
-  <div id="notes-panel">
-    <button id="notes-close">&#215;</button>
-    <div id="notes-title">Notes from Skylar</div>
-    <div id="notes-body">
-      <p>Hi, this is Skylar — ex data scientist, now animator/motion designer.</p>
-      <p>This is a fun personal project to experiment with vibe coding and data visualization. There is no doubt that AI tools are incredibly powerful, however, the circular financing within the AI industry pumping up the bubble is concerning. So I had this ironic idea of using AI tools to visualize this bubble in formation.</p>
-      <p>I used <em>Claude Code</em> for building this website and writing scrapers, and the <em>Claude API</em> to parse all text data. Market cap through Yahoo Finance API.</p>
-      <p>This means the parsed data could be false — please hit <em>Report Inaccuracy</em> if you catch Claude hallucinating! Feel free to submit news about new collaborations too.</p>
-      <p>If you have fun ideas or thoughts, reach out: <a href="mailto:skylar.tianyu@gmail.com" class="notes-link">skylar.tianyu@gmail.com</a>. Let's have some fun!</p>
+    <div id="loops-panel" class="panel hidden">
+      <button class="panel-close" data-close="loops-panel">&#215;</button>
+      <div class="panel-title">Financing loops</div>
+      <p class="panel-note">Closed chains of financing: each company funds or commits spend to the next. "Max round-trip" is the smallest disclosed hop: the most money that could have gone all the way round.</p>
+      <ol id="loops-list"></ol>
+    </div>
+
+    <div id="nav-popup" class="panel hidden">
+      <button class="panel-close" data-close="nav-popup">&#215;</button>
+      <div class="panel-title">Controls</div>
+      <div class="nav-row"><span class="nav-key">Drag</span><span class="nav-desc">Orbit</span></div>
+      <div class="nav-row"><span class="nav-key">Scroll</span><span class="nav-desc">Zoom</span></div>
+      <div class="nav-row"><span class="nav-key">Right-drag</span><span class="nav-desc">Pan</span></div>
+      <div class="nav-row"><span class="nav-key">Hover arrow</span><span class="nav-desc">Trace the flow</span></div>
+      <div class="nav-row"><span class="nav-key">Click arrow</span><span class="nav-desc">Deals and sources</span></div>
+      <div class="nav-row"><span class="nav-key">Click sphere</span><span class="nav-desc">Highlight a company's deals</span></div>
     </div>
   </div>
 
-  <!-- Bottom-right buttons -->
-  <button id="notes-btn">NOTES FROM SKYLAR</button>
-  <a id="report-btn" href="mailto:skylar.tianyu@gmail.com?subject=AI%20Circular%20Financing%20-%20Data%20Issue&body=Hi%20Skylar%2C%0A%0AI%20noticed%20a%20potential%20data%20issue%3A%0A%0ACompanies%20involved%3A%0ADescription%3A%0ASource%20(if%20any)%3A%0A" target="_blank" rel="noopener noreferrer">REPORT INACCURACY</a>
-  <a id="submit-news-btn" href="mailto:skylar.tianyu@gmail.com?subject=AI%20Circular%20Financing%20-%20New%20Data%20-%20Company%20A%20to%20Company%20B&body=Company%20A%3A%20%0ACompany%20B%3A%20%0ADirection%20(A%20pays%20B%20or%20B%20pays%20A)%3A%20%0AAmount%20(USD)%3A%20%0ADate%3A%20%0ASource%20URL%3A%20%0ADescription%3A%20" target="_blank" rel="noopener noreferrer">+ SUBMIT NEWS</a>
+  <!-- Legend + filters + timeline (bottom-centre) -->
+  <div id="legend">
+    <label class="lg-item"><input type="checkbox" id="f-fin" checked><span class="lg-swatch lg-swatch-fin"></span>Financing</label>
+    <label class="lg-item"><input type="checkbox" id="f-rel" checked><span class="lg-swatch lg-swatch-rel"></span>Relationship, no $ disclosed</label>
+    <div class="lg-time">
+      <input type="range" id="f-date" min="0" max="100" value="100" aria-label="Show deals announced up to">
+      <span id="f-date-label">All dates</span>
+    </div>
+  </div>
 
-  <!-- Three.js canvas -->
+  <button id="costco-toggle">Show scale</button>
+  <a id="flag-btn" class="flag-link" href="#" target="_blank" rel="noopener noreferrer">Flag a data issue</a>
+
   <canvas id="canvas"></canvas>
 
   <script type="importmap">

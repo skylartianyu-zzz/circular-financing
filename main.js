@@ -18,13 +18,24 @@ const LAYOUT_ITER   = 350;
 const SPRING_LEN    = 2.0;
 const SWEEP_DUR     = 0.55;   // seconds for the light-sweep animation
 
-// ─── Private / valuation-only companies ──────────────────────────────────────
-const PRIVATE_COMPANIES = new Set([
-  'openai', 'anthropic', 'xai', 'mistral',
-  'lambda labs', 'crusoe', 'nscale', 'fluidstack',
-]);
-// Non-US public (still has live data via Yahoo Finance tickers)
-const NON_US_PUBLIC = new Set(['softbank', 'sk hynix', 'samsung']);
+// Edge encoding: category → colour (validated pair, dark surface) + thickness.
+// Financing links also thicken with log(disclosed $).
+const CATEGORY_STYLE = {
+  financing:    { base: 0xe76624, high: 0xffb27a, radius: TUBE_R,        alpha: 0.62, arrow: 1.0 },
+  relationship: { base: 0x338ced, high: 0x9fcbff, radius: TUBE_R * 0.42, alpha: 0.34, arrow: 0.55 },
+};
+const TYPE_LABEL = {
+  equity_investment: 'Equity investment', debt_financing: 'Debt financing',
+  vendor_financing: 'Vendor financing / backstop', equity_grant: 'Warrants / equity grant',
+  compute_commitment: 'Compute commitment', hardware_commitment: 'Hardware purchase commitment',
+  infrastructure_lease: 'Data-center / power lease', acquisition: 'Acquisition',
+  customer: 'Customer relationship', partnership: 'Partnership',
+};
+const QUALIFIER_PREFIX = { up_to: 'up to ', approximately: '~', cumulative: 'cumulative ', per_year: '', exact: '' };
+const REPO_URL = 'https://github.com/skylartianyu-zzz/circular-financing';
+
+// ─── Private / valuation-only companies (filled from graph.json node status) ─
+const PRIVATE_COMPANIES = new Set();
 
 // Loaded from data/private_valuations.json — { company: { as_of, source } }
 let privateVals = {};
@@ -131,6 +142,7 @@ const clock        = new THREE.Clock();
 let hoveredEdge    = null;
 let hoveredNode    = null;
 let selectedEdge   = null;   // edge whose popup is currently open
+const highlightedLinks = new Set();   // links lit by the Loops panel
 let graphData      = null;
 let marketCaps     = {};        // { company_key: usd }
 let lastCapsRefresh = null;
@@ -185,7 +197,7 @@ function toPastel(hex) {
 
 function fmtTime(iso) {
   if (!iso) return '—';
-  const d = new Date(iso + 'Z');
+  const d = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(iso) ? iso : iso + 'Z');
   return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) +
          ' ' + d.toLocaleDateString([], { month: 'short', day: 'numeric' });
 }
@@ -257,12 +269,23 @@ function capLabel(nodeId) {
 }
 
 // ─── Force-Directed 3D Layout ─────────────────────────────────────────────────
+// Seeded PRNG so the layout is identical on every visit
+function mulberry32(a) {
+  return () => {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
 function computeLayout(nodes, edges) {
   const map = {};
+  const rand = mulberry32(20240701);
   nodes.forEach(n => {
-    n.px = (Math.random() - 0.5) * 3.5;
-    n.py = (Math.random() - 0.5) * 3.5;
-    n.pz = (Math.random() - 0.5) * 3.5;
+    n.px = (rand() - 0.5) * 3.5;
+    n.py = (rand() - 0.5) * 3.5;
+    n.pz = (rand() - 0.5) * 3.5;
     n.vx = n.vy = n.vz = 0;
     map[n.id] = n;
   });
@@ -311,12 +334,14 @@ function computeLayout(nodes, edges) {
 }
 
 // ─── Tube sweep ShaderMaterial ────────────────────────────────────────────────
-function createTubeMaterial() {
+function createTubeMaterial(style) {
   return new THREE.ShaderMaterial({
     uniforms: {
       uSweep:     { value: -1.0 },                          // -1=off, 0→1=sweeping, 2=fully lit
-      uBaseCol:   { value: new THREE.Color(0xffffff) },
-      uHighCol:   { value: new THREE.Color(0x99bbff) },
+      uBaseCol:   { value: new THREE.Color(style.base) },
+      uHighCol:   { value: new THREE.Color(style.high) },
+      uAlpha:     { value: style.alpha },
+      uDim:       { value: 1.0 },                           // <1 when another company is focused
     },
     vertexShader: `
       varying vec2 vUv;
@@ -329,6 +354,8 @@ function createTubeMaterial() {
       uniform float uSweep;
       uniform vec3  uBaseCol;
       uniform vec3  uHighCol;
+      uniform float uAlpha;
+      uniform float uDim;
       varying vec2  vUv;
 
       void main() {
@@ -350,9 +377,9 @@ function createTubeMaterial() {
           edge = smoothstep(0.0, 0.01, d) * (1.0 - smoothstep(0.0, 0.07, d)) * 2.5;
         }
 
-        vec3 col   = mix(uBaseCol * 0.55, uHighCol, lit) + uHighCol * edge;
-        float alpha = mix(0.52, 0.97, lit) + edge * 0.25;
-        gl_FragColor = vec4(col, clamp(alpha, 0.0, 1.0));
+        vec3 col   = mix(uBaseCol, uHighCol, lit) + uHighCol * edge;
+        float alpha = mix(uAlpha, 0.97, lit) + edge * 0.25;
+        gl_FragColor = vec4(col, clamp(alpha * uDim, 0.0, 1.0));
       }
     `,
     transparent: true,
@@ -395,7 +422,7 @@ function addNode(nodeData) {
   wrap.className = 'node-label-wrap';
   const nameLine = document.createElement('div');
   nameLine.className   = 'node-name';
-  nameLine.textContent = nodeData.id.toUpperCase();
+  nameLine.textContent = (nodeData.name || nodeData.id).toUpperCase();
   wrap.appendChild(nameLine);
   const cap = capLabel(nodeData.id);
   if (cap) {
@@ -461,20 +488,26 @@ function addEdge(edgeData, posMap, allEdges) {
   let perp = new THREE.Vector3().crossVectors(dirN, new THREE.Vector3(0, 1, 0)).normalize();
   if (perp.lengthSq() < 0.01) perp.set(1, 0, 0);
 
-  // Spread parallel edges: each A→B edge gets a unique bend offset
-  const sameDirEdges = allEdges.filter(e => e.source === edgeData.source && e.target === edgeData.target);
-  const sameDirIdx   = sameDirEdges.indexOf(edgeData);
-  // Lexicographic sign keeps A→B and B→A consistently on opposite sides
+  // One link per (direction, category): financing and relationship links
+  // between the same pair bend apart; A→B and B→A sit on opposite sides.
+  const sameDir    = allEdges.filter(e => e.source === edgeData.source && e.target === edgeData.target);
+  const sameDirIdx = sameDir.indexOf(edgeData);
   const lexSign    = edgeData.source < edgeData.target ? 1 : -1;
-  const bendFactor = lexSign * (0.28 + 0.18 * sameDirIdx);
+  const bendFactor = lexSign * (0.22 + 0.16 * sameDirIdx);
 
   const mid     = new THREE.Vector3().addVectors(start, end).multiplyScalar(0.5);
   const control = mid.clone().add(perp.clone().multiplyScalar(bendFactor * len));
   const curve   = new THREE.QuadraticBezierCurve3(start, control, end);
 
+  const style = CATEGORY_STYLE[edgeData.category] ?? CATEGORY_STYLE.relationship;
+  // Financing thickens with disclosed dollars: ×1 at $0, ×2.2 at $100B+
+  const tubeR = edgeData.category === 'financing'
+    ? style.radius * (1 + Math.min(1.2, Math.log10(1 + (edgeData.totalUsd || 0) / 1e9) * 0.6))
+    : style.radius;
+
   // ── Visual tube with sweep shader ─────────────────────────────────────────
-  const tubeGeo = new THREE.TubeGeometry(curve, CURVE_SEGS, TUBE_R, 8, false);
-  const tubeMat = createTubeMaterial();
+  const tubeGeo = new THREE.TubeGeometry(curve, CURVE_SEGS, tubeR, 8, false);
+  const tubeMat = createTubeMaterial(style);
   const tube    = new THREE.Mesh(tubeGeo, tubeMat);
   scene.add(tube);
 
@@ -485,44 +518,55 @@ function addEdge(edgeData, posMap, allEdges) {
   scene.add(hitMesh);
 
   // ── Arrowhead ──────────────────────────────────────────────────────────────
-  const arrowGeo = new THREE.ConeGeometry(ARROW_R, ARROW_H, 16);
+  const arrowH  = ARROW_H * style.arrow;
+  const arrowGeo = new THREE.ConeGeometry(ARROW_R * style.arrow, arrowH, 16);
   const arrowMat = new THREE.MeshStandardMaterial({
-    color:     0xffffff,
-    emissive:  new THREE.Color(0x223355),
-    metalness: 0.55,
-    roughness: 0.28,
+    color:     new THREE.Color(style.base),
+    emissive:  new THREE.Color(style.base).multiplyScalar(0.25),
+    metalness: 0.4,
+    roughness: 0.35,
     transparent: true,
-    opacity:   0.80,
+    opacity:   0.85,
   });
   const arrowMesh = new THREE.Mesh(arrowGeo, arrowMat);
 
-  // Arrow tip = exactly where the tube ends (curve endpoint)
-  // Arrow direction = curve tangent at that point
+  // Arrow tip = exactly where the tube ends; direction = curve tangent there
   const pA       = curve.getPoint(0.85);
-  const tipPos   = curve.getPoint(1.00);   // this IS on the sphere surface
+  const tipPos   = curve.getPoint(1.00);
   const arrowDir = tipPos.clone().sub(pA).normalize();
   arrowMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), arrowDir);
-  // Center the cone so its tip aligns with the tube end
-  arrowMesh.position.copy(tipPos).sub(arrowDir.clone().multiplyScalar(ARROW_H / 2));
+  arrowMesh.position.copy(tipPos).sub(arrowDir.clone().multiplyScalar(arrowH / 2));
   scene.add(arrowMesh);
 
-  // ── Amount label (always-visible USD tag on edge midpoint) ────────────────
+  // ── Amount label: total disclosed $ on financing links ────────────────────
   let amountAnchor = null;
-  if (edgeData.amount_usd && edgeData.amount_usd > 0) {
+  if (edgeData.category === 'financing' && edgeData.totalUsd > 0) {
     amountAnchor = new THREE.Object3D();
     amountAnchor.position.copy(curve.getPoint(0.5));
     scene.add(amountAnchor);
     const div = document.createElement('div');
     div.className = 'edge-amount';
-    div.textContent = fmtUSD(edgeData.amount_usd);
+    div.textContent = fmtUSD(edgeData.totalUsd);
     amountAnchor.add(new CSS2DObject(div));
   }
 
   edgeObjects.push({
-    tube, hitMesh, arrowMesh, tubeMat, arrowMat, edgeData,
+    tube, hitMesh, arrowMesh, tubeMat, arrowMat, edgeData, style, tubeR, arrowH,
     sweepProg: -1.0,   // -1 = idle
-    bendFactor, curve, amountAnchor,
+    bendFactor, curve, amountAnchor, visible: true,
   });
+}
+
+function resetArrow(obj) {
+  obj.arrowMat.color.set(obj.style.base);
+  obj.arrowMat.emissive.set(obj.style.base).multiplyScalar(0.25);
+  obj.arrowMat.opacity = 0.85;
+}
+
+function litArrow(obj, k = 1) {
+  obj.arrowMat.color.set(obj.style.high);
+  obj.arrowMat.emissive.set(obj.style.high).multiplyScalar(0.45 * k);
+  obj.arrowMat.opacity = 0.85 + 0.15 * k;
 }
 
 // ─── Rebuild edge geometry (node float / hover width change) ─────────────────
@@ -551,8 +595,8 @@ function rebuildEdge(obj) {
   const curve   = new THREE.QuadraticBezierCurve3(start, control, end);
   obj.curve     = curve;
 
-  const isActive = (obj === hoveredEdge || obj === selectedEdge);
-  const tubeR    = isActive ? TUBE_R * 2.2 : TUBE_R;
+  const isActive = (obj === hoveredEdge || obj === selectedEdge || highlightedLinks.has(obj));
+  const tubeR    = isActive ? Math.max(obj.tubeR * 1.8, TUBE_R * 1.4) : obj.tubeR;
 
   const newTubeGeo = new THREE.TubeGeometry(curve, CURVE_SEGS, tubeR, 8, false);
   obj.tube.geometry.dispose();
@@ -566,7 +610,7 @@ function rebuildEdge(obj) {
   const tipPos   = curve.getPoint(1.00);
   const arrowDir = tipPos.clone().sub(pA).normalize();
   obj.arrowMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), arrowDir);
-  obj.arrowMesh.position.copy(tipPos).sub(arrowDir.clone().multiplyScalar(ARROW_H / 2));
+  obj.arrowMesh.position.copy(tipPos).sub(arrowDir.clone().multiplyScalar(obj.arrowH / 2));
 
   if (obj.amountAnchor) obj.amountAnchor.position.copy(curve.getPoint(0.5));
 }
@@ -625,6 +669,7 @@ function buildScaleSpheres() {
     wrap.innerHTML = `<div class="costco-name">${ref.name}</div>
                       <div class="costco-cap">${capStr}</div>
                       <div class="costco-sub">↑ FOR SCALE</div>`;
+    wrap.style.display = scaleVisible ? '' : 'none';
     document.body.appendChild(wrap);
     entry.labelEl = wrap;
   });
@@ -720,7 +765,7 @@ function pickEdge(clientX, clientY) {
   mouse.x =  (clientX / window.innerWidth)  * 2 - 1;
   mouse.y = -(clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(mouse, camera);
-  const hits = raycaster.intersectObjects(edgeObjects.map(e => e.hitMesh));
+  const hits = raycaster.intersectObjects(edgeObjects.filter(e => e.visible).map(e => e.hitMesh));
   if (!hits.length) return null;
   return edgeObjects.find(e => e.hitMesh === hits[0].object) ?? null;
 }
@@ -734,75 +779,94 @@ function pickNode(clientX, clientY) {
   return nodeObjects.find(o => o.mesh === hits[0].object) ?? null;
 }
 
-// A node should be saturated if it's directly hovered OR connected to the hovered edge
+// A node is saturated if hovered/selected, or an endpoint of an active link
 function refreshNodeColors() {
-  const edgeSrc  = hoveredEdge?.edgeData.source;
-  const edgeTgt  = hoveredEdge?.edgeData.target;
-  const selSrc   = selectedEdge?.edgeData.source;
-  const selTgt   = selectedEdge?.edgeData.target;
-  const nodeId   = hoveredNode?.nodeData.id;
+  const active = new Set();
+  [hoveredEdge, selectedEdge, ...highlightedLinks].forEach(l => {
+    if (l) { active.add(l.edgeData.source); active.add(l.edgeData.target); }
+  });
+  const nodeId = hoveredNode?.nodeData.id;
   nodeObjects.forEach(o => {
     const id  = o.nodeData.id;
-    const sat = o.selected || id === nodeId
-             || id === edgeSrc || id === edgeTgt
-             || id === selSrc  || id === selTgt;
+    const sat = o.selected || id === nodeId || active.has(id);
     o.mesh.material.color.copy(sat ? o.satColor : o.pastColor);
   });
 }
 
+// Dim every link not touching a selected company (or not in the highlight set)
+function refreshDimming() {
+  const selected = new Set(nodeObjects.filter(o => o.selected).map(o => o.nodeData.id));
+  edgeObjects.forEach(obj => {
+    let dim = 1.0;
+    if (highlightedLinks.size) dim = highlightedLinks.has(obj) ? 1.0 : 0.18;
+    else if (selected.size) {
+      const touches = selected.has(obj.edgeData.source) || selected.has(obj.edgeData.target);
+      dim = touches ? 1.0 : 0.18;
+    }
+    obj.tubeMat.uniforms.uDim.value = dim;
+    obj.arrowMat.opacity = 0.85 * dim;
+    if (obj.amountAnchor) obj.amountAnchor.children[0].element.style.opacity = dim < 1 ? '0.15' : '';
+  });
+}
+
 function onMouseMove(e) {
+  if (e.target.closest?.('#popup, .panel, #legend, #topbar')) return;
   const hitEdge = pickEdge(e.clientX, e.clientY);
   const hitNode = pickNode(e.clientX, e.clientY);
-
   const edgeChanged = hitEdge !== hoveredEdge;
   const nodeChanged = hitNode !== hoveredNode;
 
   if (edgeChanged) {
     const prevHovered = hoveredEdge;
-    if (hoveredEdge && hoveredEdge !== selectedEdge) {
+    if (hoveredEdge && hoveredEdge !== selectedEdge && !highlightedLinks.has(hoveredEdge)) {
       hoveredEdge.sweepProg = -1.0;
       hoveredEdge.tubeMat.uniforms.uSweep.value = -1.0;
-      hoveredEdge.arrowMat.color.set(0xffffff);
-      hoveredEdge.arrowMat.emissive.set(0x223355);
-      hoveredEdge.arrowMat.opacity = 0.80;
+      resetArrow(hoveredEdge);
     }
     hoveredEdge = hitEdge;
     if (hoveredEdge && hoveredEdge !== selectedEdge && hoveredEdge.sweepProg < 0)
       hoveredEdge.sweepProg = 0.0;
-    // Rebuild widths for old and new hovered edge
     if (prevHovered && prevHovered !== selectedEdge) rebuildEdge(prevHovered);
     if (hoveredEdge) rebuildEdge(hoveredEdge);
   }
-
   if (nodeChanged) hoveredNode = hitNode;
-
   if (edgeChanged || nodeChanged) {
     refreshNodeColors();
     document.body.style.cursor = (hoveredEdge || hoveredNode) ? 'pointer' : 'default';
   }
 }
 
+function clearHighlight() {
+  const prev = [...highlightedLinks];
+  highlightedLinks.clear();
+  prev.forEach(obj => {
+    obj.sweepProg = -1.0;
+    obj.tubeMat.uniforms.uSweep.value = -1.0;
+    resetArrow(obj);
+    rebuildEdge(obj);
+  });
+  document.querySelectorAll('#loops-list li').forEach(li => li.classList.remove('active'));
+}
+
 function onMouseClick(e) {
-  if (e.target.closest('#popup') || e.target.closest('#info-panel') ||
-      e.target.closest('#notes-panel') || e.target.closest('#left-column')) return;
+  if (e.target.closest('#popup, .panel, #left-column, #legend, #topbar, #costco-toggle, #flag-btn')) return;
 
   const hitNode = pickNode(e.clientX, e.clientY);
   if (hitNode) {
     hitNode.selected = !hitNode.selected;
+    clearHighlight();
     refreshNodeColors();
+    refreshDimming();
     return;
   }
 
   const hitEdge = pickEdge(e.clientX, e.clientY);
   if (hitEdge) {
-    // Reset ALL other edges so only one is ever lit
     edgeObjects.forEach(obj => {
-      if (obj !== hitEdge) {
+      if (obj !== hitEdge && !highlightedLinks.has(obj)) {
         obj.sweepProg = -1.0;
         obj.tubeMat.uniforms.uSweep.value = -1.0;
-        obj.arrowMat.color.set(0xffffff);
-        obj.arrowMat.emissive.set(0x223355);
-        obj.arrowMat.opacity = 0.80;
+        resetArrow(obj);
         rebuildEdge(obj);
       }
     });
@@ -812,59 +876,82 @@ function onMouseClick(e) {
     showPopup(hitEdge.edgeData, e.clientX, e.clientY);
   } else {
     hidePopup();
+    if (highlightedLinks.size) { clearHighlight(); refreshNodeColors(); refreshDimming(); }
   }
 }
 
-// ─── Popup ────────────────────────────────────────────────────────────────────
-function showPopup(ed, x, y) {
-  const amount   = fmtUSD(ed.amount_usd);
-  const amountEl = document.getElementById('popup-amount');
+// ─── Popup: every deal on the clicked link ────────────────────────────────────
+function fmtAmount(d) {
+  const parts = [];
+  if (d.amount_usd) parts.push((QUALIFIER_PREFIX[d.amount_qualifier] ?? '') + fmtUSD(d.amount_usd)
+                               + (d.amount_qualifier === 'per_year' ? ' / yr' : ''));
+  if (d.capacity_gw) parts.push(`${+d.capacity_gw.toFixed(2)} GW`);
+  return parts.join(' · ');
+}
 
-  document.getElementById('popup-date').textContent    = ed.date ?? 'Date unknown';
-  document.getElementById('popup-title').textContent   = `${capitalize(ed.source)}  →  ${capitalize(ed.target)}`;
-  document.getElementById('popup-snippet').textContent = ed.text ?? '';
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
 
-  const srcEl = document.getElementById('popup-source');
-  srcEl.innerHTML = '';
-  srcEl.appendChild(document.createTextNode('Source: '));
-  const a = document.createElement('a');
-  a.target    = '_blank';
-  a.rel       = 'noopener noreferrer';
-  a.className = 'popup-link';
-  if (ed.source_url) {
-    a.href = ed.source_url;
-    try { a.textContent = new URL(ed.source_url).hostname; }
-    catch (_) { a.textContent = ed.source_url; }
-  } else {
-    // Fallback: Google search using the article title derived from the filename
-    const title = (ed.source_file ?? '')
-      .replace(/^\d+_/, '').replace(/_/g, ' ').replace(/\.txt$/i, '').trim()
-      || `${ed.source} ${ed.target} deal`;
-    a.href = `https://www.google.com/search?q=${encodeURIComponent(title)}`;
-    a.textContent = 'search article ↗';
-    a.style.fontStyle = 'italic';
-  }
-  srcEl.appendChild(a);
+function flagUrl(subjectBits, body) {
+  const title = encodeURIComponent(`Data issue: ${subjectBits}`);
+  return `${REPO_URL}/issues/new?labels=data-issue&title=${title}&body=${encodeURIComponent(body)}`;
+}
 
-  if (amount) { amountEl.textContent = amount; amountEl.style.display = ''; }
-  else          amountEl.style.display = 'none';
+function showPopup(link, x, y) {
+  const name = id => graphData.nodeById[id]?.name ?? capitalize(id);
+  document.getElementById('popup-title').textContent = `${name(link.source)} → ${name(link.target)}`;
+  const n = link.deals.length;
+  const sub = link.category === 'financing'
+    ? `${n} financing deal${n > 1 ? 's' : ''}` + (link.totalUsd ? ` · ${fmtUSD(link.totalUsd)} disclosed` : '')
+    : `${n} relationship${n > 1 ? 's' : ''}, no money disclosed`;
+  document.getElementById('popup-sub').textContent = sub;
 
-  // Report inaccuracy button
-  const reportBtn = document.getElementById('popup-report');
-  const subject   = encodeURIComponent(`AI Circular Financing - False Data - ${capitalize(ed.source)} to ${capitalize(ed.target)}`);
-  const body      = encodeURIComponent(`Hi,\n\nI noticed a potential inaccuracy in the following data point:\n\n${capitalize(ed.source)} → ${capitalize(ed.target)}\nDate: ${ed.date ?? 'unknown'}\nSnippet: ${ed.text ?? ''}\n\nIssue:\n`);
-  reportBtn.href  = `mailto:skylar.tianyu@gmail.com?subject=${subject}&body=${body}`;
-
-  const W = 290, H = 220;
-  let px = x + 18, py = y - 12;
-  if (px + W > window.innerWidth)  px = x - W - 18;
-  if (py + H > window.innerHeight) py = y - H;
-  if (py < 8) py = 8;
+  const body = document.getElementById('popup-body');
+  body.innerHTML = '';
+  link.deals.forEach(d => {
+    const item = el('article', 'deal');
+    const head = el('div', 'deal-head');
+    head.appendChild(el('span', `deal-type cat-${d.category}`, TYPE_LABEL[d.type] ?? d.type));
+    head.appendChild(el('span', 'deal-date',
+      d.date ? (d.date_basis === 'first_source' ? `reported ${d.date}` : d.date) : 'date unknown'));
+    item.appendChild(head);
+    item.appendChild(el('div', 'deal-name', d.name));
+    const amt = fmtAmount(d);
+    if (amt) item.appendChild(el('div', 'deal-amount', amt));
+    if (d.text) item.appendChild(el('blockquote', 'deal-quote', d.text));
+    const meta = el('div', 'deal-meta');
+    if (d.source_url) {
+      const a = el('a', 'popup-link');
+      a.href = d.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      try { a.textContent = new URL(d.source_url).hostname.replace(/^www\./, '') + ' ↗'; }
+      catch (_) { a.textContent = 'source ↗'; }
+      meta.appendChild(a);
+    }
+    if (d.n_sources > 1) meta.appendChild(el('span', null, `+${d.n_sources - 1} more source${d.n_sources > 2 ? 's' : ''}`));
+    if (d.last_verified) meta.appendChild(el('span', null, `verified ${d.last_verified}`));
+    if (d.review && d.review !== 'auto') meta.appendChild(el('span', 'deal-reviewed', d.review));
+    const flag = el('a', 'deal-flag', 'flag');
+    flag.href = flagUrl(`${link.source} → ${link.target}: ${d.name}`,
+      `Deal id: ${d.deal_id}\nDeal: ${d.name}\nDate: ${d.date}\nAmount: ${amt || 'n/a'}\nSource: ${d.source_url}\n\nWhat is wrong:\n`);
+    flag.target = '_blank'; flag.rel = 'noopener noreferrer';
+    meta.appendChild(flag);
+    item.appendChild(meta);
+    body.appendChild(item);
+  });
 
   const popup = document.getElementById('popup');
+  popup.classList.remove('hidden');
+  const W = popup.offsetWidth || 360, H = popup.offsetHeight || 320;
+  let px = x + 18, py = y - 12;
+  if (px + W > window.innerWidth - 8)  px = Math.max(8, x - W - 18);
+  if (py + H > window.innerHeight - 8) py = Math.max(64, window.innerHeight - H - 8);
+  if (py < 64) py = 64;
   popup.style.left = `${px}px`;
   popup.style.top  = `${py}px`;
-  popup.classList.remove('hidden');
 }
 
 function hidePopup() {
@@ -872,10 +959,10 @@ function hidePopup() {
   const prev = selectedEdge;
   selectedEdge = null;
   refreshNodeColors();
-  if (prev) {
-    prev.arrowMat.color.set(0xffffff);
-    prev.arrowMat.emissive.set(0x223355);
-    prev.arrowMat.opacity = 0.80;
+  if (prev && !highlightedLinks.has(prev)) {
+    prev.sweepProg = -1.0;
+    prev.tubeMat.uniforms.uSweep.value = -1.0;
+    resetArrow(prev);
     rebuildEdge(prev);
   }
 }
@@ -883,61 +970,135 @@ function hidePopup() {
 // ─── Status bar ───────────────────────────────────────────────────────────────
 function updateStatusBar() {
   const el = document.getElementById('caps-refresh');
-  if (el) el.textContent = lastCapsRefresh ? `CAPS REFRESHED ${fmtTime(lastCapsRefresh)}` : 'CAPS —';
+  if (el) el.textContent = lastCapsRefresh ? `Market caps ${fmtTime(lastCapsRefresh)}` : 'Market caps —';
 }
 
 async function fetchAndShowScrapeStatus() {
+  const el = document.getElementById('scrape-time');
+  let refreshed = graphData?.generated;
   try {
-    const r = await fetch('/api/status', { signal: AbortSignal.timeout(3000) });
-    if (!r.ok) return;
-    const s = await r.json();
-
-    const el = document.getElementById('scrape-time');
-    if (el) el.textContent = s.last_scrape ? `SCRAPED ${fmtTime(s.last_scrape)}` : 'NEVER SCRAPED';
-
-    const btn = document.getElementById('scrape-btn');
-    if (!btn) return;
-
-    const isRunning = !!s.scrape_running;
-
-    // Gray out if last scrape was within 7 days
-    let recentBlock = false;
-    if (!isRunning && s.last_scrape) {
-      const lastDate = new Date(s.last_scrape.endsWith('Z') ? s.last_scrape : s.last_scrape + 'Z');
-      const ageDays  = (Date.now() - lastDate.getTime()) / 86400000;
-      if (ageDays < 7) {
-        recentBlock = true;
-        const nextDate = new Date(lastDate.getTime() + 7 * 86400000);
-        const nextStr  = nextDate.toLocaleDateString([], { month: 'short', day: 'numeric' });
-        btn.dataset.tooltip = `Recently scraped. Next eligible: ${nextStr}`;
-      }
-    }
-
-    btn.disabled = isRunning || recentBlock;
-    btn.classList.toggle('btn-recent', recentBlock);
-    if (!recentBlock) delete btn.dataset.tooltip;
-  } catch (_) { /* server offline */ }
-}
-
-async function triggerScrape() {
-  const btn = document.getElementById('scrape-btn');
-  if (btn) { btn.disabled = true; btn.textContent = 'SCRAPING…'; }
-  try {
-    await fetch('/api/scrape', { method: 'POST' });
-    const poll = setInterval(async () => {
-      const r = await fetch('/api/status');
+    const r = await fetch('./data/pipeline_status.json', { cache: 'no-cache' });
+    if (r.ok) {
       const s = await r.json();
-      if (!s.scrape_running) {
-        clearInterval(poll);
-        if (btn) { btn.textContent = 'SCRAPE NOW'; btn.disabled = false; }
-        fetchAndShowScrapeStatus();
-      }
-    }, 3000);
-  } catch (_) {
-    if (btn) { btn.textContent = 'SCRAPE NOW'; btn.disabled = false; }
-    alert('Server not running. Start with: python server.py');
-  }
+      refreshed = (s.last_data_refresh || '').slice(0, 10) || refreshed;
+      const docs = s.corpus_documents;
+      const ms = document.getElementById('method-stats');
+      if (ms && docs) ms.textContent = `Last refresh ${refreshed}; ${docs.toLocaleString()} source documents.`;
+    }
+  } catch (_) { /* optional file */ }
+  if (el) el.textContent = refreshed ? `Deals verified ${refreshed}` : 'Deals —';
 }
+
+// ─── Filters: category toggles + date cutoff ──────────────────────────────────
+function applyFilters() {
+  const showFin = document.getElementById('f-fin')?.checked ?? true;
+  const showRel = document.getElementById('f-rel')?.checked ?? true;
+  const cutoff  = dateCutoff();
+  edgeObjects.forEach(obj => {
+    const l = obj.edgeData;
+    const catOk  = l.category === 'financing' ? showFin : showRel;
+    const dateOk = !cutoff || (l.firstDate && l.firstDate <= cutoff);
+    const vis = catOk && dateOk;
+    obj.visible = vis;
+    obj.tube.visible = obj.arrowMesh.visible = obj.hitMesh.visible = vis;
+    if (obj.amountAnchor) obj.amountAnchor.children[0].element.style.display = vis ? '' : 'none';
+  });
+  if (selectedEdge && !selectedEdge.visible) hidePopup();
+}
+
+let dateDomain = null;   // [minISO, maxISO]
+function dateCutoff() {
+  const s = document.getElementById('f-date');
+  if (!s || !dateDomain || +s.value >= 100) return null;
+  const [a, b] = dateDomain.map(d => new Date(d).getTime());
+  return new Date(a + (b - a) * (+s.value / 100)).toISOString().slice(0, 10);
+}
+
+function initFilters() {
+  const dates = graphData.links.map(l => l.firstDate).filter(Boolean).sort();
+  if (dates.length) dateDomain = [dates[0], dates[dates.length - 1]];
+  const label = document.getElementById('f-date-label');
+  const update = () => {
+    const c = dateCutoff();
+    if (label) label.textContent = c ? `Up to ${c}` : 'All dates';
+    applyFilters();
+  };
+  document.getElementById('f-fin')?.addEventListener('change', applyFilters);
+  document.getElementById('f-rel')?.addEventListener('change', applyFilters);
+  document.getElementById('f-date')?.addEventListener('input', update);
+}
+
+// ─── Loops panel ──────────────────────────────────────────────────────────────
+async function initLoops() {
+  const list = document.getElementById('loops-list');
+  if (!list) return;
+  let analytics = null;
+  try { analytics = await fetch('./data/analytics.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null); }
+  catch (_) {}
+  const loops = analytics?.loops ?? [];
+  if (!loops.length) { list.appendChild(el('li', 'loop-empty', 'No closed loops in the current data.')); return; }
+  const name = id => graphData.nodeById[id]?.name ?? capitalize(id);
+  loops.slice(0, 8).forEach(loop => {
+    const li = el('li', 'loop');
+    li.appendChild(el('div', 'loop-path', [...loop.nodes, loop.nodes[0]].map(name).join(' → ')));
+    li.appendChild(el('div', 'loop-amt', loop.bottleneck_usd
+      ? `Max round-trip ${fmtUSD(loop.bottleneck_usd)}`
+      : `${fmtUSD(loop.disclosed_usd) ?? '$0'} disclosed; some hops undisclosed`));
+    li.addEventListener('click', e => {
+      e.stopPropagation();
+      const wasActive = li.classList.contains('active');
+      clearHighlight();
+      hidePopup();
+      if (!wasActive) {
+        loop.hops.forEach(h => {
+          const obj = edgeObjects.find(o => o.edgeData.source === h.from && o.edgeData.target === h.to
+                                         && o.edgeData.category === 'financing');
+          if (obj) { highlightedLinks.add(obj); obj.sweepProg = 0.0; rebuildEdge(obj); }
+        });
+        li.classList.add('active');
+      }
+      refreshNodeColors();
+      refreshDimming();
+    });
+    list.appendChild(li);
+  });
+}
+
+// Frame the whole layout: distance so the bounding sphere fits the narrower FOV
+function fitCamera(nodes) {
+  const c = new THREE.Vector3();
+  nodes.forEach(n => c.add(new THREE.Vector3(n.px, n.py, n.pz)));
+  c.divideScalar(Math.max(1, nodes.length));
+  // 85th-percentile extent: one disconnected outlier shouldn't shrink everything
+  const ds = nodes.map(n => c.distanceTo(new THREE.Vector3(n.px, n.py, n.pz)) + marketCapRadius(n.id))
+                  .sort((a, b) => a - b);
+  const r = ds[Math.floor((ds.length - 1) * 0.85)] || 10;
+  const vFov = THREE.MathUtils.degToRad(camera.fov);
+  const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
+  const fov  = Math.min(vFov, hFov);
+  const dist = Math.max(40, (r * 1.08) / Math.sin(fov / 2));
+  controls.target.copy(c);
+  camera.position.set(c.x, c.y, c.z + dist);
+  camera.updateProjectionMatrix();
+}
+
+// ─── Graph data: deals → links (one per direction × category) ─────────────────
+function buildLinks(graph) {
+  const byKey = new Map();
+  graph.edges.forEach(d => {
+    const key = `${d.source}|${d.target}|${d.category}`;
+    if (!byKey.has(key)) byKey.set(key, { source: d.source, target: d.target, category: d.category, deals: [] });
+    byKey.get(key).deals.push(d);
+  });
+  const countable = new Set(['exact', 'approximately', 'up_to']);
+  return [...byKey.values()].map(l => {
+    l.deals.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    l.totalUsd = l.deals.reduce((s, d) => s + (d.amount_usd && countable.has(d.amount_qualifier) ? d.amount_usd : 0), 0);
+    l.firstDate = l.deals.map(d => d.date).filter(Boolean).sort()[0] ?? null;
+    return l;
+  });
+}
+
 
 // ─── Render loop ──────────────────────────────────────────────────────────────
 function animate() {
@@ -945,29 +1106,26 @@ function animate() {
   const dt = clock.getDelta();
   controls.update();
 
+  const loopNodes = new Set();
+  highlightedLinks.forEach(l => { loopNodes.add(l.edgeData.source); loopNodes.add(l.edgeData.target); });
+
   // Advance sweep animation for hovered edge
   edgeObjects.forEach(obj => {
     // Selected edge (popup open) always stays fully lit
     if (obj === selectedEdge) {
       obj.tubeMat.uniforms.uSweep.value = 2.0;
-      obj.arrowMat.color.set(0x88ccff);
-      obj.arrowMat.emissive.setRGB(0.4, 0.6, 1.0);
-      obj.arrowMat.opacity = 1.0;
+      litArrow(obj, 1);
       return;
     }
-    if (obj === hoveredEdge && obj.sweepProg >= 0 && obj.sweepProg < 1.0) {
+    const sweeping = obj === hoveredEdge || highlightedLinks.has(obj);
+    if (sweeping && obj.sweepProg >= 0 && obj.sweepProg < 1.0) {
       obj.sweepProg = Math.min(1.0, obj.sweepProg + dt / SWEEP_DUR);
       obj.tubeMat.uniforms.uSweep.value = obj.sweepProg;
-      const bright = obj.sweepProg;
-      obj.arrowMat.color.setRGB(1.0, 1.0, 1.0);
-      obj.arrowMat.emissive.setRGB(0.3 * bright, 0.45 * bright, 0.9 * bright);
-      obj.arrowMat.opacity = 0.80 + 0.20 * bright;
+      litArrow(obj, obj.sweepProg);
     }
-    if (obj === hoveredEdge && obj.sweepProg >= 1.0) {
+    if (sweeping && obj.sweepProg >= 1.0) {
       obj.tubeMat.uniforms.uSweep.value = 2.0;
-      obj.arrowMat.color.set(0x88ccff);
-      obj.arrowMat.emissive.setRGB(0.4, 0.6, 1.0);
-      obj.arrowMat.opacity = 1.0;
+      litArrow(obj, 1);
     }
   });
 
@@ -979,7 +1137,7 @@ function animate() {
   nodeObjects.forEach(o => {
     const id = o.nodeData.id;
     const active = o.selected || id === selSrc || id === selTgt
-                || o === hoveredNode || id === hvSrc || id === hvTgt;
+                || o === hoveredNode || id === hvSrc || id === hvTgt || loopNodes.has(id);
     const targetY = o.baseY + (active ? 0.55 : 0);
     o.mesh.position.y += (targetY - o.mesh.position.y) * 0.07;
     const targetGlow = active ? 2.8 : 0;
@@ -1168,9 +1326,9 @@ function initMobile() {
     });
     const mScaleRow = document.getElementById('m-scale-row');
     if (mScaleRow) mScaleRow.style.display = (scaleVisible && isMob) ? 'flex' : 'none';
-    if (mScaleBtn) mScaleBtn.textContent = scaleVisible ? 'HIDE SCALE' : 'SHOW SCALE';
+    if (mScaleBtn) mScaleBtn.textContent = scaleVisible ? 'Hide scale' : 'Show scale';
     const dBtn = document.getElementById('costco-toggle');
-    if (dBtn) dBtn.textContent = scaleVisible ? 'HIDE SCALE' : 'SHOW SCALE';
+    if (dBtn) dBtn.textContent = scaleVisible ? 'Hide scale' : 'Show scale';
   }
   mScaleBtn?.addEventListener('click', () => {
     scaleVisible = !scaleVisible;
@@ -1183,11 +1341,9 @@ function initMobile() {
   const statusChevron   = document.getElementById('m-scene-status-chevron');
   sceneStatusBar?.addEventListener('click', () => {
     const collapsed = sceneStatusBar.classList.toggle('collapsed');
-    if (statusChevron) statusChevron.textContent = collapsed ? '▸ SHOW' : '▾ HIDE';
+    if (statusChevron) statusChevron.textContent = collapsed ? '▸ show' : '▾ hide';
   });
 
-  // Mobile scrape button
-  document.getElementById('m-scrape-btn')?.addEventListener('click', triggerScrape);
 
   // Mirror desktop status text → mobile status elements
   const desktopScrapeEl = document.getElementById('scrape-time');
@@ -1210,7 +1366,7 @@ function initMobile() {
   const mLoadingEl   = document.getElementById('m-loading-status');
   function showExploreHint() {
     if (!mHint) return;
-    mHint.textContent = 'SCROLL DOWN TO EXPLORE ↓';
+    mHint.textContent = 'Scroll down to explore ↓';
     mHint.classList.add('show');
   }
   if (overlay && mLoadingEl) {
@@ -1296,35 +1452,34 @@ async function main() {
   document.getElementById('popup-close').addEventListener('click', e => {
     e.stopPropagation(); hidePopup();
   });
-  document.getElementById('info-close')?.addEventListener('click', e => {
-    e.stopPropagation();
-    document.getElementById('info-panel').style.display = 'none';
+
+  // Left-column panels: all collapsed on load; one open at a time
+  const PANELS = { 'info-btn': 'info-panel', 'method-btn': 'method-panel',
+                   'loops-btn': 'loops-panel', 'nav-btn': 'nav-popup' };
+  const setPanel = (panelId) => {
+    Object.entries(PANELS).forEach(([btnId, pid]) => {
+      const open = pid === panelId && document.getElementById(pid).classList.contains('hidden');
+      document.getElementById(pid).classList.toggle('hidden', !open);
+      document.getElementById(btnId).setAttribute('aria-expanded', String(open));
+      document.getElementById(btnId).classList.toggle('active', open);
+    });
+  };
+  Object.entries(PANELS).forEach(([btnId, pid]) => {
+    document.getElementById(btnId)?.addEventListener('click', e => { e.stopPropagation(); setPanel(pid); });
   });
-  document.getElementById('scrape-btn')?.addEventListener('click', triggerScrape);
-  document.getElementById('notes-btn')?.addEventListener('click', e => {
+  document.querySelectorAll('.panel-close').forEach(b => b.addEventListener('click', e => {
     e.stopPropagation();
-    document.getElementById('notes-panel').classList.toggle('hidden');
-  });
-  document.getElementById('notes-close')?.addEventListener('click', e => {
-    e.stopPropagation();
-    document.getElementById('notes-panel').classList.add('hidden');
-  });
-  document.getElementById('nav-btn')?.addEventListener('click', e => {
-    e.stopPropagation();
-    document.getElementById('nav-popup').classList.toggle('hidden');
-  });
-  document.getElementById('nav-close')?.addEventListener('click', e => {
-    e.stopPropagation();
-    document.getElementById('nav-popup').classList.add('hidden');
-  });
-  document.getElementById('info-btn')?.addEventListener('click', e => {
-    e.stopPropagation();
-    document.getElementById('info-panel').classList.toggle('hidden');
-  });
-  document.getElementById('info-close')?.addEventListener('click', e => {
-    e.stopPropagation();
-    document.getElementById('info-panel').classList.add('hidden');
-  });
+    const pid = b.dataset.close;
+    if (!document.getElementById(pid).classList.contains('hidden')) setPanel(pid);
+  }));
+
+  // Methodology text is written once; mobile slide copies it
+  const methodSrc = document.getElementById('methodology-src');
+  document.querySelectorAll('#m-intro .methodology-body').forEach(n => { n.innerHTML = methodSrc.innerHTML; });
+
+  const genericFlag = flagUrl('general', 'What is wrong (company, deal, source):\n');
+  document.querySelectorAll('.flag-link').forEach(a => { a.href = genericFlag; });
+
   document.getElementById('costco-toggle')?.addEventListener('click', () => {
     scaleVisible = !scaleVisible;
     scaleMeshes.forEach(s => {
@@ -1333,34 +1488,38 @@ async function main() {
       if (s.labelEl) s.labelEl.style.display = scaleVisible ? '' : 'none';
     });
     const btn = document.getElementById('costco-toggle');
-    if (btn) btn.textContent = scaleVisible ? 'HIDE SCALE' : 'SHOW SCALE';
+    if (btn) btn.textContent = scaleVisible ? 'Hide scale' : 'Show scale';
   });
 
-  // Fetch market caps first so spheres are correctly sized from the start
-  await fetchMarketCaps();
-
-  const graph = await fetch('./data/graph.json').then(r => r.json());
+  // Graph first (node status decides private/public labels), then market caps
+  const graph = await fetch('./data/graph.json', { cache: 'no-cache' }).then(r => r.json());
+  graph.nodeById = Object.fromEntries(graph.nodes.map(n => [n.id, n]));
+  graph.nodes.forEach(n => { if (n.status === 'private') PRIVATE_COMPANIES.add(n.id); });
+  graph.links = buildLinks(graph);
   graphData = graph;
 
-  computeLayout(graph.nodes, graph.edges);
-
-  // Wait for web fonts (Silkscreen) so canvas text renders correctly
+  await fetchMarketCaps();
+  computeLayout(graph.nodes, graph.links);
+  fitCamera(graph.nodes);
   await document.fonts.ready;
 
   const posMap = {};
   graph.nodes.forEach(n => { posMap[n.id] = new THREE.Vector3(n.px, n.py, n.pz); });
-
   graph.nodes.forEach(n => addNode(n));
-  graph.edges.forEach(e => addEdge(e, posMap, graph.edges));
+  graph.links.forEach(l => addEdge(l, posMap, graph.links));
 
   buildScaleSpheres();
-  // Sync desktop button text to initial hidden state
   const dCostcoBtn = document.getElementById('costco-toggle');
-  if (dCostcoBtn) dCostcoBtn.textContent = scaleVisible ? 'HIDE SCALE' : 'SHOW SCALE';
+  if (dCostcoBtn) dCostcoBtn.textContent = scaleVisible ? 'Hide scale' : 'Show scale';
 
-  document.getElementById('node-count').textContent = `Nodes: ${graph.nodes.length}`;
-  document.getElementById('edge-count').textContent = `Edges: ${graph.edges.length}`;
+  const nFin = graph.edges.filter(e => e.category === 'financing').length;
+  const finUsd = graph.links.filter(l => l.category === 'financing').reduce((s, l) => s + l.totalUsd, 0);
+  document.getElementById('node-count').textContent = `${graph.nodes.length} companies`;
+  document.getElementById('edge-count').textContent = `${graph.edges.length} deals (${nFin} financing)`;
+  document.getElementById('fin-total').textContent = finUsd ? `${fmtUSD(finUsd)} disclosed financing` : '';
 
+  initFilters();
+  initLoops();
   fetchAndShowScrapeStatus();
   initMobile();
   animate();

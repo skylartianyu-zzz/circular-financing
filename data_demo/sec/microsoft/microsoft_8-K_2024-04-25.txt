@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<Error><Code>NoSuchKey</Code><Message>The specified key does not exist.</Message><Key>edgar/data/789019/000095017024048268/msft-20240425.txt</Key><RequestId>S4W0QJFAS423T24N</RequestId><HostId>sgyRFD4O2cuD0o+VsjJjcZYxU61jlwhpeqTvZIXQ39bPHDP/yJc3yvn9eGHxPzUA0Ro+B6ZhN3OTKfc8LIH7CRwSH5NtE+NB</HostId></Error>

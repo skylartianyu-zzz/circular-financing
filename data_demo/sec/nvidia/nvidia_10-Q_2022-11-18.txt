@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<Error><Code>NoSuchKey</Code><Message>The specified key does not exist.</Message><Key>edgar/data/1045810/000104581022000166/nvda-20221030.txt</Key><RequestId>PBJ7JMHXGAMQV1PN</RequestId><HostId>3dnq8QIqCW4e1YixLfSOrsA8SGtKGAvhWoh0dhbY22fo6P1OgfWqqStp/D7IDesd76F1dFOQGqUeRKwiO/SxKn+yhUslPceKGTK/fFFqJDM=</HostId></Error>

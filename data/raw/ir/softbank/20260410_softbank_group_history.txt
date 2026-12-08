@@ -1,9 +1,0 @@
-SOURCE_URL: https://group.softbank/en/philosophy/history
-SCRAPED_AT: 2026-04-10T16:49:31.522383
-COMPANY: softbank
-TYPE: ir
-TITLE: SoftBank Group History
-DATE: 2026-04-10
-COMPANIES_MENTIONED: softbank
----
-

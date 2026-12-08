@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<Error><Code>NoSuchKey</Code><Message>The specified key does not exist.</Message><Key>edgar/data/1341439/000095017023047713/orcl-20230831.txt</Key><RequestId>TJ8QHKSVBNKC3VA7</RequestId><HostId>y+6MUCVJHbA3F5oTp2QR8gp66HAQvKvF3ek1kgrtjnadQFqDpCiralWGW9EbsSpycvq0hZw7/1sGguQ0nNo1/Q==</HostId></Error>
