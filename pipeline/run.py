@@ -17,6 +17,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from .config import (BACKFILL_START, EXTRACT_MODEL, PRICING, SCREEN_MODEL, STATUS_OUT)
 from .corpus import Corpus
+from .config import CORPUS_DIR
 from .llm import Budget, estimate_tokens
 
 ALL_STAGES = ["sources", "fundamentals", "discover", "screen", "extract", "build", "analytics"]
@@ -87,11 +88,21 @@ def main(argv=None):
 
     if "sources" in stages:
         report["collected"] = collect(corpus, args.mode, since)
+    elif "sec" in stages:
+        # SEC filings only (e.g. run from a network that www.sec.gov accepts;
+        # then bring data/corpus back with scripts/import_corpus.py)
+        from .sources import sec
+        print("── SEC EDGAR full-text search ─────────────────────────")
+        report["collected"] = {"sec": sec.backfill_filings(corpus, start=since)}
+        corpus.save_index()
     if "fundamentals" in stages:
         from .sources import sec
         print("── SEC XBRL fundamentals ──────────────────────────────")
         sec.fetch_fundamentals()
 
+    if args.dry_run and stages == ["sec"]:
+        print(f"SEC documents added: {report['collected']['sec']}. Corpus folder: {CORPUS_DIR}")
+        return 0
     if args.dry_run:
         est = dry_run_estimate(corpus)
         print(json.dumps(est, indent=1))
