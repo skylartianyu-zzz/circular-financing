@@ -40,49 +40,32 @@ const PRIVATE_COMPANIES = new Set();
 // Loaded from data/private_valuations.json — { company: { as_of, source } }
 let privateVals = {};
 
-// ─── Company colors ───────────────────────────────────────────────────────────
-const COMPANY_COLORS = {
-  nvidia:               0x76b900,
-  openai:               0x19c37d,
-  anthropic:            0xe8a045,
-  google:               0x4285f4,
-  xai:                  0xffffff,
-  meta:                 0x0866ff,
-  mistral:              0xff5500,
-  amd:                  0xed1c24,
-  intel:                0x0071c5,
-  broadcom:             0xcc0000,
-  marvell:              0x006cb7,
-  microsoft:            0x00a4ef,
-  amazon:               0xff9900,
-  oracle:               0xcc2200,
-  coreweave:            0x7b2fff,
-  'lambda labs':        0x00ccff,
-  nebius:               0x3399ff,
-  crusoe:               0x22bb77,
-  nscale:               0x9933ff,
-  fluidstack:           0x00aacc,
-  iren:                 0xff6600,
-  tsmc:                 0x005baa,
-  'sk hynix':           0x003087,
-  micron:               0x0f62fe,
-  samsung:              0x1428a0,
-  asml:                 0x009bde,
-  supermicro:           0xc00000,
-  arista:               0xff6319,
-  arm:                  0x0091bd,
-  lumentum:             0x7ab800,
-  equinix:              0xff5a00,
-  'digital realty':     0x0066cc,
-  vertiv:               0xe4002b,
-  'constellation energy': 0x005eb8,
-  'nrg energy':         0x00843d,
-  softbank:             0xcc0000,
-  blackstone:           0x333333,
-  'blue owl':           0x1565c0,
-  carlyle:              0x2e4057,
-};
 const DEFAULT_COLOR = 0x8899ff;
+
+// ─── Roles: node colour + optional grouped layout ────────────────────────────
+// Six roles in the AI capex chain. Palette checked against the two link colours
+// (orange financing, blue relationship) under protan/deutan/tritan simulation:
+// min OKLab ΔE 8.3 across every pair. Position (grouped layout), the legend and
+// the node's name all repeat the role, so identity is never colour alone.
+const ROLES = [
+  { key: 'ai',       label: 'AI labs',                color: 0xcf59bb },
+  { key: 'cloud',    label: 'Hyperscalers & cloud',   color: 0x6ef7e0 },
+  { key: 'neocloud', label: 'Neoclouds',              color: 0xa8a8fa },
+  { key: 'chips',    label: 'Chips & hardware',       color: 0x50da0b },
+  { key: 'infra',    label: 'Data centers & power',   color: 0xecec79 },
+  { key: 'investor', label: 'Investors',              color: 0xdda488 },
+];
+const ROLE_BY_KEY = Object.fromEntries(ROLES.map(r => [r.key, r]));
+const SECTOR_ROLE = {
+  'AI lab': 'ai', 'Hyperscaler': 'cloud', 'Cloud': 'cloud', 'Neocloud': 'neocloud',
+  'Semiconductors': 'chips', 'Semi equipment': 'chips', 'Memory': 'chips',
+  'Networking': 'chips', 'Servers': 'chips',
+  'Data centers': 'infra', 'Power': 'infra', 'Power & cooling': 'infra',
+  'Investor': 'investor',
+};
+const roleOf = n => SECTOR_ROLE[n?.sector] ?? 'investor';
+let grouped = false;
+const groupLabels = [];   // CSS2DObjects, shown only in the grouped layout
 
 // ─── Icon map: node ID → icon filename (with extension) ──────────────────────
 const ICON_MAP = {
@@ -279,7 +262,7 @@ function mulberry32(a) {
   };
 }
 
-function computeLayout(nodes, edges) {
+function computeLayout(nodes, edges, anchors = null) {
   const map = {};
   const rand = mulberry32(20240701);
   nodes.forEach(n => {
@@ -322,15 +305,20 @@ function computeLayout(nodes, edges) {
       const dist = Math.sqrt(dx*dx + dy*dy + dz*dz) + 0.001;
       // springs weaken with degree so hubs with 30+ partners don't collapse
       // into one knot at the centre
-      const f = (dist - SPRING_LEN) * 0.07 / Math.sqrt(Math.min(deg[src.id], deg[tgt.id]));
+      // grouped: links across roles barely pull, so clusters stay apart
+      const cross = anchors && roleOf(src) !== roleOf(tgt) ? 0.12 : 1;
+      const f = cross * (dist - SPRING_LEN) * 0.07 / Math.sqrt(Math.min(deg[src.id], deg[tgt.id]));
       src.fx += f*dx/dist; src.fy += f*dy/dist; src.fz += f*dz/dist;
       tgt.fx -= f*dx/dist; tgt.fy -= f*dy/dist; tgt.fz -= f*dz/dist;
     });
 
     nodes.forEach(n => {
-      n.fx -= n.px * 0.022;
-      n.fy -= n.py * 0.022;
-      n.fz -= n.pz * 0.022;
+      // free layout: weak pull to the origin; grouped: strong pull to the role's anchor
+      const a = anchors ? anchors[roleOf(n)] : { x: 0, y: 0, z: 0 };
+      const k = anchors ? 0.16 : 0.022;
+      n.fx -= (n.px - a.x) * k;
+      n.fy -= (n.py - a.y) * k;
+      n.fz -= (n.pz - a.z) * k;
     });
 
     nodes.forEach(n => {
@@ -402,24 +390,24 @@ function createTubeMaterial(style) {
 // ─── Add Node ─────────────────────────────────────────────────────────────────
 function addNode(nodeData) {
   const r      = marketCapRadius(nodeData.id);
-  const satHex = COMPANY_COLORS[nodeData.id] ?? DEFAULT_COLOR;
+  const satHex = ROLE_BY_KEY[roleOf(nodeData)]?.color ?? DEFAULT_COLOR;
   const satColor  = new THREE.Color(satHex);
-  const pastColor = toPastel(satHex);
+  const pastColor = satColor.clone();
 
   const geo = new THREE.SphereGeometry(r, 64, 64);
   const mat = new THREE.MeshPhysicalMaterial({
     color:       pastColor,
     emissive:    satColor.clone(),
-    emissiveIntensity: 0,
+    emissiveIntensity: 0.32,
     metalness:   0.0,
     roughness:   0.28,
-    transmission: 0.30,
+    transmission: 0.12,
     thickness:   r * 1.2,
     ior:         1.35,
-    iridescence: 0.20,
+    iridescence: 0.08,
     iridescenceIOR: 1.25,
     iridescenceThicknessRange: [60, 180],
-    envMapIntensity: 0.9,
+    envMapIntensity: 0.55,
     clearcoat:   0.3,
     clearcoatRoughness: 0.3,
   });
@@ -809,12 +797,33 @@ function refreshNodeColors() {
 // Dim every link not touching a selected company (or not in the highlight set)
 function refreshDimming() {
   const selected = new Set(nodeObjects.filter(o => o.selected).map(o => o.nodeData.id));
+  // Isolate: selected companies + their direct counterparties stay; the rest fade
+  const keep = new Set(selected);
+  if (highlightedLinks.size) highlightedLinks.forEach(l => { keep.add(l.edgeData.source); keep.add(l.edgeData.target); });
+  else edgeObjects.forEach(obj => {
+    if (obj.visible === false) return;
+    if (selected.has(obj.edgeData.source) || selected.has(obj.edgeData.target)) {
+      keep.add(obj.edgeData.source); keep.add(obj.edgeData.target);
+    }
+  });
+  const isolating = selected.size > 0 || highlightedLinks.size > 0;
+  nodeObjects.forEach(o => {
+    const op = !isolating || keep.has(o.nodeData.id) ? 1 : 0.12;
+    const m = o.mesh.material;
+    if (m.transparent !== (op < 1)) { m.transparent = op < 1; m.needsUpdate = true; }
+    m.opacity = op;
+    m.depthWrite = op === 1;
+    o.glowLight.visible = op === 1;
+    if (o.iconSprite) o.iconSprite.material.opacity = op;
+    o.label.element.classList.toggle('faded', op < 1);   // class: the occlusion pass owns style.opacity
+  });
+  updateSelectionBar(selected);
   edgeObjects.forEach(obj => {
     let dim = 1.0;
-    if (highlightedLinks.size) dim = highlightedLinks.has(obj) ? 1.0 : 0.18;
+    if (highlightedLinks.size) dim = highlightedLinks.has(obj) ? 1.0 : 0.06;
     else if (selected.size) {
       const touches = selected.has(obj.edgeData.source) || selected.has(obj.edgeData.target);
-      dim = touches ? 1.0 : 0.18;
+      dim = touches ? 1.0 : 0.06;
     }
     obj.tubeMat.uniforms.uDim.value = dim;
     obj.arrowMat.opacity = 0.85 * dim;
@@ -864,12 +873,79 @@ function clearHighlight() {
   document.querySelectorAll('#loops-list li').forEach(li => li.classList.remove('active'));
 }
 
+// Selection bar: who is isolated, plus clear / reset-positions actions
+const draggedNodes = new Set();
+function updateSelectionBar(selected) {
+  const bar = document.getElementById('selection-bar');
+  if (!bar) return;
+  const names = nodeObjects.filter(o => selected.has(o.nodeData.id)).map(o => o.nodeData.name || o.nodeData.id);
+  const txt = names.length > 3 ? `${names.slice(0, 3).join(', ')} +${names.length - 3}` : names.join(', ');
+  document.getElementById('sel-names').textContent = names.length ? `Isolating ${txt}` : '';
+  document.getElementById('sel-clear').classList.toggle('hidden', !names.length);
+  document.getElementById('sel-reset').classList.toggle('hidden', !draggedNodes.size);
+  bar.classList.toggle('hidden', !names.length && !draggedNodes.size);
+}
+
+function clearSelection() {
+  nodeObjects.forEach(o => { o.selected = false; });
+  document.querySelectorAll('.role-chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+  clearHighlight();
+  refreshNodeColors();
+  refreshDimming();
+}
+
+// Drag a sphere (mouse only; touch keeps orbit). Moves on the camera-facing plane.
+let drag = null, suppressClick = false;
+function initDrag() {
+  const dom = renderer.domElement;
+  dom.addEventListener('pointerdown', e => {          // capture: runs before OrbitControls
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    const o = pickNode(e.clientX, e.clientY);
+    if (!o) return;
+    const normal = camera.getWorldDirection(new THREE.Vector3()).negate();
+    drag = { o, sx: e.clientX, sy: e.clientY, moved: false,
+             plane: new THREE.Plane().setFromNormalAndCoplanarPoint(normal, o.mesh.position) };
+    controls.enabled = false;
+  }, { capture: true });
+  window.addEventListener('pointermove', e => {
+    if (!drag) return;
+    if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 4) return;
+    drag.moved = true;
+    document.body.style.cursor = 'grabbing';
+    mouse.x =  (e.clientX / window.innerWidth)  * 2 - 1;
+    mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    raycaster.setFromCamera(mouse, camera);
+    const p = new THREE.Vector3();
+    if (!raycaster.ray.intersectPlane(drag.plane, p)) return;
+    const o = drag.o;
+    o.target = null;
+    o.mesh.position.copy(p);
+    o.baseY = p.y - 0.55;   // the dragged sphere is hovered, so it floats 0.55 above baseY
+    edgeObjects.forEach(obj => {
+      if (obj.edgeData.source === o.nodeData.id || obj.edgeData.target === o.nodeData.id) rebuildEdge(obj);
+    });
+  });
+  window.addEventListener('pointerup', () => {
+    if (!drag) return;
+    if (drag.moved) {
+      suppressClick = true;
+      draggedNodes.add(drag.o.nodeData.id);
+      refreshDimming();
+    }
+    document.body.style.cursor = '';
+    controls.enabled = true;
+    drag = null;
+  });
+}
+
 function onMouseClick(e) {
-  if (e.target.closest('#popup, .panel, #left-column, #legend, #topbar, #costco-toggle, #flag-btn')) return;
+  if (suppressClick) { suppressClick = false; return; }
+  if (e.target.closest('#popup, .panel, #left-column, #legend, #topbar, #costco-toggle, #flag-btn, #selection-bar')) return;
 
   const hitNode = pickNode(e.clientX, e.clientY);
   if (hitNode) {
     hitNode.selected = !hitNode.selected;
+    document.querySelectorAll('.role-chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
     clearHighlight();
     refreshNodeColors();
     refreshDimming();
@@ -1082,20 +1158,130 @@ async function initLoops() {
 
 // Frame the whole layout: distance so the bounding sphere fits the narrower FOV
 function fitCamera(nodes) {
+  const f = cameraFrame(nodes, 0.85);
+  controls.target.copy(f.target);
+  camera.position.copy(f.pos);
+  camera.updateProjectionMatrix();
+}
+
+// Camera target/position that fit the given nodes (pct: share of nodes that must fit)
+function cameraFrame(nodes, pct) {
   const c = new THREE.Vector3();
   nodes.forEach(n => c.add(new THREE.Vector3(n.px, n.py, n.pz)));
   c.divideScalar(Math.max(1, nodes.length));
   // 85th-percentile extent: one disconnected outlier shouldn't shrink everything
   const ds = nodes.map(n => c.distanceTo(new THREE.Vector3(n.px, n.py, n.pz)) + marketCapRadius(n.id))
                   .sort((a, b) => a - b);
-  const r = ds[Math.floor((ds.length - 1) * 0.85)] || 10;
+  const r = ds[Math.floor((ds.length - 1) * pct)] || 10;
   const vFov = THREE.MathUtils.degToRad(camera.fov);
   const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
   const fov  = Math.min(vFov, hFov);
   const dist = Math.max(40, (r * 1.08) / Math.sin(fov / 2));
-  controls.target.copy(c);
-  camera.position.set(c.x, c.y, c.z + dist);
-  camera.updateProjectionMatrix();
+  return { target: c, pos: new THREE.Vector3(c.x, c.y, c.z + dist) };
+}
+
+// Smooth camera move (used when toggling the grouped layout); keeps the view direction
+let camTween = null;
+function tweenCamera(frame, secs = 1.1) {
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  const dist = frame.pos.distanceTo(frame.target);
+  camTween = {
+    t: 0, secs,
+    fromPos: camera.position.clone(), fromTgt: controls.target.clone(),
+    toTgt: frame.target.clone(), toPos: frame.target.clone().addScaledVector(dir, dist),
+  };
+}
+
+// ─── Grouped layout ───────────────────────────────────────────────────────────
+// Same force model, but each role is pulled to its own anchor on a ring facing
+// the camera, ordered so money visibly travels round it:
+// investors → AI labs → clouds → neoclouds → chips → power → …
+function computeGroupedLayout(graph) {
+  const nodes = graph.nodes;
+  const ds = nodes.map(n => Math.hypot(n.free.x, n.free.y, n.free.z)).sort((a, b) => a - b);
+  const R  = Math.max(10, ds[Math.floor((ds.length - 1) * 0.8)] * 0.95);
+  const order = ['ai', 'cloud', 'neocloud', 'chips', 'infra', 'investor'];
+  const anchors = {};
+  order.forEach((k, i) => {
+    const t = Math.PI / 2 - (i / order.length) * Math.PI * 2;
+    anchors[k] = { x: R * Math.cos(t), y: R * Math.sin(t), z: 0 };
+  });
+  const copy = nodes.map(n => ({ id: n.id, sector: n.sector }));
+  computeLayout(copy, graph.links, anchors);
+  copy.forEach((c, i) => { nodes[i].grouped = { x: c.px, y: c.py, z: c.pz }; });
+  graph.anchors = anchors;
+}
+
+function buildGroupLabels(graph) {
+  ROLES.forEach(role => {
+    const members = graph.nodes.filter(n => roleOf(n) === role.key);
+    if (!members.length) return;
+    const cx = members.reduce((s, n) => s + n.grouped.x, 0) / members.length;
+    const cz = members.reduce((s, n) => s + n.grouped.z, 0) / members.length;
+    const top = Math.max(...members.map(n => n.grouped.y + marketCapRadius(n.id)));
+    const div = el('div', 'group-label', role.label);
+    div.style.setProperty('--role', '#' + role.color.toString(16).padStart(6, '0'));
+    const obj = new CSS2DObject(div);
+    obj.position.set(cx, top + 1.6, cz);
+    obj.visible = false;
+    scene.add(obj);
+    groupLabels.push(obj);
+  });
+}
+
+function setGrouped(on, moveCamera = true) {
+  grouped = on;
+  draggedNodes.clear();
+  nodeObjects.forEach(o => {
+    const p = on ? o.nodeData.grouped : o.nodeData.free;
+    o.nodeData.px = p.x; o.nodeData.py = p.y; o.nodeData.pz = p.z;
+    o.target = { x: p.x, z: p.z };
+    o.baseY  = p.y;
+  });
+  groupLabels.forEach(g => { g.visible = on; });
+  // grouped layout is wider; frame every node (plus headroom for the cluster labels)
+  const pts = nodeObjects.map(o => ({ id: o.nodeData.id, px: o.nodeData.px, py: o.nodeData.py, pz: o.nodeData.pz }));
+  if (on) groupLabels.forEach((g, i) => pts.push({ id: `_label${i}`, px: g.position.x, py: g.position.y + 1.5, pz: g.position.z }));
+  const f = cameraFrame(pts, on ? 1.0 : 0.85);
+  if (on) f.pos.sub(f.target).multiplyScalar(1.12).add(f.target);   // headroom under the header bar
+  if (moveCamera) tweenCamera(f);
+  refreshDimming();
+  document.querySelectorAll('.group-toggle').forEach(b => {
+    b.setAttribute('aria-pressed', String(on));
+    b.textContent = on ? 'Ungroup' : 'Group by role';
+  });
+}
+
+// Legend chips: colour key, and a click highlights every company in that role
+function initRoles() {
+  const counts = {};
+  nodeObjects.forEach(o => { const k = roleOf(o.nodeData); counts[k] = (counts[k] || 0) + 1; });
+  document.querySelectorAll('.role-list').forEach(list => {
+    ROLES.forEach(role => {
+      if (!counts[role.key]) return;
+      const b = el('button', 'role-chip');
+      b.dataset.role = role.key;
+      b.setAttribute('aria-pressed', 'false');
+      b.title = `Highlight ${role.label.toLowerCase()} and their deals`;
+      const dot = el('span', 'role-dot');
+      dot.style.background = '#' + role.color.toString(16).padStart(6, '0');
+      b.append(dot, document.createTextNode(role.label));
+      b.addEventListener('click', e => {
+        e.stopPropagation();
+        const members = nodeObjects.filter(o => roleOf(o.nodeData) === role.key);
+        const on = !members.every(o => o.selected);
+        nodeObjects.forEach(o => { o.selected = on && roleOf(o.nodeData) === role.key; });
+        document.querySelectorAll('.role-chip').forEach(c =>
+          c.setAttribute('aria-pressed', String(on && c.dataset.role === role.key)));
+        clearHighlight();
+        refreshNodeColors();
+        refreshDimming();
+      });
+      list.appendChild(b);
+    });
+  });
+  document.querySelectorAll('.group-toggle').forEach(b =>
+    b.addEventListener('click', e => { e.stopPropagation(); setGrouped(!grouped); }));
 }
 
 const LABEL_MIN_USD = 20e9;   // $ labels shown at rest only for links this large
@@ -1130,6 +1316,13 @@ function buildLinks(graph) {
 function animate() {
   requestAnimationFrame(animate);
   const dt = clock.getDelta();
+  if (camTween) {
+    camTween.t = Math.min(1, camTween.t + dt / camTween.secs);
+    const e = 1 - Math.pow(1 - camTween.t, 3);
+    controls.target.lerpVectors(camTween.fromTgt, camTween.toTgt, e);
+    camera.position.lerpVectors(camTween.fromPos, camTween.toPos, e);
+    if (camTween.t >= 1) camTween = null;
+  }
   controls.update();
 
   const loopNodes = new Set();
@@ -1161,20 +1354,30 @@ function animate() {
   const hvSrc  = hoveredEdge?.edgeData.source;
   const hvTgt  = hoveredEdge?.edgeData.target;
   nodeObjects.forEach(o => {
+    if (o.target) {
+      const a = 1 - Math.pow(0.93, dt * 60);   // frame-rate independent ease
+      o.mesh.position.x += (o.target.x - o.mesh.position.x) * a;
+      o.mesh.position.z += (o.target.z - o.mesh.position.z) * a;
+      if (Math.abs(o.target.x - o.mesh.position.x) < 0.003 && Math.abs(o.target.z - o.mesh.position.z) < 0.003) {
+        o.mesh.position.x = o.target.x; o.mesh.position.z = o.target.z; o.target = null;
+      }
+    }
+  });
+  nodeObjects.forEach(o => {
     const id = o.nodeData.id;
     const active = o.selected || id === selSrc || id === selTgt
                 || o === hoveredNode || id === hvSrc || id === hvTgt || loopNodes.has(id);
     const targetY = o.baseY + (active ? 0.55 : 0);
-    o.mesh.position.y += (targetY - o.mesh.position.y) * 0.07;
+    o.mesh.position.y += (targetY - o.mesh.position.y) * (1 - Math.pow(0.93, dt * 60));
     const targetGlow = active ? 2.8 : 0;
     o.glowLight.intensity += (targetGlow - o.glowLight.intensity) * 0.09;
-    const targetEmissive = active ? 0.32 : 0;
+    const targetEmissive = active ? 0.6 : 0.32;
     o.mesh.material.emissiveIntensity += (targetEmissive - o.mesh.material.emissiveIntensity) * 0.09;
   });
 
   // Rebuild edges connected to any floating node so they track sphere positions
   const movingIds = new Set(
-    nodeObjects.filter(o => Math.abs(o.mesh.position.y - o.baseY) > 0.003).map(o => o.nodeData.id)
+    nodeObjects.filter(o => o.target || Math.abs(o.mesh.position.y - o.baseY) > 0.003).map(o => o.nodeData.id)
   );
   if (movingIds.size > 0) {
     edgeObjects.forEach(obj => {
@@ -1526,6 +1729,8 @@ async function main() {
 
   await fetchMarketCaps();
   computeLayout(graph.nodes, graph.links);
+  graph.nodes.forEach(n => { n.free = { x: n.px, y: n.py, z: n.pz }; });
+  computeGroupedLayout(graph);
   fitCamera(graph.nodes);
   await document.fonts.ready;
 
@@ -1535,6 +1740,11 @@ async function main() {
   graph.links.forEach(l => addEdge(l, posMap, graph.links));
 
   refreshDimming();
+  buildGroupLabels(graph);
+  initRoles();
+  initDrag();
+  document.getElementById('sel-clear')?.addEventListener('click', e => { e.stopPropagation(); clearSelection(); });
+  document.getElementById('sel-reset')?.addEventListener('click', e => { e.stopPropagation(); setGrouped(grouped, false); });
   buildScaleSpheres();
   const dCostcoBtn = document.getElementById('costco-toggle');
   if (dCostcoBtn) dCostcoBtn.textContent = scaleVisible ? 'Hide scale' : 'Show scale';

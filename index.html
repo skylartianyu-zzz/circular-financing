@@ -37,7 +37,9 @@
           <div class="m-slide-title">What this shows</div>
           <div class="m-slide-body">
             <p>In AI, money often <em>circles</em>: a chipmaker invests in a lab, the lab commits to a cloud, the cloud buys the chipmaker's GPUs. The same dollar can show up as revenue several times.</p>
-            <p>Spheres are companies, sized by market cap or last private valuation. <span class="lg-fin">Orange</span> arrows are financing (investments, debt, purchase and compute commitments). Thin <span class="lg-rel">blue</span> arrows are relationships with no disclosed money.</p>
+            <p>Spheres are companies, sized by market cap or last private valuation and coloured by role:</p>
+            <div class="role-list role-list-static"></div>
+            <p><span class="lg-fin">Orange</span> arrows are financing (investments, debt, purchase and compute commitments). Thin <span class="lg-rel">blue</span> arrows are relationships with no disclosed money.</p>
           </div>
         </div>
         <div class="m-slide">
@@ -81,6 +83,7 @@
     </div>
     <div id="m-fab-wrap">
       <div id="m-fab-actions">
+        <button class="group-toggle" aria-pressed="false">Group by role</button>
         <button id="m-scale-btn">Show scale</button>
         <a id="m-ledger-btn" href="ledger.html">Deal ledger</a>
         <a id="m-flag-btn" class="flag-link" href="#" target="_blank" rel="noopener noreferrer">Flag a data issue</a>
@@ -142,7 +145,7 @@
       <button class="panel-close" data-close="info-panel">&#215;</button>
       <div class="panel-title">What this shows</div>
       <p>In AI, money often <em>circles</em>: a chipmaker invests in a lab, the lab commits to a cloud, the cloud buys the chipmaker's GPUs. The same dollar can show up as revenue several times.</p>
-      <p>Spheres are companies, sized by live market cap (public) or last disclosed valuation (private). Click an arrow for every deal between two companies, with the source quote and link.</p>
+      <p>Spheres are companies, sized by live market cap (public) or last disclosed valuation (private), and coloured by role. <em>Group by role</em> pulls each role into its own cluster, so money crossing between them stands out. Click an arrow for every deal between two companies, with the source quote and link.</p>
     </div>
 
     <div id="method-panel" class="panel hidden">
@@ -172,17 +175,30 @@
       <div class="nav-row"><span class="nav-key">Right-drag</span><span class="nav-desc">Pan</span></div>
       <div class="nav-row"><span class="nav-key">Hover arrow</span><span class="nav-desc">Trace the flow</span></div>
       <div class="nav-row"><span class="nav-key">Click arrow</span><span class="nav-desc">Deals and sources</span></div>
-      <div class="nav-row"><span class="nav-key">Click sphere</span><span class="nav-desc">Highlight a company's deals</span></div>
+      <div class="nav-row"><span class="nav-key">Click sphere</span><span class="nav-desc">Isolate a company and its counterparties; click more to add</span></div>
+      <div class="nav-row"><span class="nav-key">Drag sphere</span><span class="nav-desc">Move it out of the crowd</span></div>
     </div>
+  </div>
+
+  <div id="selection-bar" class="hidden">
+    <span id="sel-names"></span>
+    <button id="sel-clear" class="hidden">Clear</button>
+    <button id="sel-reset" class="hidden">Reset positions</button>
   </div>
 
   <!-- Legend + filters + timeline (bottom-centre) -->
   <div id="legend">
+    <div class="lg-row lg-roles">
+      <div class="role-list"></div>
+      <button class="group-toggle" aria-pressed="false">Group by role</button>
+    </div>
+    <div class="lg-row">
     <label class="lg-item"><input type="checkbox" id="f-fin" checked><span class="lg-swatch lg-swatch-fin"></span>Financing</label>
     <label class="lg-item"><input type="checkbox" id="f-rel" checked><span class="lg-swatch lg-swatch-rel"></span>Relationship, no $ disclosed</label>
     <div class="lg-time">
       <input type="range" id="f-date" min="0" max="100" value="100" aria-label="Show deals announced up to">
       <span id="f-date-label">All dates</span>
+    </div>
     </div>
   </div>
 

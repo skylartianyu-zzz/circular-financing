@@ -965,3 +965,52 @@ a { color: #9fbfff; }
   #top-links { display: none; }
   #legend .lg-time { display: none; }
 }
+
+/* ── Roles: legend chips, group toggle, cluster labels ─────────────────────── */
+#legend { flex-direction: column; gap: 6px; border-radius: 14px; padding: 8px 14px; }
+.lg-row { display: flex; align-items: center; gap: 18px; }
+.lg-roles { gap: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--panel-line); }
+.role-list { display: flex; flex-wrap: nowrap; gap: 2px; }
+.role-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px;
+  font: inherit; font-size: 12px; color: var(--ink-2); background: transparent;
+  border: 1px solid transparent; border-radius: 12px; cursor: pointer;
+}
+.role-chip:hover { color: #e6e9f2; border-color: var(--panel-line); }
+.role-chip[aria-pressed="true"] { color: #fff; border-color: rgba(200, 210, 240, 0.45); background: rgba(255, 255, 255, 0.06); }
+.role-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6); }
+.group-toggle {
+  font: inherit; font-size: 12px; color: #dfe4f2; background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(160, 175, 220, 0.35); border-radius: 12px; padding: 3px 11px; cursor: pointer;
+  white-space: nowrap;
+}
+.group-toggle:hover { border-color: rgba(190, 205, 245, 0.7); }
+.group-toggle[aria-pressed="true"] { background: rgba(160, 175, 220, 0.18); }
+.role-list-static .role-chip { cursor: default; pointer-events: none; padding-left: 0; }
+.group-label {
+  font-family: 'Inter', system-ui, sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: #e6e9f2;
+  padding: 2px 9px; border-left: 3px solid var(--role); background: rgba(6, 8, 18, 0.6);
+  pointer-events: none; user-select: none; white-space: nowrap;
+}
+html.mobile #m-fab-actions .group-toggle {
+  font-size: 11px; letter-spacing: 1px; text-transform: uppercase; padding: 9px 18px; border-radius: 20px;
+  display: block; background: rgba(14, 12, 26, 0.88); color: #d0c4f5; border: 1px solid rgba(168, 168, 250, 0.4);
+  backdrop-filter: blur(10px); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.80), 0 2px 6px rgba(0, 0, 0, 0.60);
+}
+
+/* ── Isolation / drag selection bar (top-centre) ───────────────────────────── */
+#selection-bar {
+  position: fixed; bottom: 104px; left: 50%; transform: translateX(-50%); z-index: 26;
+  display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 14px;
+  background: var(--panel-bg); border: 1px solid var(--panel-line); border-radius: 18px;
+  font-size: 12px; color: #e6e9f2; backdrop-filter: blur(12px); white-space: nowrap;
+}
+#selection-bar.hidden, #selection-bar .hidden { display: none; }
+#selection-bar button {
+  font: inherit; font-size: 12px; color: #dfe4f2; background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(160, 175, 220, 0.35); border-radius: 12px; padding: 3px 11px; cursor: pointer;
+}
+#selection-bar button:hover { border-color: rgba(190, 205, 245, 0.7); }
+html.mobile #selection-bar { top: auto; bottom: 86px; }
+.node-label-wrap.faded > * { opacity: 0.18; }
