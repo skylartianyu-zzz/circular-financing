@@ -210,7 +210,7 @@ async function fetchMarketCaps() {
     privateVals = pv;
   } catch (_) {}
   try {
-    const r = await fetch('./data/market_caps.json');
+    const r = await fetch('./data/market_caps_snapshot.json');
     if (r.ok) {
       marketCaps = await r.json();
       lastCapsRefresh = marketCaps['_refreshed_at'] || null;
