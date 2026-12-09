@@ -12,6 +12,8 @@ deal in two passes:
 from __future__ import annotations
 
 import hashlib
+import threading
+from concurrent.futures import ThreadPoolExecutor
 import json
 import re
 from collections import Counter, defaultdict
@@ -155,21 +157,38 @@ def llm_resolve(pair: str, rows: list[dict], budget: Budget | None, cache: dict)
     return out
 
 
-def resolve(verified: list[dict], budget: Budget | None) -> list[list[dict]]:
+def resolve(verified: list[dict], budget: Budget | None, workers: int = 8) -> list[list[dict]]:
     ok = [r for r in verified if r["verified"] and (r.get("confidence") or 0) >= MIN_CONFIDENCE]
     by_pair = defaultdict(list)
     for r in ok:
         by_pair[_pair_key(r["from_company"], r["to_company"])].append(r)
     cache = json.loads(RESOLVE_CACHE.read_text()) if RESOLVE_CACHE.exists() else {}
+    lock = threading.Lock()
+
+    def save():
+        with lock:
+            snapshot = dict(cache)   # copy first: other threads may be adding entries
+            RESOLVE_CACHE.write_text(json.dumps(snapshot, indent=1, sort_keys=True))
+
+    det_by_pair = {pair: deterministic_clusters(rows) for pair, rows in by_pair.items()}
+    need = [pair for pair, det in det_by_pair.items() if len(det) > 1]
+    print(f"  [resolve] {len(by_pair)} company pair(s); {len(need)} need LLM grouping "
+          f"({sum(1 for p in need if p in cache)} cached)")
+    results: dict[str, list[list[dict]] | None] = {}
+
+    def work(pair):
+        res = llm_resolve(pair, by_pair[pair], budget, cache)
+        save()   # persist after every call so an interruption loses nothing
+        return pair, res
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        for pair, res in ex.map(work, sorted(need)):
+            results[pair] = res
     clusters = []
-    for pair, rows in sorted(by_pair.items()):
-        det = deterministic_clusters(rows)
-        if len(det) > 1:
-            res = llm_resolve(pair, rows, budget, cache)
-            clusters.extend(res if res is not None else det)
-        else:
-            clusters.extend(det)
-    RESOLVE_CACHE.write_text(json.dumps(cache, indent=1, sort_keys=True))
+    for pair in sorted(by_pair):
+        res = results.get(pair)
+        clusters.extend(res if res is not None else det_by_pair[pair])
+    save()
     return clusters
 
 
@@ -234,19 +253,29 @@ def assemble(cluster: list[dict], today: str) -> dict:
 
 
 def apply_overrides(deals: list[dict]) -> list[dict]:
+    """Manual corrections. Deal ids can change when new sources join a cluster,
+    so corrections are keyed by extraction row (rel_id), which never changes:
+    a correction applies to whichever deal contains that row. Legacy keys by
+    deal_id are still honoured."""
     if not OVERRIDES.exists():
         return deals
     ov = json.loads(OVERRIDES.read_text())
+
+    def keys(d):
+        return {d["deal_id"]} | {s.get("rel_id") for s in d.get("sources", []) if s.get("rel_id")}
+
     reject = set(ov.get("reject", []))
     edits = ov.get("edit", {})
+    approved = set(ov.get("approved", []))
     out = []
     for d in deals:
-        if d["deal_id"] in reject:
+        k = keys(d)
+        if k & reject:
             continue
-        if d["deal_id"] in edits:
-            d.update(edits[d["deal_id"]])
+        for key in sorted(k & edits.keys()):
+            d.update({f: v for f, v in edits[key].items() if not f.startswith("_")})
             d["review"] = "edited"
-        if d["deal_id"] in set(ov.get("approved", [])):
+        if k & approved:
             d["review"] = "reviewed"
         out.append(d)
     for d in ov.get("add", []):

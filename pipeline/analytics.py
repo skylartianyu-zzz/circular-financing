@@ -41,9 +41,16 @@ def financing_graph(deals: list[dict]) -> nx.DiGraph:
             continue
         a, b = d["from"], d["to"]
         if not g.has_edge(a, b):
-            g.add_edge(a, b, usd=0.0, n=0, undisclosed=0, deals=[], types=set())
+            g.add_edge(a, b, usd=0.0, tranche_usd=0.0, cumulative_usd=0.0, n=0, undisclosed=0,
+                       deals=[], types=set())
         e = g[a][b]
-        e["usd"] += _amt(d)
+        # A "cumulative" figure already includes earlier tranches: never add it
+        # to them. The edge total is the larger of the two readings.
+        if d.get("amount_qualifier") == "cumulative":
+            e["cumulative_usd"] = max(e["cumulative_usd"], d.get("amount_usd") or 0.0)
+        else:
+            e["tranche_usd"] += _amt(d)
+        e["usd"] = max(e["tranche_usd"], e["cumulative_usd"])
         e["n"] += 1
         e["undisclosed"] += 0 if _amt(d) else 1
         e["deals"].append(d["deal_id"])
@@ -117,6 +124,9 @@ def concentration(deals: list[dict], fundamentals: dict) -> list[dict]:
         top_cp, top_share = max(shares.items(), key=lambda kv: kv[1])
         rpo_series = fundamentals.get(r, {}).get("rpo") or []
         rpo = rpo_series[-1] if rpo_series else None
+        # an RPO more than ~15 months old says nothing about today's commitments
+        if rpo and (date.today() - date.fromisoformat(rpo["end"])).days > 460:
+            rpo = None
         rows.append({
             "company": r, "disclosed_commitments_usd": total, "n_counterparties": len(cps),
             "hhi": round(sum(s * s for s in shares.values()), 3),
@@ -221,7 +231,7 @@ def run(with_event_study: bool = True) -> dict:
         "generated": date.today().isoformat(),
         "n_deals": len(deals),
         "n_financing": sum(d["category"] == "financing" for d in deals),
-        "disclosed_financing_usd": sum(_amt(d) for d in deals if d["category"] == "financing"),
+        "disclosed_financing_usd": sum(e["usd"] for _, _, e in g.edges(data=True)),
         "centrality": {k: round(v, 4) for k, v in sorted(
             nx.pagerank(g, weight="usd").items(), key=lambda kv: -kv[1])} if g.number_of_edges() else {},
         "loops": loops(g),

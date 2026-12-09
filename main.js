@@ -290,6 +290,17 @@ function computeLayout(nodes, edges) {
     map[n.id] = n;
   });
 
+  // one spring per connected pair, however many deals or directions it has
+  const seen = new Set(), pairs = [], deg = {};
+  edges.forEach(e => {
+    const k = [e.source, e.target].sort().join('|');
+    if (seen.has(k) || !map[e.source] || !map[e.target]) return;
+    seen.add(k);
+    pairs.push([map[e.source], map[e.target]]);
+    deg[e.source] = (deg[e.source] || 0) + 1;
+    deg[e.target] = (deg[e.target] || 0) + 1;
+  });
+
   for (let iter = 0; iter < LAYOUT_ITER; iter++) {
     const cool = 1 - iter / LAYOUT_ITER;
     nodes.forEach(n => { n.fx = 0; n.fy = 0; n.fz = 0; });
@@ -300,18 +311,18 @@ function computeLayout(nodes, edges) {
         const dx = nb.px - na.px, dy = nb.py - na.py, dz = nb.pz - na.pz;
         const dist2 = dx*dx + dy*dy + dz*dz + 0.01;
         const dist  = Math.sqrt(dist2);
-        const f     = 90 / dist2;
+        const f     = 130 / dist2;
         na.fx -= f*dx/dist; na.fy -= f*dy/dist; na.fz -= f*dz/dist;
         nb.fx += f*dx/dist; nb.fy += f*dy/dist; nb.fz += f*dz/dist;
       }
     }
 
-    edges.forEach(e => {
-      const src = map[e.source], tgt = map[e.target];
-      if (!src || !tgt) return;
+    pairs.forEach(([src, tgt]) => {
       const dx = tgt.px - src.px, dy = tgt.py - src.py, dz = tgt.pz - src.pz;
       const dist = Math.sqrt(dx*dx + dy*dy + dz*dz) + 0.001;
-      const f = (dist - SPRING_LEN) * 0.07;
+      // springs weaken with degree so hubs with 30+ partners don't collapse
+      // into one knot at the centre
+      const f = (dist - SPRING_LEN) * 0.07 / Math.sqrt(Math.min(deg[src.id], deg[tgt.id]));
       src.fx += f*dx/dist; src.fy += f*dy/dist; src.fz += f*dz/dist;
       tgt.fx -= f*dx/dist; tgt.fy -= f*dy/dist; tgt.fz -= f*dz/dist;
     });
@@ -554,6 +565,8 @@ function addEdge(edgeData, posMap, allEdges) {
     tube, hitMesh, arrowMesh, tubeMat, arrowMat, edgeData, style, tubeR, arrowH,
     sweepProg: -1.0,   // -1 = idle
     bendFactor, curve, amountAnchor, visible: true,
+    // only the biggest links carry a $ label at rest; the rest show on focus
+    major: edgeData.category === 'financing' && edgeData.totalUsd >= LABEL_MIN_USD,
   });
 }
 
@@ -805,7 +818,10 @@ function refreshDimming() {
     }
     obj.tubeMat.uniforms.uDim.value = dim;
     obj.arrowMat.opacity = 0.85 * dim;
-    if (obj.amountAnchor) obj.amountAnchor.children[0].element.style.opacity = dim < 1 ? '0.15' : '';
+    if (obj.amountAnchor) {
+      const focus = highlightedLinks.size || selected.size;
+      obj.amountAnchor.children[0].element.style.visibility = (focus ? dim === 1 : obj.major) ? 'visible' : 'hidden';
+    }
   });
 }
 
@@ -1082,6 +1098,8 @@ function fitCamera(nodes) {
   camera.updateProjectionMatrix();
 }
 
+const LABEL_MIN_USD = 20e9;   // $ labels shown at rest only for links this large
+
 // ─── Graph data: deals → links (one per direction × category) ─────────────────
 function buildLinks(graph) {
   const byKey = new Map();
@@ -1093,7 +1111,15 @@ function buildLinks(graph) {
   const countable = new Set(['exact', 'approximately', 'up_to']);
   return [...byKey.values()].map(l => {
     l.deals.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-    l.totalUsd = l.deals.reduce((s, d) => s + (d.amount_usd && countable.has(d.amount_qualifier) ? d.amount_usd : 0), 0);
+    // A cumulative figure already includes earlier tranches: use the larger of
+    // (sum of tranches) and (largest cumulative figure), never both.
+    const tranches = l.deals.reduce((s, d) => s + (d.amount_usd && countable.has(d.amount_qualifier) ? d.amount_usd : 0), 0);
+    const cumulative = Math.max(0, ...l.deals.filter(d => d.amount_qualifier === 'cumulative').map(d => d.amount_usd || 0));
+    l.totalUsd = Math.max(tranches, cumulative);
+    const exAcq = l.deals.filter(d => d.type !== 'acquisition');
+    l.totalUsdExAcq = Math.max(
+      exAcq.reduce((s, d) => s + (d.amount_usd && countable.has(d.amount_qualifier) ? d.amount_usd : 0), 0),
+      Math.max(0, ...exAcq.filter(d => d.amount_qualifier === 'cumulative').map(d => d.amount_usd || 0)));
     l.firstDate = l.deals.map(d => d.date).filter(Boolean).sort()[0] ?? null;
     return l;
   });
@@ -1508,12 +1534,16 @@ async function main() {
   graph.nodes.forEach(n => addNode(n));
   graph.links.forEach(l => addEdge(l, posMap, graph.links));
 
+  refreshDimming();
   buildScaleSpheres();
   const dCostcoBtn = document.getElementById('costco-toggle');
   if (dCostcoBtn) dCostcoBtn.textContent = scaleVisible ? 'Hide scale' : 'Show scale';
 
   const nFin = graph.edges.filter(e => e.category === 'financing').length;
-  const finUsd = graph.links.filter(l => l.category === 'financing').reduce((s, l) => s + l.totalUsd, 0);
+  // acquisitions are change-of-control, not financing flows: keep them out of the
+  // headline (same rule as analytics.json's disclosed_financing_usd)
+  const finUsd = graph.links.filter(l => l.category === 'financing')
+    .reduce((s, l) => s + (l.deals.every(d => d.type === 'acquisition') ? 0 : l.totalUsdExAcq), 0);
   document.getElementById('node-count').textContent = `${graph.nodes.length} companies`;
   document.getElementById('edge-count').textContent = `${graph.edges.length} deals (${nFin} financing)`;
   document.getElementById('fin-total').textContent = finUsd ? `${fmtUSD(finUsd)} disclosed financing` : '';

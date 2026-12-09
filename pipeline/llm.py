@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import math
+import threading
 import time
 import uuid
 from dataclasses import dataclass
@@ -17,6 +18,8 @@ from datetime import datetime, timezone
 from typing import Callable, Iterable
 
 from .config import BATCH_DISCOUNT, COST_LOG, PRICING
+
+_CHARGE_LOCK = threading.Lock()
 
 WEB_SEARCH_USD = 10 / 1000   # per search request
 
@@ -56,10 +59,10 @@ class Budget:
 
     def charge(self, stage: str, model: str, usage, batch: bool, custom_id: str = "") -> float:
         cost = usage_cost(model, usage, batch)
-        self.spent += cost
-        self.by_stage[stage] = self.by_stage.get(stage, 0) + cost
         u = usage if isinstance(usage, dict) else usage.model_dump()
-        with COST_LOG.open("a") as f:
+        with _CHARGE_LOCK, COST_LOG.open("a") as f:
+            self.spent += cost
+            self.by_stage[stage] = self.by_stage.get(stage, 0) + cost
             f.write(json.dumps({
                 "run_id": self.run_id, "stage": stage, "model": model, "batch": batch,
                 "id": custom_id, "usd": round(cost, 6),
@@ -111,17 +114,84 @@ class BatchJob:
     est_cost: float          # projected USD at batch price
 
 
+def _batch_log_path():
+    from .config import LEDGER_DIR
+    return LEDGER_DIR / "batches.json"
+
+
+def _load_batch_log() -> dict:
+    p = _batch_log_path()
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def _save_batch_log(log: dict):
+    p = _batch_log_path()
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(log, indent=1))
+
+
+def _collect(c, batch_id: str, stage: str, jobs_by_id: dict, budget: "Budget",
+             on_result, poll_s: int) -> tuple[int, int, set]:
+    """Wait for a batch, then charge and hand over every result whose id is a
+    pending job. Returns (done, failed, ids_seen)."""
+    while c.messages.batches.retrieve(batch_id).processing_status != "ended":
+        time.sleep(poll_s)
+    done = failed = 0
+    seen = set()
+    for res in c.messages.batches.results(batch_id):
+        job = jobs_by_id.get(res.custom_id)
+        if job is None:
+            continue
+        seen.add(res.custom_id)
+        if res.result.type == "succeeded":
+            msg = res.result.message
+            budget.charge(stage, job.params["model"], msg.usage, batch=True, custom_id=res.custom_id)
+            try:
+                on_result(res.custom_id, msg)
+                done += 1
+            except Exception as e:  # noqa: BLE001 - one bad output must not kill the batch
+                print(f"    ! {res.custom_id}: could not use result: {e}")
+                failed += 1
+        else:
+            failed += 1
+            err = getattr(res.result, "error", None)
+            print(f"    ! {res.custom_id}: {res.result.type} "
+                  f"{getattr(getattr(err, 'error', None), 'message', '')}")
+    return done, failed, seen
+
+
 def run_batches(stage: str, jobs: list[BatchJob], budget: Budget,
                 on_result: Callable[[str, object], None],
                 chunk_size: int = 250, poll_s: int = 30) -> dict:
     """Submit jobs in budget-checked chunks; call on_result(custom_id, message)
     for each success. Returns counts. Jobs that don't fit are left undone (the
-    next run picks them up, because callers only skip ids they have results for)."""
+    next run picks them up, because callers only skip ids they have results for).
+
+    Every submitted batch is recorded in data/ledger/batches.json. If a run is
+    interrupted after submitting, the next run collects that batch's results
+    (charging them to its budget) instead of paying for the same work twice."""
     from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
     from anthropic.types.messages.batch_create_params import Request
 
     c = client()
     done = failed = deferred = 0
+    log = _load_batch_log()
+    by_id = {j.custom_id: j for j in jobs}
+    for bid, entry in log.items():
+        if entry.get("stage") != stage or entry.get("collected"):
+            continue
+        overlap = by_id.keys() & set(entry.get("ids", []))
+        if not overlap:
+            continue
+        print(f"  [{stage}] collecting earlier batch {bid} ({len(overlap)} pending result(s))")
+        d, f, seen = _collect(c, bid, stage, by_id, budget, on_result, poll_s)
+        done, failed = done + d, failed + f
+        for cid in seen:
+            by_id.pop(cid, None)
+        entry["collected"] = True
+        _save_batch_log(log)
+    jobs = [j for j in jobs if j.custom_id in by_id]
+
     i = 0
     while i < len(jobs):
         chunk = jobs[i:i + chunk_size]
@@ -145,27 +215,13 @@ def run_batches(stage: str, jobs: list[BatchJob], budget: Budget,
         batch = c.messages.batches.create(requests=[
             Request(custom_id=j.custom_id, params=MessageCreateParamsNonStreaming(**j.params))
             for j in chunk])
-        while True:
-            b = c.messages.batches.retrieve(batch.id)
-            if b.processing_status == "ended":
-                break
-            time.sleep(poll_s)
-        model_by_id = {j.custom_id: j.params["model"] for j in chunk}
-        for res in c.messages.batches.results(batch.id):
-            if res.result.type == "succeeded":
-                msg = res.result.message
-                budget.charge(stage, model_by_id[res.custom_id], msg.usage, batch=True,
-                              custom_id=res.custom_id)
-                try:
-                    on_result(res.custom_id, msg)
-                    done += 1
-                except Exception as e:  # noqa: BLE001 - one bad output must not kill the batch
-                    print(f"    ! {res.custom_id}: could not use result: {e}")
-                    failed += 1
-            else:
-                failed += 1
-                err = getattr(res.result, "error", None)
-                print(f"    ! {res.custom_id}: {res.result.type} {getattr(getattr(err, 'error', None), 'message', '')}")
+        log[batch.id] = {"stage": stage, "ids": [j.custom_id for j in chunk], "collected": False,
+                         "run_id": getattr(budget, "run_id", None) or getattr(getattr(budget, "parent", None), "run_id", None)}
+        _save_batch_log(log)
+        d, f, _ = _collect(c, batch.id, stage, {j.custom_id: j for j in chunk}, budget, on_result, poll_s)
+        done, failed = done + d, failed + f
+        log[batch.id]["collected"] = True
+        _save_batch_log(log)
         print(f"  [{stage}] chunk done; spent so far ${budget.spent:.2f}")
         i += len(chunk)
     return {"done": done, "failed": failed, "deferred": deferred}

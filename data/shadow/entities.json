@@ -1,0 +1,52 @@
+{
+ "_doc": "Shadow-borrowing entities (companies and vehicles only; never individuals). Facts start as leads with evidence 'unverified' and move up only when a source row in claims.json states them. Evidence levels: reported (party's own filing/release) > secondary (named press/rating report) > inferred (derived from reported facts) > unverified (lead, no source yet). The pipeline never raises a level; only a manual override with a source can.",
+ "entities": [
+  {
+   "id": "meta",
+   "name": "Meta Platforms, Inc.",
+   "kind": "company",
+   "tracked_key": "meta"
+  },
+  {
+   "id": "blue owl",
+   "name": "Blue Owl Capital Inc.",
+   "kind": "company",
+   "tracked_key": "blue owl"
+  },
+  {
+   "id": "beignet investor",
+   "name": "Beignet Investor LLC",
+   "kind": "spv",
+   "role": "bond issuer for the Hyperion data-center financing",
+   "jurisdiction": null
+  },
+  {
+   "id": "laidley",
+   "name": "Laidley LLC",
+   "kind": "jv",
+   "role": "owner of the Hyperion data center (Richland Parish, Louisiana)",
+   "jurisdiction": null
+  },
+  {
+   "id": "sopaipilla",
+   "name": "Sopaipilla (El Paso data-center vehicle)",
+   "kind": "spv",
+   "role": "El Paso data-center financing; second case after Hyperion",
+   "jurisdiction": null
+  },
+  {
+   "id": "louisiana venture",
+   "name": "Louisiana data-center venture (Hyperion)",
+   "kind": "jv",
+   "role": "unconsolidated VIE; Meta 20%",
+   "formed": "2025-10"
+  },
+  {
+   "id": "texas venture",
+   "name": "Texas data-center venture (El Paso)",
+   "kind": "jv",
+   "role": "unconsolidated VIE; Meta 20%",
+   "formed": "2026-07"
+  }
+ ]
+}

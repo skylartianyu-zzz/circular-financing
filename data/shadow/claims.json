@@ -1,0 +1,217 @@
+{
+ "_doc": "One row per fact. 'evidence' is the strongest source attached; with no sources it must be 'unverified'. Leads come from the project brief and are not evidence.",
+ "claims": [
+  {
+   "id": "hyp-la-venture",
+   "subject": "meta",
+   "predicate": "owns_equity_pct",
+   "object": "louisiana venture",
+   "pct": 20,
+   "date": "2025-10",
+   "evidence": "reported",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+     "doc_id": "4530a17168495ddf",
+     "publisher": "Meta Platforms, Inc.",
+     "form": "10-Q",
+     "date": "2026-10-22",
+     "level": "reported",
+     "quote": "two ventures to co-develop data center campuses in Louisiana, entered into in October 2025 (the \"Louisiana Venture\"), and in Texas, entered into in July 2026 (collectively, the \"Ventures\"), in each of which we hold a 20 % membership interest."
+    }
+   ]
+  },
+  {
+   "id": "hyp-la-cost",
+   "subject": "louisiana venture",
+   "predicate": "development_cost_usd",
+   "amount_usd": 27000000000.0,
+   "qualifier": "approximately",
+   "evidence": "reported",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+     "doc_id": "4530a17168495ddf",
+     "publisher": "Meta Platforms, Inc.",
+     "form": "10-Q",
+     "date": "2026-10-22",
+     "level": "reported",
+     "quote": "committed to fund their respective pro rata share of approximately ... $ 27 billion for the Louisiana Venture",
+     "note": "page break between 'approximately' and '$ 27' in filing text"
+    }
+   ]
+  },
+  {
+   "id": "hyp-la-lease",
+   "subject": "meta",
+   "predicate": "leases_from",
+   "object": "louisiana venture",
+   "start": "2029",
+   "term": "4 years initial, up to 20 with renewals",
+   "evidence": "reported",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+     "doc_id": "4530a17168495ddf",
+     "publisher": "Meta Platforms, Inc.",
+     "form": "10-Q",
+     "date": "2026-10-22",
+     "level": "reported",
+     "quote": "The lease agreement with the Louisiana Venture will commence in 2029 and the lease agreement with the Texas Venture will commence in 2028."
+    }
+   ]
+  },
+  {
+   "id": "hyp-rvg",
+   "subject": "meta",
+   "predicate": "guarantees_residual_value",
+   "object": "louisiana venture",
+   "evidence": "reported",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+     "doc_id": "4530a17168495ddf",
+     "publisher": "Meta Platforms, Inc.",
+     "form": "10-Q",
+     "date": "2026-10-22",
+     "level": "reported",
+     "quote": "we have provided residual value guarantees (RVG) to each of the Ventures."
+    }
+   ]
+  },
+  {
+   "id": "hyp-offbs",
+   "subject": "meta",
+   "predicate": "does_not_consolidate",
+   "object": "louisiana venture",
+   "evidence": "reported",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+     "doc_id": "4530a17168495ddf",
+     "publisher": "Meta Platforms, Inc.",
+     "form": "10-Q",
+     "date": "2026-10-22",
+     "level": "reported",
+     "quote": "we are not the primary beneficiary for either Venture and, therefore, do not consolidate the variable interest entities (VIEs)."
+    }
+   ]
+  },
+  {
+   "id": "meta-max-exposure",
+   "subject": "meta",
+   "predicate": "max_exposure_unconsolidated_dc_ventures_usd",
+   "amount_usd": 68404000000.0,
+   "as_of": "2026-09-30",
+   "components_usd": {
+    "equity": 4732000000.0,
+    "lease_commitments": 18476000000.0,
+    "future_funding": 3703000000.0,
+    "max_rvg": 41493000000.0
+   },
+   "prior": {
+    "as_of": "2025-12-31",
+    "total_usd": 45952000000.0
+   },
+   "evidence": "reported",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+     "doc_id": "4530a17168495ddf",
+     "publisher": "Meta Platforms, Inc.",
+     "form": "10-Q",
+     "date": "2026-10-22",
+     "level": "reported",
+     "quote": "Maximum residual value guarantees | 41,493 | 28,091 Total | $ | 68,404 | $ | 45,952"
+    }
+   ]
+  },
+  {
+   "id": "meta-leases-not-commenced",
+   "subject": "meta",
+   "predicate": "leases_not_yet_commenced_usd",
+   "amount_usd": 355730000000.0,
+   "as_of": "2026-09-30",
+   "evidence": "reported",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+     "doc_id": "4530a17168495ddf",
+     "publisher": "Meta Platforms, Inc.",
+     "form": "10-Q",
+     "date": "2026-10-22",
+     "level": "reported",
+     "quote": "These lease obligations were approximately $ 355.73 billion"
+    }
+   ]
+  },
+  {
+   "id": "tx-venture",
+   "subject": "meta",
+   "predicate": "owns_equity_pct",
+   "object": "texas venture",
+   "pct": 20,
+   "date": "2026-07",
+   "evidence": "reported",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+     "doc_id": "4530a17168495ddf",
+     "publisher": "Meta Platforms, Inc.",
+     "form": "10-Q",
+     "date": "2026-10-22",
+     "level": "reported",
+     "quote": "two ventures to co-develop data center campuses in Louisiana, entered into in October 2025 (the \"Louisiana Venture\"), and in Texas, entered into in July 2026 (collectively, the \"Ventures\"), in each of which we hold a 20 % membership interest."
+    }
+   ]
+  },
+  {
+   "id": "hyp-name",
+   "subject": "louisiana venture",
+   "predicate": "same_as",
+   "object": "laidley",
+   "evidence": "unverified",
+   "sources": [],
+   "lead": "project brief: Hyperion JV entity is Laidley LLC; Meta's 10-Q does not name the entity"
+  },
+  {
+   "id": "hyp-blueowl",
+   "subject": "blue owl",
+   "predicate": "owns_equity_pct",
+   "object": "louisiana venture",
+   "pct": 80,
+   "evidence": "unverified",
+   "sources": [],
+   "lead": "project brief; 10-Q gives Meta 20% but does not name the other member"
+  },
+  {
+   "id": "hyp-bond",
+   "subject": "beignet investor",
+   "predicate": "issued_bonds",
+   "amount_usd": 27300000000.0,
+   "coupon_pct": 6.581,
+   "maturity": "2049",
+   "evidence": "unverified",
+   "sources": [],
+   "lead": "project brief; bond is 144A, not on EDGAR"
+  },
+  {
+   "id": "hyp-bond-funds",
+   "subject": "beignet investor",
+   "predicate": "finances",
+   "object": "louisiana venture",
+   "evidence": "unverified",
+   "sources": [],
+   "lead": "project brief"
+  },
+  {
+   "id": "tx-name",
+   "subject": "texas venture",
+   "predicate": "same_as",
+   "object": "sopaipilla",
+   "evidence": "unverified",
+   "sources": [],
+   "lead": "project brief: El Paso vehicle; 10-Q says only 'Texas'"
+  }
+ ]
+}

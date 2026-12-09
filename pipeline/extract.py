@@ -6,6 +6,7 @@ strict JSON-schema structured outputs, so every response parses.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from . import passages
@@ -172,7 +173,8 @@ def extract(corpus: Corpus, budget: Budget, limit: int | None = None,
         append_jsonl(EXTRACT_OUT, rows)
         cache_passage(doc_id, passage_by_id[doc_id])
 
-    return run_batches("extract", jobs, budget, on_result, chunk_size=200)
+    return run_batches("extract", jobs, budget, on_result,
+                       chunk_size=int(os.environ.get("EXTRACT_CHUNK", "200")))
 
 
 PASSAGE_CACHE = EXTRACT_OUT.parent / "passages"

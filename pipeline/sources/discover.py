@@ -44,7 +44,8 @@ def discover(corpus: Corpus, budget: Budget, targets: list[str] | None = None,
         c = BY_KEY[key]
         prompt = (f"Company: {c.name}\nPeriod: {since} to today\n"
                   f"Counterparties of interest: {_counterparties(key)}\n\n"
-                  "List up to 25 primary sources, newest first, covering distinct deals.")
+                  "List up to 25 primary sources, newest first, covering distinct deals. "
+                  "Include the company's funding rounds that state a valuation.")
         try:
             msg, _ = run_sync("discover", EXTRACT_MODEL, {
                 "max_tokens": 8000, "system": SYSTEM,
@@ -56,7 +57,10 @@ def discover(corpus: Corpus, budget: Budget, targets: list[str] | None = None,
             print(f"  [discover] {e}")
             break
         text = "".join(b.text for b in msg.content if b.type == "text")
-        found = re.findall(r"URL:\s*(\S+)\s*\|\s*([\d-]{10}|unknown)\s*\|\s*(.*)", text)
+        found = _parse(text)
+        if not found:
+            print(f"  [discover] {key}: no URLs parsed (stop_reason={msg.stop_reason}); "
+                  f"reply starts: {text[:160]!r}")
         n = 0
         for url, d, desc in found:
             url = url.strip().rstrip(".,)")
@@ -71,6 +75,25 @@ def discover(corpus: Corpus, budget: Budget, targets: list[str] | None = None,
         print(f"  [discover] {key}: {len(found)} URL(s) suggested, {n} fetched")
     corpus.save_index()
     return added
+
+
+def _parse(text: str) -> list[tuple[str, str, str]]:
+    """(url, date, description) per line. Tolerant of markdown bullets, angle
+    brackets, link syntax and partial dates; falls back to any bare URL."""
+    out, seen = [], set()
+    for line in text.splitlines():
+        m = re.search(r"https?://[^\s<>|)\]]+", line)
+        if not m:
+            continue
+        url = m.group(0).rstrip(".,;")
+        if url in seen:
+            continue
+        seen.add(url)
+        d = re.search(r"\b(20\d\d-\d\d(?:-\d\d)?)\b", line)
+        date = d.group(1) if d and len(d.group(1)) == 10 else "unknown"
+        desc = line.split("|")[-1].strip() if "|" in line else ""
+        out.append((url, date, desc))
+    return out
 
 
 def _log(row: dict):

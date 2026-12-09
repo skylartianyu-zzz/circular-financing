@@ -1,0 +1,6167 @@
+{
+ "generated": "2026-12-09",
+ "n_deals": 852,
+ "n_financing": 248,
+ "disclosed_financing_usd": 1727607600000.0,
+ "centrality": {
+  "coreweave": 0.0903,
+  "iren": 0.0765,
+  "dell": 0.0683,
+  "applied digital": 0.0584,
+  "openai": 0.058,
+  "core scientific": 0.0482,
+  "amazon": 0.0398,
+  "anthropic": 0.0393,
+  "microsoft": 0.0345,
+  "nscale": 0.0329,
+  "oracle": 0.0323,
+  "fluidstack": 0.0281,
+  "samsung": 0.022,
+  "nvidia": 0.0204,
+  "nebius": 0.0203,
+  "crusoe": 0.0166,
+  "intel": 0.0155,
+  "digital realty": 0.0128,
+  "cerebras": 0.0125,
+  "arm": 0.0125,
+  "meta": 0.0123,
+  "marvell": 0.012,
+  "lumentum": 0.012,
+  "lambda labs": 0.0119,
+  "broadcom": 0.0119,
+  "google": 0.0118,
+  "tsmc": 0.0118,
+  "constellation energy": 0.0118,
+  "amd": 0.0118,
+  "blue owl": 0.0118,
+  "mistral": 0.0118,
+  "hpe": 0.0118,
+  "sk hynix": 0.0118,
+  "softbank": 0.0118,
+  "blackstone": 0.0118,
+  "mgx": 0.0118,
+  "xai": 0.0118,
+  "cisco": 0.0118,
+  "supermicro": 0.0118,
+  "asml": 0.0118,
+  "carlyle": 0.0118,
+  "equinix": 0.0118
+ },
+ "loops": [
+  {
+   "nodes": [
+    "amazon",
+    "openai"
+   ],
+   "length": 2,
+   "hops": [
+    {
+     "from": "amazon",
+     "to": "openai",
+     "usd": 50000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_ae9a796090"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "amazon",
+     "usd": 138000000000.0,
+     "n_deals": 2,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_b5b5e6aa2b",
+      "d_5865740c46"
+     ]
+    }
+   ],
+   "fully_disclosed": true,
+   "bottleneck_usd": 50000000000.0,
+   "disclosed_usd": 188000000000.0
+  },
+  {
+   "nodes": [
+    "amazon",
+    "anthropic"
+   ],
+   "length": 2,
+   "hops": [
+    {
+     "from": "amazon",
+     "to": "anthropic",
+     "usd": 47000000000.0,
+     "n_deals": 10,
+     "types": [
+      "debt_financing",
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_9036c472f2",
+      "d_dc0d4fedf4",
+      "d_acb06e1c35",
+      "d_3c84232b5c",
+      "d_a4482b65bb",
+      "d_c2c2e40f8d",
+      "d_b39a8369e2",
+      "d_69d9917acf",
+      "d_be02a392fc",
+      "d_0b0c552bfa"
+     ]
+    },
+    {
+     "from": "anthropic",
+     "to": "amazon",
+     "usd": 100000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_c08caf970c"
+     ]
+    }
+   ],
+   "fully_disclosed": true,
+   "bottleneck_usd": 47000000000.0,
+   "disclosed_usd": 147000000000.0
+  },
+  {
+   "nodes": [
+    "amazon",
+    "openai",
+    "microsoft",
+    "anthropic"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "amazon",
+     "to": "openai",
+     "usd": 50000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_ae9a796090"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "microsoft",
+     "usd": 250000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f5837e5b6d"
+     ]
+    },
+    {
+     "from": "microsoft",
+     "to": "anthropic",
+     "usd": 5000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_bff2a0705c"
+     ]
+    },
+    {
+     "from": "anthropic",
+     "to": "amazon",
+     "usd": 100000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_c08caf970c"
+     ]
+    }
+   ],
+   "fully_disclosed": true,
+   "bottleneck_usd": 5000000000.0,
+   "disclosed_usd": 405000000000.0
+  },
+  {
+   "nodes": [
+    "anthropic",
+    "microsoft"
+   ],
+   "length": 2,
+   "hops": [
+    {
+     "from": "anthropic",
+     "to": "microsoft",
+     "usd": 30000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f65c0ae935"
+     ]
+    },
+    {
+     "from": "microsoft",
+     "to": "anthropic",
+     "usd": 5000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_bff2a0705c"
+     ]
+    }
+   ],
+   "fully_disclosed": true,
+   "bottleneck_usd": 5000000000.0,
+   "disclosed_usd": 35000000000.0
+  },
+  {
+   "nodes": [
+    "iren",
+    "nvidia",
+    "openai",
+    "microsoft"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "iren",
+     "to": "nvidia",
+     "usd": 2666900000.0,
+     "n_deals": 8,
+     "types": [
+      "equity_grant",
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_9986e47eaa",
+      "d_8d67f5d281",
+      "d_93d8c74ac8",
+      "d_0ac1669046",
+      "d_2b4cacccab",
+      "d_c22a73b9b7",
+      "d_27e6d9e2d1",
+      "d_e93dc8d678"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "openai",
+     "usd": 205000000000.0,
+     "n_deals": 4,
+     "types": [
+      "equity_investment",
+      "vendor_financing"
+     ],
+     "deal_ids": [
+      "d_36d1b5b794",
+      "d_0ebdd671d7",
+      "d_df48d14ff5",
+      "d_b0bc14aea0"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "microsoft",
+     "usd": 250000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f5837e5b6d"
+     ]
+    },
+    {
+     "from": "microsoft",
+     "to": "iren",
+     "usd": 9700000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_01f04488f7"
+     ]
+    }
+   ],
+   "fully_disclosed": true,
+   "bottleneck_usd": 2666900000.0,
+   "disclosed_usd": 467366900000.0
+  },
+  {
+   "nodes": [
+    "anthropic",
+    "microsoft",
+    "iren",
+    "nvidia"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "anthropic",
+     "to": "microsoft",
+     "usd": 30000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f65c0ae935"
+     ]
+    },
+    {
+     "from": "microsoft",
+     "to": "iren",
+     "usd": 9700000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_01f04488f7"
+     ]
+    },
+    {
+     "from": "iren",
+     "to": "nvidia",
+     "usd": 2666900000.0,
+     "n_deals": 8,
+     "types": [
+      "equity_grant",
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_9986e47eaa",
+      "d_8d67f5d281",
+      "d_93d8c74ac8",
+      "d_0ac1669046",
+      "d_2b4cacccab",
+      "d_c22a73b9b7",
+      "d_27e6d9e2d1",
+      "d_e93dc8d678"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "anthropic",
+     "usd": 10000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_7d599a2227"
+     ]
+    }
+   ],
+   "fully_disclosed": true,
+   "bottleneck_usd": 2666900000.0,
+   "disclosed_usd": 52366900000.0
+  },
+  {
+   "nodes": [
+    "iren",
+    "nvidia"
+   ],
+   "length": 2,
+   "hops": [
+    {
+     "from": "iren",
+     "to": "nvidia",
+     "usd": 2666900000.0,
+     "n_deals": 8,
+     "types": [
+      "equity_grant",
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_9986e47eaa",
+      "d_8d67f5d281",
+      "d_93d8c74ac8",
+      "d_0ac1669046",
+      "d_2b4cacccab",
+      "d_c22a73b9b7",
+      "d_27e6d9e2d1",
+      "d_e93dc8d678"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "iren",
+     "usd": 5500000000.0,
+     "n_deals": 2,
+     "types": [
+      "compute_commitment",
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_e7f7e64d5b",
+      "d_59163dbc1f"
+     ]
+    }
+   ],
+   "fully_disclosed": true,
+   "bottleneck_usd": 2666900000.0,
+   "disclosed_usd": 8166900000.0
+  },
+  {
+   "nodes": [
+    "microsoft",
+    "openai"
+   ],
+   "length": 2,
+   "hops": [
+    {
+     "from": "microsoft",
+     "to": "openai",
+     "usd": 1000000000.0,
+     "n_deals": 5,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_1eac20007a",
+      "d_647a11807d",
+      "d_124d9ab1e7",
+      "d_4da6eb386e",
+      "d_eb19373705"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "microsoft",
+     "usd": 250000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f5837e5b6d"
+     ]
+    }
+   ],
+   "fully_disclosed": true,
+   "bottleneck_usd": 1000000000.0,
+   "disclosed_usd": 251000000000.0
+  },
+  {
+   "nodes": [
+    "amazon",
+    "anthropic",
+    "microsoft",
+    "openai"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "amazon",
+     "to": "anthropic",
+     "usd": 47000000000.0,
+     "n_deals": 10,
+     "types": [
+      "debt_financing",
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_9036c472f2",
+      "d_dc0d4fedf4",
+      "d_acb06e1c35",
+      "d_3c84232b5c",
+      "d_a4482b65bb",
+      "d_c2c2e40f8d",
+      "d_b39a8369e2",
+      "d_69d9917acf",
+      "d_be02a392fc",
+      "d_0b0c552bfa"
+     ]
+    },
+    {
+     "from": "anthropic",
+     "to": "microsoft",
+     "usd": 30000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f65c0ae935"
+     ]
+    },
+    {
+     "from": "microsoft",
+     "to": "openai",
+     "usd": 1000000000.0,
+     "n_deals": 5,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_1eac20007a",
+      "d_647a11807d",
+      "d_124d9ab1e7",
+      "d_4da6eb386e",
+      "d_eb19373705"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "amazon",
+     "usd": 138000000000.0,
+     "n_deals": 2,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_b5b5e6aa2b",
+      "d_5865740c46"
+     ]
+    }
+   ],
+   "fully_disclosed": true,
+   "bottleneck_usd": 1000000000.0,
+   "disclosed_usd": 216000000000.0
+  },
+  {
+   "nodes": [
+    "coreweave",
+    "openai",
+    "microsoft"
+   ],
+   "length": 3,
+   "hops": [
+    {
+     "from": "coreweave",
+     "to": "openai",
+     "usd": 350000000.0,
+     "n_deals": 2,
+     "types": [
+      "equity_grant"
+     ],
+     "deal_ids": [
+      "d_b6987466f0",
+      "d_5ca375edb1"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "microsoft",
+     "usd": 250000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f5837e5b6d"
+     ]
+    },
+    {
+     "from": "microsoft",
+     "to": "coreweave",
+     "usd": 1200000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_78906f30f7"
+     ]
+    }
+   ],
+   "fully_disclosed": true,
+   "bottleneck_usd": 350000000.0,
+   "disclosed_usd": 251550000000.0
+  },
+  {
+   "nodes": [
+    "coreweave",
+    "openai"
+   ],
+   "length": 2,
+   "hops": [
+    {
+     "from": "coreweave",
+     "to": "openai",
+     "usd": 350000000.0,
+     "n_deals": 2,
+     "types": [
+      "equity_grant"
+     ],
+     "deal_ids": [
+      "d_b6987466f0",
+      "d_5ca375edb1"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "coreweave",
+     "usd": 22400000000,
+     "n_deals": 4,
+     "types": [
+      "compute_commitment",
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_eec200458a",
+      "d_9fa9641839",
+      "d_00d1df2f4f",
+      "d_f14ac1f4a3"
+     ]
+    }
+   ],
+   "fully_disclosed": true,
+   "bottleneck_usd": 350000000.0,
+   "disclosed_usd": 22750000000.0
+  },
+  {
+   "nodes": [
+    "dell",
+    "iren"
+   ],
+   "length": 2,
+   "hops": [
+    {
+     "from": "dell",
+     "to": "iren",
+     "usd": 199800000.0,
+     "n_deals": 1,
+     "types": [
+      "vendor_financing"
+     ],
+     "deal_ids": [
+      "d_146b44c7ab"
+     ]
+    },
+    {
+     "from": "iren",
+     "to": "dell",
+     "usd": 17632000000.0,
+     "n_deals": 7,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_358f999f0a",
+      "d_3f1982598e",
+      "d_bfafbfd006",
+      "d_7389a3ce4e",
+      "d_2f4afca752",
+      "d_ef1a75bfbf",
+      "d_c26033f6ce"
+     ]
+    }
+   ],
+   "fully_disclosed": true,
+   "bottleneck_usd": 199800000.0,
+   "disclosed_usd": 17831800000.0
+  },
+  {
+   "nodes": [
+    "applied digital",
+    "coreweave"
+   ],
+   "length": 2,
+   "hops": [
+    {
+     "from": "applied digital",
+     "to": "coreweave",
+     "usd": 85700000.0,
+     "n_deals": 2,
+     "types": [
+      "equity_grant"
+     ],
+     "deal_ids": [
+      "d_f7a9e1b579",
+      "d_85097facb9"
+     ]
+    },
+    {
+     "from": "coreweave",
+     "to": "applied digital",
+     "usd": 17760000000.0,
+     "n_deals": 3,
+     "types": [
+      "infrastructure_lease"
+     ],
+     "deal_ids": [
+      "d_55ad21ec30",
+      "d_2dba35c4ac",
+      "d_d20841606d"
+     ]
+    }
+   ],
+   "fully_disclosed": true,
+   "bottleneck_usd": 85700000.0,
+   "disclosed_usd": 17845700000.0
+  },
+  {
+   "nodes": [
+    "microsoft",
+    "nscale",
+    "nvidia",
+    "openai"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "microsoft",
+     "to": "nscale",
+     "usd": 64000000000.0,
+     "n_deals": 7,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f4430f34ba",
+      "d_450500ec9b",
+      "d_01a2e3318a",
+      "d_66154be64b",
+      "d_e42fd9d7ce",
+      "d_596d24a3aa",
+      "d_041e563ae4"
+     ]
+    },
+    {
+     "from": "nscale",
+     "to": "nvidia",
+     "usd": 0.0,
+     "n_deals": 4,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_b2bb152790",
+      "d_1df9cb5acf",
+      "d_b06d052c5d",
+      "d_9d5816c5ae"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "openai",
+     "usd": 205000000000.0,
+     "n_deals": 4,
+     "types": [
+      "equity_investment",
+      "vendor_financing"
+     ],
+     "deal_ids": [
+      "d_36d1b5b794",
+      "d_0ebdd671d7",
+      "d_df48d14ff5",
+      "d_b0bc14aea0"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "microsoft",
+     "usd": 250000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f5837e5b6d"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 519000000000.0
+  },
+  {
+   "nodes": [
+    "microsoft",
+    "nebius",
+    "nvidia",
+    "openai"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "microsoft",
+     "to": "nebius",
+     "usd": 17400000000.0,
+     "n_deals": 2,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_4128975f07",
+      "d_e04e7fd373"
+     ]
+    },
+    {
+     "from": "nebius",
+     "to": "nvidia",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_13adc2d826"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "openai",
+     "usd": 205000000000.0,
+     "n_deals": 4,
+     "types": [
+      "equity_investment",
+      "vendor_financing"
+     ],
+     "deal_ids": [
+      "d_36d1b5b794",
+      "d_0ebdd671d7",
+      "d_df48d14ff5",
+      "d_b0bc14aea0"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "microsoft",
+     "usd": 250000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f5837e5b6d"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 472400000000.0
+  },
+  {
+   "nodes": [
+    "anthropic",
+    "nvidia",
+    "openai",
+    "microsoft"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "anthropic",
+     "to": "nvidia",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_cf22692a49"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "openai",
+     "usd": 205000000000.0,
+     "n_deals": 4,
+     "types": [
+      "equity_investment",
+      "vendor_financing"
+     ],
+     "deal_ids": [
+      "d_36d1b5b794",
+      "d_0ebdd671d7",
+      "d_df48d14ff5",
+      "d_b0bc14aea0"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "microsoft",
+     "usd": 250000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f5837e5b6d"
+     ]
+    },
+    {
+     "from": "microsoft",
+     "to": "anthropic",
+     "usd": 5000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_bff2a0705c"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 460000000000.0
+  },
+  {
+   "nodes": [
+    "broadcom",
+    "samsung",
+    "nvidia",
+    "openai"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "broadcom",
+     "to": "samsung",
+     "usd": 200000000000.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_3ff5b51bec"
+     ]
+    },
+    {
+     "from": "samsung",
+     "to": "nvidia",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_92a8e317e2"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "openai",
+     "usd": 205000000000.0,
+     "n_deals": 4,
+     "types": [
+      "equity_investment",
+      "vendor_financing"
+     ],
+     "deal_ids": [
+      "d_36d1b5b794",
+      "d_0ebdd671d7",
+      "d_df48d14ff5",
+      "d_b0bc14aea0"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "broadcom",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_46895cae26"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 405000000000.0
+  },
+  {
+   "nodes": [
+    "amazon",
+    "anthropic",
+    "nvidia",
+    "openai"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "amazon",
+     "to": "anthropic",
+     "usd": 47000000000.0,
+     "n_deals": 10,
+     "types": [
+      "debt_financing",
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_9036c472f2",
+      "d_dc0d4fedf4",
+      "d_acb06e1c35",
+      "d_3c84232b5c",
+      "d_a4482b65bb",
+      "d_c2c2e40f8d",
+      "d_b39a8369e2",
+      "d_69d9917acf",
+      "d_be02a392fc",
+      "d_0b0c552bfa"
+     ]
+    },
+    {
+     "from": "anthropic",
+     "to": "nvidia",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_cf22692a49"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "openai",
+     "usd": 205000000000.0,
+     "n_deals": 4,
+     "types": [
+      "equity_investment",
+      "vendor_financing"
+     ],
+     "deal_ids": [
+      "d_36d1b5b794",
+      "d_0ebdd671d7",
+      "d_df48d14ff5",
+      "d_b0bc14aea0"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "amazon",
+     "usd": 138000000000.0,
+     "n_deals": 2,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_b5b5e6aa2b",
+      "d_5865740c46"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 390000000000.0
+  },
+  {
+   "nodes": [
+    "amazon",
+    "nvidia",
+    "openai"
+   ],
+   "length": 3,
+   "hops": [
+    {
+     "from": "amazon",
+     "to": "nvidia",
+     "usd": 0.0,
+     "n_deals": 2,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_f8c1dbefc2",
+      "d_16eeb1ba13"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "openai",
+     "usd": 205000000000.0,
+     "n_deals": 4,
+     "types": [
+      "equity_investment",
+      "vendor_financing"
+     ],
+     "deal_ids": [
+      "d_36d1b5b794",
+      "d_0ebdd671d7",
+      "d_df48d14ff5",
+      "d_b0bc14aea0"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "amazon",
+     "usd": 138000000000.0,
+     "n_deals": 2,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_b5b5e6aa2b",
+      "d_5865740c46"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 343000000000.0
+  },
+  {
+   "nodes": [
+    "applied digital",
+    "coreweave",
+    "openai",
+    "oracle"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "applied digital",
+     "to": "coreweave",
+     "usd": 85700000.0,
+     "n_deals": 2,
+     "types": [
+      "equity_grant"
+     ],
+     "deal_ids": [
+      "d_f7a9e1b579",
+      "d_85097facb9"
+     ]
+    },
+    {
+     "from": "coreweave",
+     "to": "openai",
+     "usd": 350000000.0,
+     "n_deals": 2,
+     "types": [
+      "equity_grant"
+     ],
+     "deal_ids": [
+      "d_b6987466f0",
+      "d_5ca375edb1"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "oracle",
+     "usd": 300000000000.0,
+     "n_deals": 2,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_eb2ce4c9fd",
+      "d_321d6bc1f0"
+     ]
+    },
+    {
+     "from": "oracle",
+     "to": "applied digital",
+     "usd": 0.0,
+     "n_deals": 3,
+     "types": [
+      "infrastructure_lease"
+     ],
+     "deal_ids": [
+      "d_9e1e7fac20",
+      "d_e4b92165f8",
+      "d_d303d3ceda"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 300435700000.0
+  },
+  {
+   "nodes": [
+    "amd",
+    "openai",
+    "oracle"
+   ],
+   "length": 3,
+   "hops": [
+    {
+     "from": "amd",
+     "to": "openai",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "equity_grant"
+     ],
+     "deal_ids": [
+      "d_9d89ec226b"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "oracle",
+     "usd": 300000000000.0,
+     "n_deals": 2,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_eb2ce4c9fd",
+      "d_321d6bc1f0"
+     ]
+    },
+    {
+     "from": "oracle",
+     "to": "amd",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_e6ed05ff8d"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 300000000000.0
+  },
+  {
+   "nodes": [
+    "amd",
+    "openai",
+    "microsoft",
+    "iren"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "amd",
+     "to": "openai",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "equity_grant"
+     ],
+     "deal_ids": [
+      "d_9d89ec226b"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "microsoft",
+     "usd": 250000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f5837e5b6d"
+     ]
+    },
+    {
+     "from": "microsoft",
+     "to": "iren",
+     "usd": 9700000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_01f04488f7"
+     ]
+    },
+    {
+     "from": "iren",
+     "to": "amd",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_5d8f82984b"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 259700000000.0
+  },
+  {
+   "nodes": [
+    "anthropic",
+    "coreweave",
+    "openai",
+    "microsoft"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "anthropic",
+     "to": "coreweave",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_5bb669c206"
+     ]
+    },
+    {
+     "from": "coreweave",
+     "to": "openai",
+     "usd": 350000000.0,
+     "n_deals": 2,
+     "types": [
+      "equity_grant"
+     ],
+     "deal_ids": [
+      "d_b6987466f0",
+      "d_5ca375edb1"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "microsoft",
+     "usd": 250000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f5837e5b6d"
+     ]
+    },
+    {
+     "from": "microsoft",
+     "to": "anthropic",
+     "usd": 5000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_bff2a0705c"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 255350000000.0
+  },
+  {
+   "nodes": [
+    "amd",
+    "openai",
+    "microsoft",
+    "anthropic"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "amd",
+     "to": "openai",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "equity_grant"
+     ],
+     "deal_ids": [
+      "d_9d89ec226b"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "microsoft",
+     "usd": 250000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f5837e5b6d"
+     ]
+    },
+    {
+     "from": "microsoft",
+     "to": "anthropic",
+     "usd": 5000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_bff2a0705c"
+     ]
+    },
+    {
+     "from": "anthropic",
+     "to": "amd",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_57e9d92d4e"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 255000000000.0
+  },
+  {
+   "nodes": [
+    "anthropic",
+    "broadcom",
+    "samsung",
+    "nvidia"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "anthropic",
+     "to": "broadcom",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_8f1e2e584c"
+     ]
+    },
+    {
+     "from": "broadcom",
+     "to": "samsung",
+     "usd": 200000000000.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_3ff5b51bec"
+     ]
+    },
+    {
+     "from": "samsung",
+     "to": "nvidia",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_92a8e317e2"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "anthropic",
+     "usd": 10000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_7d599a2227"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 210000000000.0
+  },
+  {
+   "nodes": [
+    "amd",
+    "anthropic",
+    "nvidia",
+    "openai"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "amd",
+     "to": "anthropic",
+     "usd": 5000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_c364cf3686"
+     ]
+    },
+    {
+     "from": "anthropic",
+     "to": "nvidia",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_cf22692a49"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "openai",
+     "usd": 205000000000.0,
+     "n_deals": 4,
+     "types": [
+      "equity_investment",
+      "vendor_financing"
+     ],
+     "deal_ids": [
+      "d_36d1b5b794",
+      "d_0ebdd671d7",
+      "d_df48d14ff5",
+      "d_b0bc14aea0"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "amd",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_eb1fc581fa"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 210000000000.0
+  },
+  {
+   "nodes": [
+    "nvidia",
+    "openai",
+    "samsung"
+   ],
+   "length": 3,
+   "hops": [
+    {
+     "from": "nvidia",
+     "to": "openai",
+     "usd": 205000000000.0,
+     "n_deals": 4,
+     "types": [
+      "equity_investment",
+      "vendor_financing"
+     ],
+     "deal_ids": [
+      "d_36d1b5b794",
+      "d_0ebdd671d7",
+      "d_df48d14ff5",
+      "d_b0bc14aea0"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "samsung",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_279108daa7"
+     ]
+    },
+    {
+     "from": "samsung",
+     "to": "nvidia",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_92a8e317e2"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 205000000000.0
+  },
+  {
+   "nodes": [
+    "nvidia",
+    "openai"
+   ],
+   "length": 2,
+   "hops": [
+    {
+     "from": "nvidia",
+     "to": "openai",
+     "usd": 205000000000.0,
+     "n_deals": 4,
+     "types": [
+      "equity_investment",
+      "vendor_financing"
+     ],
+     "deal_ids": [
+      "d_36d1b5b794",
+      "d_0ebdd671d7",
+      "d_df48d14ff5",
+      "d_b0bc14aea0"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "nvidia",
+     "usd": 0.0,
+     "n_deals": 2,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_ca4d20f9ee",
+      "d_87e817d7b1"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 205000000000.0
+  },
+  {
+   "nodes": [
+    "nscale",
+    "nvidia",
+    "openai"
+   ],
+   "length": 3,
+   "hops": [
+    {
+     "from": "nscale",
+     "to": "nvidia",
+     "usd": 0.0,
+     "n_deals": 4,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_b2bb152790",
+      "d_1df9cb5acf",
+      "d_b06d052c5d",
+      "d_9d5816c5ae"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "openai",
+     "usd": 205000000000.0,
+     "n_deals": 4,
+     "types": [
+      "equity_investment",
+      "vendor_financing"
+     ],
+     "deal_ids": [
+      "d_36d1b5b794",
+      "d_0ebdd671d7",
+      "d_df48d14ff5",
+      "d_b0bc14aea0"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "nscale",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_85fe6573a8"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 205000000000.0
+  },
+  {
+   "nodes": [
+    "amazon",
+    "anthropic",
+    "coreweave",
+    "openai"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "amazon",
+     "to": "anthropic",
+     "usd": 47000000000.0,
+     "n_deals": 10,
+     "types": [
+      "debt_financing",
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_9036c472f2",
+      "d_dc0d4fedf4",
+      "d_acb06e1c35",
+      "d_3c84232b5c",
+      "d_a4482b65bb",
+      "d_c2c2e40f8d",
+      "d_b39a8369e2",
+      "d_69d9917acf",
+      "d_be02a392fc",
+      "d_0b0c552bfa"
+     ]
+    },
+    {
+     "from": "anthropic",
+     "to": "coreweave",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_5bb669c206"
+     ]
+    },
+    {
+     "from": "coreweave",
+     "to": "openai",
+     "usd": 350000000.0,
+     "n_deals": 2,
+     "types": [
+      "equity_grant"
+     ],
+     "deal_ids": [
+      "d_b6987466f0",
+      "d_5ca375edb1"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "amazon",
+     "usd": 138000000000.0,
+     "n_deals": 2,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_b5b5e6aa2b",
+      "d_5865740c46"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 185350000000.0
+  },
+  {
+   "nodes": [
+    "amazon",
+    "anthropic",
+    "amd",
+    "openai"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "amazon",
+     "to": "anthropic",
+     "usd": 47000000000.0,
+     "n_deals": 10,
+     "types": [
+      "debt_financing",
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_9036c472f2",
+      "d_dc0d4fedf4",
+      "d_acb06e1c35",
+      "d_3c84232b5c",
+      "d_a4482b65bb",
+      "d_c2c2e40f8d",
+      "d_b39a8369e2",
+      "d_69d9917acf",
+      "d_be02a392fc",
+      "d_0b0c552bfa"
+     ]
+    },
+    {
+     "from": "anthropic",
+     "to": "amd",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_57e9d92d4e"
+     ]
+    },
+    {
+     "from": "amd",
+     "to": "openai",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "equity_grant"
+     ],
+     "deal_ids": [
+      "d_9d89ec226b"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "amazon",
+     "usd": 138000000000.0,
+     "n_deals": 2,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_b5b5e6aa2b",
+      "d_5865740c46"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 185000000000.0
+  },
+  {
+   "nodes": [
+    "amazon",
+    "openai",
+    "nvidia",
+    "anthropic"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "amazon",
+     "to": "openai",
+     "usd": 50000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_ae9a796090"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "nvidia",
+     "usd": 0.0,
+     "n_deals": 2,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_ca4d20f9ee",
+      "d_87e817d7b1"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "anthropic",
+     "usd": 10000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_7d599a2227"
+     ]
+    },
+    {
+     "from": "anthropic",
+     "to": "amazon",
+     "usd": 100000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_c08caf970c"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 160000000000.0
+  },
+  {
+   "nodes": [
+    "amazon",
+    "openai",
+    "amd",
+    "anthropic"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "amazon",
+     "to": "openai",
+     "usd": 50000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_ae9a796090"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "amd",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_eb1fc581fa"
+     ]
+    },
+    {
+     "from": "amd",
+     "to": "anthropic",
+     "usd": 5000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_c364cf3686"
+     ]
+    },
+    {
+     "from": "anthropic",
+     "to": "amazon",
+     "usd": 100000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_c08caf970c"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 155000000000.0
+  },
+  {
+   "nodes": [
+    "amazon",
+    "nvidia",
+    "coreweave",
+    "openai"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "amazon",
+     "to": "nvidia",
+     "usd": 0.0,
+     "n_deals": 2,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_f8c1dbefc2",
+      "d_16eeb1ba13"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "coreweave",
+     "usd": 8300000000.0,
+     "n_deals": 4,
+     "types": [
+      "compute_commitment",
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_fb8e7d1133",
+      "d_f315c33e6a",
+      "d_d9ed6456cb",
+      "d_4d45380337"
+     ]
+    },
+    {
+     "from": "coreweave",
+     "to": "openai",
+     "usd": 350000000.0,
+     "n_deals": 2,
+     "types": [
+      "equity_grant"
+     ],
+     "deal_ids": [
+      "d_b6987466f0",
+      "d_5ca375edb1"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "amazon",
+     "usd": 138000000000.0,
+     "n_deals": 2,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_b5b5e6aa2b",
+      "d_5865740c46"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 146650000000.0
+  },
+  {
+   "nodes": [
+    "amazon",
+    "nvidia",
+    "anthropic"
+   ],
+   "length": 3,
+   "hops": [
+    {
+     "from": "amazon",
+     "to": "nvidia",
+     "usd": 0.0,
+     "n_deals": 2,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_f8c1dbefc2",
+      "d_16eeb1ba13"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "anthropic",
+     "usd": 10000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_7d599a2227"
+     ]
+    },
+    {
+     "from": "anthropic",
+     "to": "amazon",
+     "usd": 100000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_c08caf970c"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 110000000000.0
+  },
+  {
+   "nodes": [
+    "anthropic",
+    "microsoft",
+    "nscale",
+    "nvidia"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "anthropic",
+     "to": "microsoft",
+     "usd": 30000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f65c0ae935"
+     ]
+    },
+    {
+     "from": "microsoft",
+     "to": "nscale",
+     "usd": 64000000000.0,
+     "n_deals": 7,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f4430f34ba",
+      "d_450500ec9b",
+      "d_01a2e3318a",
+      "d_66154be64b",
+      "d_e42fd9d7ce",
+      "d_596d24a3aa",
+      "d_041e563ae4"
+     ]
+    },
+    {
+     "from": "nscale",
+     "to": "nvidia",
+     "usd": 0.0,
+     "n_deals": 4,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_b2bb152790",
+      "d_1df9cb5acf",
+      "d_b06d052c5d",
+      "d_9d5816c5ae"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "anthropic",
+     "usd": 10000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_7d599a2227"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 104000000000.0
+  },
+  {
+   "nodes": [
+    "amazon",
+    "marvell",
+    "google",
+    "anthropic"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "amazon",
+     "to": "marvell",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_344d0a10b1"
+     ]
+    },
+    {
+     "from": "marvell",
+     "to": "google",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "equity_grant"
+     ],
+     "deal_ids": [
+      "d_1ea0bd14e1"
+     ]
+    },
+    {
+     "from": "google",
+     "to": "anthropic",
+     "usd": 2000000000.0,
+     "n_deals": 2,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_57fc7afd65",
+      "d_0d7ad114cb"
+     ]
+    },
+    {
+     "from": "anthropic",
+     "to": "amazon",
+     "usd": 100000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_c08caf970c"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 102000000000.0
+  },
+  {
+   "nodes": [
+    "anthropic",
+    "fluidstack",
+    "iren",
+    "nvidia"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "anthropic",
+     "to": "fluidstack",
+     "usd": 50000000000.0,
+     "n_deals": 1,
+     "types": [
+      "infrastructure_lease"
+     ],
+     "deal_ids": [
+      "d_3bd9203c8c"
+     ]
+    },
+    {
+     "from": "fluidstack",
+     "to": "iren",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_dfc2e9f927"
+     ]
+    },
+    {
+     "from": "iren",
+     "to": "nvidia",
+     "usd": 2666900000.0,
+     "n_deals": 8,
+     "types": [
+      "equity_grant",
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_9986e47eaa",
+      "d_8d67f5d281",
+      "d_93d8c74ac8",
+      "d_0ac1669046",
+      "d_2b4cacccab",
+      "d_c22a73b9b7",
+      "d_27e6d9e2d1",
+      "d_e93dc8d678"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "anthropic",
+     "usd": 10000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_7d599a2227"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 62666900000.0
+  },
+  {
+   "nodes": [
+    "anthropic",
+    "microsoft",
+    "nebius",
+    "nvidia"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "anthropic",
+     "to": "microsoft",
+     "usd": 30000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f65c0ae935"
+     ]
+    },
+    {
+     "from": "microsoft",
+     "to": "nebius",
+     "usd": 17400000000.0,
+     "n_deals": 2,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_4128975f07",
+      "d_e04e7fd373"
+     ]
+    },
+    {
+     "from": "nebius",
+     "to": "nvidia",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_13adc2d826"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "anthropic",
+     "usd": 10000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_7d599a2227"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 57400000000.0
+  },
+  {
+   "nodes": [
+    "amd",
+    "anthropic",
+    "fluidstack",
+    "iren"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "amd",
+     "to": "anthropic",
+     "usd": 5000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_c364cf3686"
+     ]
+    },
+    {
+     "from": "anthropic",
+     "to": "fluidstack",
+     "usd": 50000000000.0,
+     "n_deals": 1,
+     "types": [
+      "infrastructure_lease"
+     ],
+     "deal_ids": [
+      "d_3bd9203c8c"
+     ]
+    },
+    {
+     "from": "fluidstack",
+     "to": "iren",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_dfc2e9f927"
+     ]
+    },
+    {
+     "from": "iren",
+     "to": "amd",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_5d8f82984b"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 55000000000.0
+  }
+ ],
+ "round_trip": [
+  {
+   "supplier": "microsoft",
+   "commitments_in_usd": 280000000000.0,
+   "from_financed_customers_usd": 280000000000.0,
+   "share_from_financed": 1.0,
+   "financing_out_to_those_customers_usd": 6000000000.0,
+   "customers": [
+    "anthropic",
+    "openai"
+   ]
+  },
+  {
+   "supplier": "amazon",
+   "commitments_in_usd": 238000000000.0,
+   "from_financed_customers_usd": 238000000000.0,
+   "share_from_financed": 1.0,
+   "financing_out_to_those_customers_usd": 97000000000.0,
+   "customers": [
+    "anthropic",
+    "openai"
+   ]
+  },
+  {
+   "supplier": "applied digital",
+   "commitments_in_usd": 17760000000.0,
+   "from_financed_customers_usd": 17760000000.0,
+   "share_from_financed": 1.0,
+   "financing_out_to_those_customers_usd": 85700000.0,
+   "customers": [
+    "coreweave"
+   ]
+  },
+  {
+   "supplier": "dell",
+   "commitments_in_usd": 17632000000.0,
+   "from_financed_customers_usd": 17632000000.0,
+   "share_from_financed": 1.0,
+   "financing_out_to_those_customers_usd": 199800000.0,
+   "customers": [
+    "iren"
+   ]
+  },
+  {
+   "supplier": "coreweave",
+   "commitments_in_usd": 58600000000.0,
+   "from_financed_customers_usd": 15900000000.0,
+   "share_from_financed": 0.2713310580204778,
+   "financing_out_to_those_customers_usd": 350000000.0,
+   "customers": [
+    "openai"
+   ]
+  },
+  {
+   "supplier": "core scientific",
+   "commitments_in_usd": 24025000000.0,
+   "from_financed_customers_usd": 14000000000.0,
+   "share_from_financed": 0.5827263267429761,
+   "financing_out_to_those_customers_usd": 0.0,
+   "customers": [
+    "amd"
+   ]
+  },
+  {
+   "supplier": "iren",
+   "commitments_in_usd": 13100000000.0,
+   "from_financed_customers_usd": 3400000000.0,
+   "share_from_financed": 0.2595419847328244,
+   "financing_out_to_those_customers_usd": 2100000000.0,
+   "customers": [
+    "nvidia"
+   ]
+  },
+  {
+   "supplier": "nvidia",
+   "commitments_in_usd": 566900000.0,
+   "from_financed_customers_usd": 566900000.0,
+   "share_from_financed": 1.0,
+   "financing_out_to_those_customers_usd": 220100000000.0,
+   "customers": [
+    "anthropic",
+    "iren",
+    "nebius",
+    "nscale",
+    "openai"
+   ]
+  },
+  {
+   "supplier": "marvell",
+   "commitments_in_usd": 0.0,
+   "from_financed_customers_usd": 0.0,
+   "share_from_financed": null,
+   "financing_out_to_those_customers_usd": 0.0,
+   "customers": [
+    "amazon",
+    "google"
+   ]
+  },
+  {
+   "supplier": "amd",
+   "commitments_in_usd": 0.0,
+   "from_financed_customers_usd": 0.0,
+   "share_from_financed": null,
+   "financing_out_to_those_customers_usd": 6000000000.0,
+   "customers": [
+    "anthropic",
+    "meta",
+    "openai"
+   ]
+  },
+  {
+   "supplier": "google",
+   "commitments_in_usd": 0.0,
+   "from_financed_customers_usd": 0.0,
+   "share_from_financed": null,
+   "financing_out_to_those_customers_usd": 1000000000.0,
+   "customers": [
+    "anthropic"
+   ]
+  },
+  {
+   "supplier": "supermicro",
+   "commitments_in_usd": 0.0,
+   "from_financed_customers_usd": 0.0,
+   "share_from_financed": null,
+   "financing_out_to_those_customers_usd": 0.0,
+   "customers": [
+    "lambda labs"
+   ]
+  }
+ ],
+ "concentration": [
+  {
+   "company": "oracle",
+   "disclosed_commitments_usd": 300000000000.0,
+   "n_counterparties": 1,
+   "hhi": 1.0,
+   "top_counterparty": "openai",
+   "top_share": 1.0,
+   "latest_rpo_usd": 664000000000,
+   "rpo_period_end": "2026-08-31",
+   "top_counterparty_vs_rpo": 0.452
+  },
+  {
+   "company": "microsoft",
+   "disclosed_commitments_usd": 280000000000.0,
+   "n_counterparties": 2,
+   "hhi": 0.809,
+   "top_counterparty": "openai",
+   "top_share": 0.893,
+   "latest_rpo_usd": 683000000000,
+   "rpo_period_end": "2026-09-30",
+   "top_counterparty_vs_rpo": 0.366
+  },
+  {
+   "company": "amazon",
+   "disclosed_commitments_usd": 238000000000.0,
+   "n_counterparties": 2,
+   "hhi": 0.513,
+   "top_counterparty": "openai",
+   "top_share": 0.58,
+   "latest_rpo_usd": null,
+   "rpo_period_end": null,
+   "top_counterparty_vs_rpo": null
+  },
+  {
+   "company": "samsung",
+   "disclosed_commitments_usd": 200000000000.0,
+   "n_counterparties": 1,
+   "hhi": 1.0,
+   "top_counterparty": "broadcom",
+   "top_share": 1.0,
+   "latest_rpo_usd": null,
+   "rpo_period_end": null,
+   "top_counterparty_vs_rpo": null
+  },
+  {
+   "company": "nscale",
+   "disclosed_commitments_usd": 64000000000.0,
+   "n_counterparties": 1,
+   "hhi": 1.0,
+   "top_counterparty": "microsoft",
+   "top_share": 1.0,
+   "latest_rpo_usd": null,
+   "rpo_period_end": null,
+   "top_counterparty_vs_rpo": null
+  },
+  {
+   "company": "coreweave",
+   "disclosed_commitments_usd": 58600000000.0,
+   "n_counterparties": 4,
+   "hhi": 0.446,
+   "top_counterparty": "meta",
+   "top_share": 0.601,
+   "latest_rpo_usd": 132300000000,
+   "rpo_period_end": "2026-09-30",
+   "top_counterparty_vs_rpo": 0.266
+  },
+  {
+   "company": "fluidstack",
+   "disclosed_commitments_usd": 50000000000.0,
+   "n_counterparties": 1,
+   "hhi": 1.0,
+   "top_counterparty": "anthropic",
+   "top_share": 1.0,
+   "latest_rpo_usd": null,
+   "rpo_period_end": null,
+   "top_counterparty_vs_rpo": null
+  },
+  {
+   "company": "nebius",
+   "disclosed_commitments_usd": 32400000000.0,
+   "n_counterparties": 2,
+   "hhi": 0.503,
+   "top_counterparty": "microsoft",
+   "top_share": 0.537,
+   "latest_rpo_usd": 21333000000,
+   "rpo_period_end": "2025-12-31",
+   "top_counterparty_vs_rpo": 0.816
+  },
+  {
+   "company": "core scientific",
+   "disclosed_commitments_usd": 24025000000.0,
+   "n_counterparties": 2,
+   "hhi": 0.514,
+   "top_counterparty": "amd",
+   "top_share": 0.583,
+   "latest_rpo_usd": null,
+   "rpo_period_end": null,
+   "top_counterparty_vs_rpo": null
+  },
+  {
+   "company": "applied digital",
+   "disclosed_commitments_usd": 17760000000.0,
+   "n_counterparties": 1,
+   "hhi": 1.0,
+   "top_counterparty": "coreweave",
+   "top_share": 1.0,
+   "latest_rpo_usd": null,
+   "rpo_period_end": null,
+   "top_counterparty_vs_rpo": null
+  },
+  {
+   "company": "dell",
+   "disclosed_commitments_usd": 17632000000.0,
+   "n_counterparties": 1,
+   "hhi": 1.0,
+   "top_counterparty": "iren",
+   "top_share": 1.0,
+   "latest_rpo_usd": 174000000000,
+   "rpo_period_end": "2026-10-30",
+   "top_counterparty_vs_rpo": 0.101
+  },
+  {
+   "company": "iren",
+   "disclosed_commitments_usd": 13100000000.0,
+   "n_counterparties": 2,
+   "hhi": 0.616,
+   "top_counterparty": "microsoft",
+   "top_share": 0.74,
+   "latest_rpo_usd": 6347000000,
+   "rpo_period_end": "2026-09-30",
+   "top_counterparty_vs_rpo": 1.528
+  },
+  {
+   "company": "cerebras",
+   "disclosed_commitments_usd": 10000000000.0,
+   "n_counterparties": 1,
+   "hhi": 1.0,
+   "top_counterparty": "openai",
+   "top_share": 1.0,
+   "latest_rpo_usd": null,
+   "rpo_period_end": null,
+   "top_counterparty_vs_rpo": null
+  },
+  {
+   "company": "lambda labs",
+   "disclosed_commitments_usd": 1500000000.0,
+   "n_counterparties": 1,
+   "hhi": 1.0,
+   "top_counterparty": "nvidia",
+   "top_share": 1.0,
+   "latest_rpo_usd": null,
+   "rpo_period_end": null,
+   "top_counterparty_vs_rpo": null
+  },
+  {
+   "company": "nvidia",
+   "disclosed_commitments_usd": 566900000.0,
+   "n_counterparties": 1,
+   "hhi": 1.0,
+   "top_counterparty": "iren",
+   "top_share": 1.0,
+   "latest_rpo_usd": 3200000000,
+   "rpo_period_end": "2026-07-26",
+   "top_counterparty_vs_rpo": 0.177
+  },
+  {
+   "company": "broadcom",
+   "disclosed_commitments_usd": 500400000.0,
+   "n_counterparties": 1,
+   "hhi": 1.0,
+   "top_counterparty": "meta",
+   "top_share": 1.0,
+   "latest_rpo_usd": 179200000000,
+   "rpo_period_end": "2026-08-02",
+   "top_counterparty_vs_rpo": 0.003
+  }
+ ],
+ "timeline": {
+  "quarters": [
+   "2019Q3",
+   "2020Q4",
+   "2021Q1",
+   "2022Q1",
+   "2023Q1",
+   "2023Q2",
+   "2023Q3",
+   "2023Q4",
+   "2024Q1",
+   "2024Q2",
+   "2024Q3",
+   "2024Q4",
+   "2025Q1",
+   "2025Q2",
+   "2025Q3",
+   "2025Q4",
+   "2026Q1",
+   "2026Q2",
+   "2026Q3",
+   "2026Q4"
+  ],
+  "usd_by_type": {
+   "2019Q3": {
+    "equity_investment": 1000000000.0
+   },
+   "2020Q4": {
+    "acquisition": 1900000000.0
+   },
+   "2021Q1": {
+    "vendor_financing": 0.0,
+    "debt_financing": 0.0
+   },
+   "2022Q1": {
+    "acquisition": 930000000.0
+   },
+   "2023Q1": {
+    "infrastructure_lease": 0.0,
+    "acquisition": 0.0,
+    "equity_investment": 0.0,
+    "compute_commitment": 1200000000.0
+   },
+   "2023Q2": {
+    "acquisition": 1750000000.0
+   },
+   "2023Q3": {
+    "equity_investment": 1782800000.0,
+    "acquisition": 0.0,
+    "vendor_financing": 0.0,
+    "hardware_commitment": 10000000.0,
+    "debt_financing": 2300000000.0,
+    "infrastructure_lease": 0.0
+   },
+   "2023Q4": {
+    "equity_investment": 700000000.0
+   },
+   "2024Q1": {
+    "equity_investment": 2750000000.0,
+    "infrastructure_lease": 1300000000.0,
+    "hardware_commitment": 522400000.0
+   },
+   "2024Q2": {
+    "infrastructure_lease": 4725000000.0,
+    "vendor_financing": 405000000.0,
+    "acquisition": 1000000000.0,
+    "hardware_commitment": 0.0,
+    "debt_financing": 7600000000.0,
+    "equity_investment": 385000000.0
+   },
+   "2024Q3": {
+    "infrastructure_lease": 2000000000.0,
+    "hardware_commitment": 43900000.0,
+    "equity_investment": 160000000.0,
+    "vendor_financing": 575000000.0
+   },
+   "2024Q4": {
+    "equity_investment": 7400000000.0,
+    "equity_grant": 0.0,
+    "hardware_commitment": 0.0,
+    "infrastructure_lease": 2000000000.0,
+    "vendor_financing": 180000000.0
+   },
+   "2025Q1": {
+    "equity_investment": 1000000000.0,
+    "hardware_commitment": 32000000.0,
+    "compute_commitment": 11900000000.0,
+    "equity_grant": 350000000.0,
+    "debt_financing": 0.0
+   },
+   "2025Q2": {
+    "hardware_commitment": 0.0,
+    "infrastructure_lease": 7000000000.0,
+    "equity_investment": 2700000000.0,
+    "equity_grant": 85700000.0,
+    "compute_commitment": 4000000000.0
+   },
+   "2025Q3": {
+    "hardware_commitment": 323000000.0,
+    "equity_investment": 108300000000.0,
+    "compute_commitment": 337900000000.0,
+    "equity_grant": 0.0,
+    "vendor_financing": 1800000000.0,
+    "infrastructure_lease": 10710000000.0,
+    "acquisition": 9000000000.0
+   },
+   "2025Q4": {
+    "compute_commitment": 344700000000.0,
+    "equity_investment": 15000000000.0,
+    "hardware_commitment": 5800000000.0,
+    "infrastructure_lease": 50000000000.0,
+    "equity_grant": 0.0,
+    "vendor_financing": 1499800000.0,
+    "debt_financing": 0.0
+   },
+   "2026Q1": {
+    "debt_financing": 1400000000.0,
+    "equity_investment": 88000000000.0,
+    "compute_commitment": 133000000000.0,
+    "infrastructure_lease": 50000000.0,
+    "hardware_commitment": 13500000000.0,
+    "acquisition": 0.0,
+    "equity_grant": 0.0
+   },
+   "2026Q2": {
+    "acquisition": 3500000000.0,
+    "hardware_commitment": 1600000000.0,
+    "equity_investment": 37100000000.0,
+    "compute_commitment": 147200000000.0,
+    "debt_financing": 0.0
+   },
+   "2026Q3": {
+    "hardware_commitment": 206700000000.0,
+    "debt_financing": 3400000000.0,
+    "equity_investment": 15000000000.0,
+    "equity_grant": 2100000000.0,
+    "vendor_financing": 105000000000.0,
+    "infrastructure_lease": 14000000000.0,
+    "compute_commitment": 0.0
+   },
+   "2026Q4": {
+    "equity_investment": 2350000000.0,
+    "infrastructure_lease": 0.0,
+    "vendor_financing": 1400000000.0,
+    "compute_commitment": 7700000000.0,
+    "hardware_commitment": 168000000.0,
+    "acquisition": 115000000000.0
+   }
+  },
+  "count_by_type": {
+   "2019Q3": {
+    "equity_investment": 1
+   },
+   "2020Q4": {
+    "acquisition": 1
+   },
+   "2021Q1": {
+    "vendor_financing": 1,
+    "debt_financing": 1
+   },
+   "2022Q1": {
+    "acquisition": 1
+   },
+   "2023Q1": {
+    "infrastructure_lease": 3,
+    "acquisition": 1,
+    "equity_investment": 4,
+    "compute_commitment": 1
+   },
+   "2023Q2": {
+    "acquisition": 1
+   },
+   "2023Q3": {
+    "equity_investment": 3,
+    "acquisition": 1,
+    "vendor_financing": 1,
+    "hardware_commitment": 1,
+    "debt_financing": 2,
+    "infrastructure_lease": 1
+   },
+   "2023Q4": {
+    "equity_investment": 1
+   },
+   "2024Q1": {
+    "equity_investment": 1,
+    "infrastructure_lease": 2,
+    "hardware_commitment": 2
+   },
+   "2024Q2": {
+    "infrastructure_lease": 3,
+    "vendor_financing": 2,
+    "acquisition": 2,
+    "hardware_commitment": 1,
+    "debt_financing": 1,
+    "equity_investment": 1
+   },
+   "2024Q3": {
+    "infrastructure_lease": 2,
+    "hardware_commitment": 1,
+    "equity_investment": 1,
+    "vendor_financing": 1
+   },
+   "2024Q4": {
+    "equity_investment": 7,
+    "equity_grant": 1,
+    "hardware_commitment": 2,
+    "infrastructure_lease": 2,
+    "vendor_financing": 1
+   },
+   "2025Q1": {
+    "equity_investment": 8,
+    "hardware_commitment": 3,
+    "compute_commitment": 2,
+    "equity_grant": 1,
+    "debt_financing": 1
+   },
+   "2025Q2": {
+    "hardware_commitment": 1,
+    "infrastructure_lease": 1,
+    "equity_investment": 4,
+    "equity_grant": 1,
+    "compute_commitment": 1
+   },
+   "2025Q3": {
+    "hardware_commitment": 6,
+    "equity_investment": 11,
+    "compute_commitment": 7,
+    "equity_grant": 1,
+    "vendor_financing": 1,
+    "infrastructure_lease": 2,
+    "acquisition": 2
+   },
+   "2025Q4": {
+    "compute_commitment": 12,
+    "equity_investment": 10,
+    "hardware_commitment": 8,
+    "infrastructure_lease": 3,
+    "equity_grant": 2,
+    "vendor_financing": 2,
+    "debt_financing": 1
+   },
+   "2026Q1": {
+    "debt_financing": 3,
+    "equity_investment": 15,
+    "compute_commitment": 5,
+    "infrastructure_lease": 3,
+    "hardware_commitment": 8,
+    "acquisition": 1,
+    "equity_grant": 1
+   },
+   "2026Q2": {
+    "acquisition": 1,
+    "hardware_commitment": 3,
+    "equity_investment": 5,
+    "compute_commitment": 8,
+    "debt_financing": 1
+   },
+   "2026Q3": {
+    "hardware_commitment": 7,
+    "debt_financing": 2,
+    "equity_investment": 4,
+    "equity_grant": 4,
+    "vendor_financing": 2,
+    "infrastructure_lease": 1,
+    "compute_commitment": 1
+   },
+   "2026Q4": {
+    "equity_investment": 7,
+    "infrastructure_lease": 5,
+    "vendor_financing": 3,
+    "compute_commitment": 5,
+    "hardware_commitment": 2,
+    "acquisition": 1
+   }
+  }
+ },
+ "event_study": {
+  "n_events": 221,
+  "benchmark": "QQQ",
+  "estimation_window": [
+   -250,
+   -11
+  ],
+  "method": "market model (OLS on daily returns vs QQQ), CAR = sum of abnormal returns",
+  "summary": {
+   "provider": {
+    "car_-1_1": {
+     "n": 133,
+     "mean": -0.0035186362276130386,
+     "median": -0.0071264370798955635,
+     "t": -0.6875631651061372,
+     "pct_positive": 0.44360902255639095
+    },
+    "car_0_5": {
+     "n": 133,
+     "mean": 0.002722702769131111,
+     "median": 0.00022300467944373625,
+     "t": 0.32557795258528793,
+     "pct_positive": 0.5037593984962406
+    }
+   },
+   "provider:acquisition": {
+    "car_-1_1": {
+     "n": 5,
+     "mean": -0.03461123423548606,
+     "median": -0.019311612118233172,
+     "t": -1.1243403833571008,
+     "pct_positive": 0.2
+    },
+    "car_0_5": {
+     "n": 5,
+     "mean": -0.034635391466341744,
+     "median": -0.022350745784624423,
+     "t": -0.6613015359845872,
+     "pct_positive": 0.4
+    }
+   },
+   "provider:compute_commitment": {
+    "car_-1_1": {
+     "n": 18,
+     "mean": -0.0002836699769403642,
+     "median": -0.01135641315238412,
+     "t": -0.03770931673501931,
+     "pct_positive": 0.2777777777777778
+    },
+    "car_0_5": {
+     "n": 18,
+     "mean": -0.005536238444386967,
+     "median": -0.009010861048657112,
+     "t": -0.5096891056122691,
+     "pct_positive": 0.4444444444444444
+    }
+   },
+   "provider:debt_financing": {
+    "car_-1_1": {
+     "n": 8,
+     "mean": -0.0009225541090183966,
+     "median": 0.013728380102056662,
+     "t": -0.08662780845608492,
+     "pct_positive": 0.625
+    },
+    "car_0_5": {
+     "n": 8,
+     "mean": -0.005051996372316816,
+     "median": -0.0023366684545227186,
+     "t": -0.3555393120684743,
+     "pct_positive": 0.375
+    }
+   },
+   "provider:equity_grant": {
+    "car_-1_1": {
+     "n": 9,
+     "mean": 0.005807868832861254,
+     "median": -0.0349724699288909,
+     "t": 0.15062775908099976,
+     "pct_positive": 0.4444444444444444
+    },
+    "car_0_5": {
+     "n": 9,
+     "mean": 0.07992934059686196,
+     "median": 0.08227525097088388,
+     "t": 0.8569071860824704,
+     "pct_positive": 0.5555555555555556
+    }
+   },
+   "provider:equity_investment": {
+    "car_-1_1": {
+     "n": 58,
+     "mean": -0.006225040225266283,
+     "median": -0.004857519106169907,
+     "t": -1.2383133205239698,
+     "pct_positive": 0.4482758620689655
+    },
+    "car_0_5": {
+     "n": 58,
+     "mean": -0.00012639490970444442,
+     "median": 0.0016021611316109673,
+     "t": -0.01627248679505274,
+     "pct_positive": 0.5172413793103449
+    }
+   },
+   "provider:hardware_commitment": {
+    "car_-1_1": {
+     "n": 22,
+     "mean": 0.028172333918764295,
+     "median": 0.011555217322790415,
+     "t": 1.7214958484206486,
+     "pct_positive": 0.5909090909090909
+    },
+    "car_0_5": {
+     "n": 22,
+     "mean": 0.00956331157178198,
+     "median": 0.01821834352026826,
+     "t": 0.6273863061426006,
+     "pct_positive": 0.5909090909090909
+    }
+   },
+   "provider:infrastructure_lease": {
+    "car_-1_1": {
+     "n": 6,
+     "mean": -0.07892083709191003,
+     "median": -0.08064285758583226,
+     "t": -2.748351625443997,
+     "pct_positive": 0.16666666666666666
+    },
+    "car_0_5": {
+     "n": 6,
+     "mean": -0.05655740901263697,
+     "median": -0.06121724786919614,
+     "t": -2.3997385570612852,
+     "pct_positive": 0.3333333333333333
+    }
+   },
+   "provider:vendor_financing": {
+    "car_-1_1": {
+     "n": 7,
+     "mean": -0.017131537818527328,
+     "median": 0.0015814241032138339,
+     "t": -0.927992477383169,
+     "pct_positive": 0.5714285714285714
+    },
+    "car_0_5": {
+     "n": 7,
+     "mean": 0.013183303927337868,
+     "median": 0.01201508608995817,
+     "t": 0.2849488035456292,
+     "pct_positive": 0.5714285714285714
+    }
+   },
+   "recipient": {
+    "car_-1_1": {
+     "n": 88,
+     "mean": 0.014502244236060452,
+     "median": 0.004975995838343211,
+     "t": 1.2284698174180928,
+     "pct_positive": 0.5568181818181818
+    },
+    "car_0_5": {
+     "n": 88,
+     "mean": 0.0226181553601949,
+     "median": 0.0045577795008960136,
+     "t": 1.4078624912274778,
+     "pct_positive": 0.5681818181818182
+    }
+   },
+   "recipient:acquisition": {
+    "car_-1_1": {
+     "n": 5,
+     "mean": -0.05214281283890039,
+     "median": -0.05095715724859812,
+     "t": -1.3748504855492047,
+     "pct_positive": 0.4
+    },
+    "car_0_5": {
+     "n": 5,
+     "mean": -0.08310549927705746,
+     "median": -0.0947940186181875,
+     "t": -1.3726552397412612,
+     "pct_positive": 0.4
+    }
+   },
+   "recipient:compute_commitment": {
+    "car_-1_1": {
+     "n": 19,
+     "mean": 0.042129742061697985,
+     "median": 0.008307166591809913,
+     "t": 1.4576119088985042,
+     "pct_positive": 0.5789473684210527
+    },
+    "car_0_5": {
+     "n": 19,
+     "mean": 0.01576811935049358,
+     "median": 0.01472450785736106,
+     "t": 0.5948293650246261,
+     "pct_positive": 0.631578947368421
+    }
+   },
+   "recipient:debt_financing": {
+    "car_-1_1": null,
+    "car_0_5": null
+   },
+   "recipient:equity_grant": {
+    "car_-1_1": {
+     "n": 5,
+     "mean": -0.02155812132536147,
+     "median": 0.003333006668015597,
+     "t": -0.9240359466271388,
+     "pct_positive": 0.6
+    },
+    "car_0_5": {
+     "n": 5,
+     "mean": -0.00896077514779117,
+     "median": 0.01560448085828768,
+     "t": -0.272526094975953,
+     "pct_positive": 0.8
+    }
+   },
+   "recipient:equity_investment": {
+    "car_-1_1": {
+     "n": 11,
+     "mean": 0.07691540374288829,
+     "median": 0.015325351585483874,
+     "t": 1.413545866768769,
+     "pct_positive": 0.7272727272727273
+    },
+    "car_0_5": {
+     "n": 11,
+     "mean": 0.09449462273574105,
+     "median": 0.011378273517678818,
+     "t": 1.1707689607226885,
+     "pct_positive": 0.6363636363636364
+    }
+   },
+   "recipient:hardware_commitment": {
+    "car_-1_1": {
+     "n": 33,
+     "mean": 0.010439711666520288,
+     "median": 0.0024332886342814768,
+     "t": 0.8890877446030218,
+     "pct_positive": 0.5757575757575758
+    },
+    "car_0_5": {
+     "n": 33,
+     "mean": 0.012329447322214178,
+     "median": 0.0023598858498111875,
+     "t": 0.813355588435507,
+     "pct_positive": 0.5454545454545454
+    }
+   },
+   "recipient:infrastructure_lease": {
+    "car_-1_1": {
+     "n": 10,
+     "mean": -0.025461840622847932,
+     "median": -0.06328872402200852,
+     "t": -0.6347657775098805,
+     "pct_positive": 0.4
+    },
+    "car_0_5": {
+     "n": 10,
+     "mean": 0.08372637656719291,
+     "median": 0.020728621462744727,
+     "t": 1.181474354189466,
+     "pct_positive": 0.5
+    }
+   },
+   "recipient:vendor_financing": {
+    "car_-1_1": {
+     "n": 3,
+     "mean": 0.0001963822729418377,
+     "median": 0.047776849805733324,
+     "t": 0.003935423276049619,
+     "pct_positive": 0.6666666666666666
+    },
+    "car_0_5": {
+     "n": 3,
+     "mean": -0.053932053297895,
+     "median": -0.0059682293868807135,
+     "t": -0.7074438687268444,
+     "pct_positive": 0.3333333333333333
+    }
+   }
+  },
+  "events": [
+   {
+    "deal_id": "d_ae7fa6a4f7",
+    "ticker": "TSM",
+    "company": "tsmc",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-11-10",
+    "usd": 500000000,
+    "car_-1_1": 0.015949577096736403,
+    "t_-1_1": 0.5694001680989281,
+    "car_0_5": -0.026756641539816915,
+    "t_0_5": -0.6754372707167273
+   },
+   {
+    "deal_id": "d_0aba671552",
+    "ticker": "TSM",
+    "company": "tsmc",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-11-10",
+    "usd": 500000000,
+    "car_-1_1": 0.015949577096736403,
+    "t_-1_1": 0.5694001680989281,
+    "car_0_5": -0.026756641539816915,
+    "t_0_5": -0.6754372707167273
+   },
+   {
+    "deal_id": "d_e13f90d40a",
+    "ticker": "MRVL",
+    "company": "marvell",
+    "role": "provider",
+    "type": "acquisition",
+    "date": "2026-11-01",
+    "usd": 115000000000,
+    "car_-1_1": -0.12247318549209234,
+    "t_-1_1": -1.747252974499075,
+    "car_0_5": -0.19155589605429568,
+    "t_0_5": -1.93239231125477
+   },
+   {
+    "deal_id": "d_e13f90d40a",
+    "ticker": "LITE",
+    "company": "lumentum",
+    "role": "recipient",
+    "type": "acquisition",
+    "date": "2026-11-01",
+    "usd": 115000000000,
+    "car_-1_1": -0.1892795001532049,
+    "t_-1_1": -2.052666472217011,
+    "car_0_5": -0.2905799105025759,
+    "t_0_5": -2.22825759833605
+   },
+   {
+    "deal_id": "d_72df3ca77d",
+    "ticker": "AMD",
+    "company": "amd",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-10-27",
+    "usd": 1000000000,
+    "car_-1_1": 0.033739945033511756,
+    "t_-1_1": 0.6635035474328608,
+    "car_0_5": 0.003990795509711376,
+    "t_0_5": 0.05549365827580671
+   },
+   {
+    "deal_id": "d_72df3ca77d",
+    "ticker": "META",
+    "company": "meta",
+    "role": "recipient",
+    "type": "equity_investment",
+    "date": "2026-10-27",
+    "usd": 1000000000,
+    "car_-1_1": -0.07193320527625373,
+    "t_-1_1": -1.685160199606652,
+    "car_0_5": 0.011378273517678818,
+    "t_0_5": 0.18848341957632653
+   },
+   {
+    "deal_id": "d_358f999f0a",
+    "ticker": "IREN",
+    "company": "iren",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2026-09-28",
+    "usd": 6700000000,
+    "car_-1_1": -0.08959089103740311,
+    "t_-1_1": -0.8759940646416624,
+    "car_0_5": -0.12035237359127478,
+    "t_0_5": -0.8321027736919454
+   },
+   {
+    "deal_id": "d_358f999f0a",
+    "ticker": "DELL",
+    "company": "dell",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2026-09-28",
+    "usd": 6700000000,
+    "car_-1_1": -0.002191516772867729,
+    "t_-1_1": -0.028509911805191357,
+    "car_0_5": -0.07650692292167331,
+    "t_0_5": -0.7037798239480547
+   },
+   {
+    "deal_id": "d_9cd3cffa52",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "debt_financing",
+    "date": "2026-09-25",
+    "usd": 1000000000,
+    "car_-1_1": 0.022053587267286824,
+    "t_-1_1": 0.7143252255020007,
+    "car_0_5": 0.02373336801058971,
+    "t_0_5": 0.5435770596543925
+   },
+   {
+    "deal_id": "d_86e33416e0",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-09-17",
+    "usd": 0.0,
+    "car_-1_1": 0.01445199330688275,
+    "t_-1_1": 0.4689359359441284,
+    "car_0_5": -0.021044007449934937,
+    "t_0_5": -0.4828355210022343
+   },
+   {
+    "deal_id": "d_16eeb1ba13",
+    "ticker": "AMZN",
+    "company": "amazon",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2026-08-26",
+    "usd": 0.0,
+    "car_-1_1": -0.0407033173334861,
+    "t_-1_1": -1.2213996108828216,
+    "car_0_5": -0.02183307100831949,
+    "t_0_5": -0.4632631980337043
+   },
+   {
+    "deal_id": "d_16eeb1ba13",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2026-08-26",
+    "usd": 0.0,
+    "car_-1_1": 0.06535168992858326,
+    "t_-1_1": 2.175505812883363,
+    "car_0_5": 0.05756680040441059,
+    "t_0_5": 1.3550662215635678
+   },
+   {
+    "deal_id": "d_2fd1a3d7e9",
+    "ticker": "OWL",
+    "company": "blue owl",
+    "role": "provider",
+    "type": "debt_financing",
+    "date": "2026-08-25",
+    "usd": 2400000000.0,
+    "car_-1_1": 0.019021563583162957,
+    "t_-1_1": 0.3976519524197164,
+    "car_0_5": 0.010487627324046955,
+    "t_0_5": 0.15503121631512756
+   },
+   {
+    "deal_id": "d_2fd1a3d7e9",
+    "ticker": "IREN",
+    "company": "iren",
+    "role": "recipient",
+    "type": "debt_financing",
+    "date": "2026-08-25",
+    "usd": 2400000000.0,
+    "car_-1_1": -0.04773895713942121,
+    "t_-1_1": -0.44406540844485604,
+    "car_0_5": -0.07902694159418094,
+    "t_0_5": -0.5197975083411441
+   },
+   {
+    "deal_id": "d_1ea0bd14e1",
+    "ticker": "MRVL",
+    "company": "marvell",
+    "role": "provider",
+    "type": "equity_grant",
+    "date": "2026-08-18",
+    "usd": 0.0,
+    "car_-1_1": 0.1163785081166792,
+    "t_-1_1": 1.712947586475241,
+    "car_0_5": 0.08310933280970202,
+    "t_0_5": 0.8649800419103484
+   },
+   {
+    "deal_id": "d_1ea0bd14e1",
+    "ticker": "GOOGL",
+    "company": "google",
+    "role": "recipient",
+    "type": "equity_grant",
+    "date": "2026-08-18",
+    "usd": 0.0,
+    "car_-1_1": 0.0066976673223502845,
+    "t_-1_1": 0.21157207586541688,
+    "car_0_5": 0.016949228490258417,
+    "t_0_5": 0.3785904997848493
+   },
+   {
+    "deal_id": "d_ca4d20f9ee",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2026-08-17",
+    "usd": 0.0,
+    "car_-1_1": 0.0015814241032138339,
+    "t_-1_1": 0.053150401432283216,
+    "car_0_5": -0.03103743195356197,
+    "t_0_5": -0.737613705665386
+   },
+   {
+    "deal_id": "d_36d1b5b794",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "vendor_financing",
+    "date": "2026-08-17",
+    "usd": 105000000000,
+    "car_-1_1": 0.0015814241032138339,
+    "t_-1_1": 0.053150401432283216,
+    "car_0_5": -0.03103743195356197,
+    "t_0_5": -0.737613705665386
+   },
+   {
+    "deal_id": "d_2b5be613d7",
+    "ticker": "GOOGL",
+    "company": "google",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2026-07-29",
+    "usd": 0.0,
+    "car_-1_1": 0.012978274623236911,
+    "t_-1_1": 0.45477924556328586,
+    "car_0_5": 0.023657437241325227,
+    "t_0_5": 0.5861872608500672
+   },
+   {
+    "deal_id": "d_2b5be613d7",
+    "ticker": "MRVL",
+    "company": "marvell",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2026-07-29",
+    "usd": 0.0,
+    "car_-1_1": -0.034742926442170946,
+    "t_-1_1": -0.5041741962169316,
+    "car_0_5": 0.04093119034744229,
+    "t_0_5": 0.4200041627004858
+   },
+   {
+    "deal_id": "d_8731fe85e8",
+    "ticker": "AMD",
+    "company": "amd",
+    "role": "provider",
+    "type": "infrastructure_lease",
+    "date": "2026-07-27",
+    "usd": 14000000000,
+    "car_-1_1": -0.11329830500895877,
+    "t_-1_1": -1.9934609982086728,
+    "car_0_5": -0.13580560468877073,
+    "t_0_5": -1.6896121593389752
+   },
+   {
+    "deal_id": "d_8731fe85e8",
+    "ticker": "CORZ",
+    "company": "core scientific",
+    "role": "recipient",
+    "type": "infrastructure_lease",
+    "date": "2026-07-27",
+    "usd": 14000000000,
+    "car_-1_1": -0.09957054668047283,
+    "t_-1_1": -1.6404726202152382,
+    "car_0_5": -0.0059682293868807135,
+    "t_0_5": -0.06952941952931074
+   },
+   {
+    "deal_id": "d_83751088a9",
+    "ticker": "CORZ",
+    "company": "core scientific",
+    "role": "provider",
+    "type": "equity_grant",
+    "date": "2026-07-27",
+    "usd": 0.0,
+    "car_-1_1": -0.09957054668047283,
+    "t_-1_1": -1.6404726202152382,
+    "car_0_5": -0.0059682293868807135,
+    "t_0_5": -0.06952941952931074
+   },
+   {
+    "deal_id": "d_83751088a9",
+    "ticker": "AMD",
+    "company": "amd",
+    "role": "recipient",
+    "type": "equity_grant",
+    "date": "2026-07-27",
+    "usd": 0.0,
+    "car_-1_1": -0.11329830500895877,
+    "t_-1_1": -1.9934609982086728,
+    "car_0_5": -0.13580560468877073,
+    "t_0_5": -1.6896121593389752
+   },
+   {
+    "deal_id": "d_5a84493df8",
+    "ticker": "AMD",
+    "company": "amd",
+    "role": "provider",
+    "type": "vendor_financing",
+    "date": "2026-07-27",
+    "usd": 0.0,
+    "car_-1_1": -0.11329830500895877,
+    "t_-1_1": -1.9934609982086728,
+    "car_0_5": -0.13580560468877073,
+    "t_0_5": -1.6896121593389752
+   },
+   {
+    "deal_id": "d_5a84493df8",
+    "ticker": "CORZ",
+    "company": "core scientific",
+    "role": "recipient",
+    "type": "vendor_financing",
+    "date": "2026-07-27",
+    "usd": 0.0,
+    "car_-1_1": -0.09957054668047283,
+    "t_-1_1": -1.6404726202152382,
+    "car_0_5": -0.0059682293868807135,
+    "t_0_5": -0.06952941952931074
+   },
+   {
+    "deal_id": "d_3ff5b51bec",
+    "ticker": "AVGO",
+    "company": "broadcom",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2026-07-25",
+    "usd": 200000000000,
+    "car_-1_1": 0.009918707623571096,
+    "t_-1_1": 0.2461475235349478,
+    "car_0_5": -0.010149415628502932,
+    "t_0_5": -0.17810102623968616
+   },
+   {
+    "deal_id": "d_3ff5b51bec",
+    "ticker": "005930.KS",
+    "company": "samsung",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2026-07-25",
+    "usd": 200000000000,
+    "car_-1_1": -0.1970781330249742,
+    "t_-1_1": -2.8853828338919665,
+    "car_0_5": -0.03626711227372971,
+    "t_0_5": -0.37545940122023713
+   },
+   {
+    "deal_id": "d_c364cf3686",
+    "ticker": "AMD",
+    "company": "amd",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-07-22",
+    "usd": 5000000000,
+    "car_-1_1": 0.07944659273836953,
+    "t_-1_1": 1.365195770667566,
+    "car_0_5": -0.07323402071207843,
+    "t_0_5": -0.8898515038154783
+   },
+   {
+    "deal_id": "d_57e9d92d4e",
+    "ticker": "AMD",
+    "company": "amd",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2026-07-22",
+    "usd": 0.0,
+    "car_-1_1": 0.07944659273836953,
+    "t_-1_1": 1.365195770667566,
+    "car_0_5": -0.07323402071207843,
+    "t_0_5": -0.8898515038154783
+   },
+   {
+    "deal_id": "d_5bfae9ee68",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "role": "provider",
+    "type": "compute_commitment",
+    "date": "2026-07-21",
+    "usd": 0.0,
+    "car_-1_1": -0.011069170677437457,
+    "t_-1_1": -0.38318229363226886,
+    "car_0_5": 0.001920186778379348,
+    "t_0_5": 0.04700226923655783
+   },
+   {
+    "deal_id": "d_22694c70cb",
+    "ticker": "HPE",
+    "company": "hpe",
+    "role": "provider",
+    "type": "equity_grant",
+    "date": "2026-07-02",
+    "usd": 0.0,
+    "car_-1_1": -0.05042480877158127,
+    "t_-1_1": -1.299158329148169,
+    "car_0_5": 0.08227525097088388,
+    "t_0_5": 1.4988978616001456
+   },
+   {
+    "deal_id": "d_22694c70cb",
+    "ticker": "ORCL",
+    "company": "oracle",
+    "role": "recipient",
+    "type": "equity_grant",
+    "date": "2026-07-02",
+    "usd": 0.0,
+    "car_-1_1": 0.003333006668015597,
+    "t_-1_1": 0.06007537752095328,
+    "car_0_5": 0.01560448085828768,
+    "t_0_5": 0.19888162193465428
+   },
+   {
+    "deal_id": "d_d25ab86bc2",
+    "ticker": "DLR",
+    "company": "digital realty",
+    "role": "provider",
+    "type": "acquisition",
+    "date": "2026-06-29",
+    "usd": 3500000000,
+    "car_-1_1": -0.0811696131690807,
+    "t_-1_1": -3.443077092773818,
+    "car_0_5": -0.11054431847995429,
+    "t_0_5": -4.060881615582478
+   },
+   {
+    "deal_id": "d_d25ab86bc2",
+    "ticker": "BX",
+    "company": "blackstone",
+    "role": "recipient",
+    "type": "acquisition",
+    "date": "2026-06-29",
+    "usd": 3500000000,
+    "car_-1_1": 0.014043483873936986,
+    "t_-1_1": 0.39350367513761564,
+    "car_0_5": 0.06195606621940902,
+    "t_0_5": 1.5034479591801955
+   },
+   {
+    "deal_id": "d_37c88e349e",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2026-06-08",
+    "usd": 0.0,
+    "car_-1_1": 0.016960457231815284,
+    "t_-1_1": 0.6212866178665782,
+    "car_0_5": -0.04392917842162243,
+    "t_0_5": -1.1378696829600323
+   },
+   {
+    "deal_id": "d_37c88e349e",
+    "ticker": "000660.KS",
+    "company": "sk hynix",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2026-06-08",
+    "usd": 0.0,
+    "car_-1_1": -0.029218499241568663,
+    "t_-1_1": -0.3908230259425808,
+    "car_0_5": 0.0452542622857178,
+    "t_0_5": 0.4280226281501024
+   },
+   {
+    "deal_id": "d_3f1982598e",
+    "ticker": "IREN",
+    "company": "iren",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2026-05-19",
+    "usd": 1600000000,
+    "car_-1_1": -0.03155540846125088,
+    "t_-1_1": -0.3159668636219851,
+    "car_0_5": 0.06120254210520629,
+    "t_0_5": 0.5307228986177928
+   },
+   {
+    "deal_id": "d_3f1982598e",
+    "ticker": "DELL",
+    "company": "dell",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2026-05-19",
+    "usd": 1600000000,
+    "car_-1_1": -0.009277949078459042,
+    "t_-1_1": -0.1801517813526939,
+    "car_0_5": 0.20039851942473924,
+    "t_0_5": 3.369858897425683
+   },
+   {
+    "deal_id": "d_e7f7e64d5b",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "compute_commitment",
+    "date": "2026-05-07",
+    "usd": 3400000000,
+    "car_-1_1": 0.027099996814218014,
+    "t_-1_1": 1.089764474468731,
+    "car_0_5": 0.07317440134069411,
+    "t_0_5": 2.0806909897577537
+   },
+   {
+    "deal_id": "d_e7f7e64d5b",
+    "ticker": "IREN",
+    "company": "iren",
+    "role": "recipient",
+    "type": "compute_commitment",
+    "date": "2026-05-07",
+    "usd": 3400000000,
+    "car_-1_1": -0.015255345899146122,
+    "t_-1_1": -0.1545837160128767,
+    "car_0_5": -0.16394422464654201,
+    "t_0_5": -1.1746887460375794
+   },
+   {
+    "deal_id": "d_59163dbc1f",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-05-07",
+    "usd": 2100000000,
+    "car_-1_1": 0.027099996814218014,
+    "t_-1_1": 1.089764474468731,
+    "car_0_5": 0.07317440134069411,
+    "t_0_5": 2.0806909897577537
+   },
+   {
+    "deal_id": "d_59163dbc1f",
+    "ticker": "IREN",
+    "company": "iren",
+    "role": "recipient",
+    "type": "equity_investment",
+    "date": "2026-05-07",
+    "usd": 2100000000,
+    "car_-1_1": -0.015255345899146122,
+    "t_-1_1": -0.1545837160128767,
+    "car_0_5": -0.16394422464654201,
+    "t_0_5": -1.1746887460375794
+   },
+   {
+    "deal_id": "d_01a2e3318a",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "role": "provider",
+    "type": "compute_commitment",
+    "date": "2026-05-05",
+    "usd": 0.0,
+    "car_-1_1": -0.022007932093653704,
+    "t_-1_1": -0.9921396377823313,
+    "car_0_5": -0.04563431401213664,
+    "t_0_5": -1.454688790016416
+   },
+   {
+    "deal_id": "d_de7117624f",
+    "ticker": "META",
+    "company": "meta",
+    "role": "provider",
+    "type": "compute_commitment",
+    "date": "2026-04-24",
+    "usd": 0.0,
+    "car_-1_1": -0.008859497542597537,
+    "t_-1_1": -0.2782801432272849,
+    "car_0_5": -0.11409280527747076,
+    "t_0_5": -2.5340570433440375
+   },
+   {
+    "deal_id": "d_de7117624f",
+    "ticker": "AMZN",
+    "company": "amazon",
+    "role": "recipient",
+    "type": "compute_commitment",
+    "date": "2026-04-24",
+    "usd": 0.0,
+    "car_-1_1": 0.006582635696089878,
+    "t_-1_1": 0.2491599724100621,
+    "car_0_5": 0.010381238766817307,
+    "t_0_5": 0.2778514295733147
+   },
+   {
+    "deal_id": "d_c08caf970c",
+    "ticker": "AMZN",
+    "company": "amazon",
+    "role": "recipient",
+    "type": "compute_commitment",
+    "date": "2026-04-20",
+    "usd": 100000000000,
+    "car_-1_1": -0.004857519106169907,
+    "t_-1_1": -0.1872242538790749,
+    "car_0_5": 0.016725398962010182,
+    "t_0_5": 0.45583648106840047
+   },
+   {
+    "deal_id": "d_acb06e1c35",
+    "ticker": "AMZN",
+    "company": "amazon",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-04-20",
+    "usd": 5000000000,
+    "car_-1_1": -0.004857519106169907,
+    "t_-1_1": -0.1872242538790749,
+    "car_0_5": 0.016725398962010182,
+    "t_0_5": 0.45583648106840047
+   },
+   {
+    "deal_id": "d_3c84232b5c",
+    "ticker": "AMZN",
+    "company": "amazon",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-04-20",
+    "usd": 20000000000,
+    "car_-1_1": -0.004857519106169907,
+    "t_-1_1": -0.1872242538790749,
+    "car_0_5": 0.016725398962010182,
+    "t_0_5": 0.45583648106840047
+   },
+   {
+    "deal_id": "d_66154be64b",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "role": "provider",
+    "type": "compute_commitment",
+    "date": "2026-04-14",
+    "usd": 43800000000.0,
+    "car_-1_1": 0.07585703510947742,
+    "t_-1_1": 3.3602280283804693,
+    "car_0_5": 0.07313753389688961,
+    "t_0_5": 2.2908581601258526
+   },
+   {
+    "deal_id": "d_5bb669c206",
+    "ticker": "CRWV",
+    "company": "coreweave",
+    "role": "recipient",
+    "type": "compute_commitment",
+    "date": "2026-04-10",
+    "usd": 0.0,
+    "car_-1_1": 0.1716738836693874,
+    "t_-1_1": 1.571545960687722,
+    "car_0_5": 0.08322419178724338,
+    "t_0_5": 0.5387129842035662
+   },
+   {
+    "deal_id": "d_8f1e2e584c",
+    "ticker": "AVGO",
+    "company": "broadcom",
+    "role": "recipient",
+    "type": "compute_commitment",
+    "date": "2026-04-06",
+    "usd": 0.0,
+    "car_-1_1": 0.0612554675314059,
+    "t_-1_1": 3.0103141477358477,
+    "car_0_5": 0.10573830654140906,
+    "t_0_5": 2.323883268966436
+   },
+   {
+    "deal_id": "d_317836b63d",
+    "ticker": "GOOGL",
+    "company": "google",
+    "role": "recipient",
+    "type": "compute_commitment",
+    "date": "2026-04-06",
+    "usd": 0.0,
+    "car_-1_1": 0.015667875784854773,
+    "t_-1_1": 1.0489369294698792,
+    "car_0_5": 0.01472450785736106,
+    "t_0_5": 0.4408542600924553
+   },
+   {
+    "deal_id": "d_1dbbef984e",
+    "ticker": "GOOGL",
+    "company": "google",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2026-04-06",
+    "usd": 0.0,
+    "car_-1_1": 0.015667875784854773,
+    "t_-1_1": 1.0489369294698792,
+    "car_0_5": 0.01472450785736106,
+    "t_0_5": 0.4408542600924553
+   },
+   {
+    "deal_id": "d_1dbbef984e",
+    "ticker": "AVGO",
+    "company": "broadcom",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2026-04-06",
+    "usd": 0.0,
+    "car_-1_1": 0.0612554675314059,
+    "t_-1_1": 3.0103141477358477,
+    "car_0_5": 0.10573830654140906,
+    "t_0_5": 2.323883268966436
+   },
+   {
+    "deal_id": "d_202b0b8862",
+    "ticker": "9984.T",
+    "company": "softbank",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-04-01",
+    "usd": 10000000000.0,
+    "car_-1_1": -0.05811768706464815,
+    "t_-1_1": -0.8253764220600784,
+    "car_0_5": 0.026778815048598335,
+    "t_0_5": 0.3293561094118423
+   },
+   {
+    "deal_id": "d_56747f4ed5",
+    "ticker": "BX",
+    "company": "blackstone",
+    "role": "provider",
+    "type": "debt_financing",
+    "date": "2026-03-31",
+    "usd": 0.0,
+    "car_-1_1": 0.021135012612525005,
+    "t_-1_1": 0.6668880528027321,
+    "car_0_5": -0.026315318386810997,
+    "t_0_5": -0.7191006584321981
+   },
+   {
+    "deal_id": "d_56747f4ed5",
+    "ticker": "CRWV",
+    "company": "coreweave",
+    "role": "recipient",
+    "type": "debt_financing",
+    "date": "2026-03-31",
+    "usd": 0.0,
+    "car_-1_1": -0.04457464519549846,
+    "t_-1_1": -0.4058532181467285,
+    "car_0_5": 0.10838150025173406,
+    "t_0_5": 0.8546078723534959
+   },
+   {
+    "deal_id": "d_44a90b4996",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-03-31",
+    "usd": 2000000000,
+    "car_-1_1": -0.012427351879109854,
+    "t_-1_1": -0.4800791692509638,
+    "car_0_5": -0.001042920287180345,
+    "t_0_5": -0.0348912086565209
+   },
+   {
+    "deal_id": "d_44a90b4996",
+    "ticker": "MRVL",
+    "company": "marvell",
+    "role": "recipient",
+    "type": "equity_investment",
+    "date": "2026-03-31",
+    "usd": 2000000000,
+    "car_-1_1": 0.059705751899842514,
+    "t_-1_1": 1.1345334109697647,
+    "car_0_5": 0.12014236371044033,
+    "t_0_5": 1.9770967482742925
+   },
+   {
+    "deal_id": "d_096a91d6e9",
+    "ticker": "META",
+    "company": "meta",
+    "role": "provider",
+    "type": "compute_commitment",
+    "date": "2026-03-31",
+    "usd": 21000000000,
+    "car_-1_1": 0.05593355687176421,
+    "t_-1_1": 1.7866460880370671,
+    "car_0_5": 0.021096223502832637,
+    "t_0_5": 0.5835814046107947
+   },
+   {
+    "deal_id": "d_096a91d6e9",
+    "ticker": "CRWV",
+    "company": "coreweave",
+    "role": "recipient",
+    "type": "compute_commitment",
+    "date": "2026-03-31",
+    "usd": 21000000000,
+    "car_-1_1": -0.04457464519549846,
+    "t_-1_1": -0.4058532181467285,
+    "car_0_5": 0.10838150025173406,
+    "t_0_5": 0.8546078723534959
+   },
+   {
+    "deal_id": "d_55ad21ec30",
+    "ticker": "CRWV",
+    "company": "coreweave",
+    "role": "provider",
+    "type": "infrastructure_lease",
+    "date": "2026-03-30",
+    "usd": 50000000.0,
+    "car_-1_1": -0.04798741016270573,
+    "t_-1_1": -0.4371044213087351,
+    "car_0_5": 0.00022300467944373625,
+    "t_0_5": 0.0017591484711717011
+   },
+   {
+    "deal_id": "d_55ad21ec30",
+    "ticker": "APLD",
+    "company": "applied digital",
+    "role": "recipient",
+    "type": "infrastructure_lease",
+    "date": "2026-03-30",
+    "usd": 50000000.0,
+    "car_-1_1": -0.0951602161610802,
+    "t_-1_1": -0.708882270388464,
+    "car_0_5": -0.06626181845355532,
+    "t_0_5": -0.42747692487205485
+   },
+   {
+    "deal_id": "d_c977896bc6",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "role": "provider",
+    "type": "infrastructure_lease",
+    "date": "2026-03-27",
+    "usd": 0.0,
+    "car_-1_1": 0.0084847115711262,
+    "t_-1_1": 0.37597774230743014,
+    "car_0_5": 0.00894612752351956,
+    "t_0_5": 0.3070688495778454
+   },
+   {
+    "deal_id": "d_e42fd9d7ce",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "role": "provider",
+    "type": "compute_commitment",
+    "date": "2026-03-16",
+    "usd": 0.0,
+    "car_-1_1": -0.011643655627330784,
+    "t_-1_1": -0.518001069749431,
+    "car_0_5": -0.021240630534686184,
+    "t_0_5": -0.6681803679063713
+   },
+   {
+    "deal_id": "d_1df9cb5acf",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2026-03-16",
+    "usd": 0.0,
+    "car_-1_1": -0.024186164017423732,
+    "t_-1_1": -0.9234529504463336,
+    "car_0_5": -0.018149702034905856,
+    "t_0_5": -0.4900069967018638
+   },
+   {
+    "deal_id": "d_9b88440e9c",
+    "ticker": "META",
+    "company": "meta",
+    "role": "provider",
+    "type": "compute_commitment",
+    "date": "2026-03-13",
+    "usd": 12000000000,
+    "car_-1_1": -0.02417354487463748,
+    "t_-1_1": -0.7652192864412206,
+    "car_0_5": -0.0352545819003502,
+    "t_0_5": -0.7891256078837503
+   },
+   {
+    "deal_id": "d_9b88440e9c",
+    "ticker": "NBIS",
+    "company": "nebius",
+    "role": "recipient",
+    "type": "compute_commitment",
+    "date": "2026-03-13",
+    "usd": 12000000000,
+    "car_-1_1": 0.16385560613768843,
+    "t_-1_1": 1.6357611757652397,
+    "car_0_5": 0.11463613389441725,
+    "t_0_5": 0.8092172359822121
+   },
+   {
+    "deal_id": "d_13adc2d826",
+    "ticker": "NBIS",
+    "company": "nebius",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2026-03-11",
+    "usd": 0.0,
+    "car_-1_1": 0.15952708840345975,
+    "t_-1_1": 1.5807121581068329,
+    "car_0_5": 0.2435118330114549,
+    "t_0_5": 1.7061744217148518
+   },
+   {
+    "deal_id": "d_13adc2d826",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2026-03-11",
+    "usd": 0.0,
+    "car_-1_1": 0.025959188733802943,
+    "t_-1_1": 1.0067839583415414,
+    "car_0_5": 0.0023598858498111875,
+    "t_0_5": 0.06471741611930559
+   },
+   {
+    "deal_id": "d_004915e728",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-03-11",
+    "usd": 2000000000,
+    "car_-1_1": 0.025959188733802943,
+    "t_-1_1": 1.0067839583415414,
+    "car_0_5": 0.0023598858498111875,
+    "t_0_5": 0.06471741611930559
+   },
+   {
+    "deal_id": "d_004915e728",
+    "ticker": "NBIS",
+    "company": "nebius",
+    "role": "recipient",
+    "type": "equity_investment",
+    "date": "2026-03-11",
+    "usd": 2000000000,
+    "car_-1_1": 0.15952708840345975,
+    "t_-1_1": 1.5807121581068329,
+    "car_0_5": 0.2435118330114549,
+    "t_0_5": 1.7061744217148518
+   },
+   {
+    "deal_id": "d_fcc3791bd8",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-03-09",
+    "usd": 0.0,
+    "car_-1_1": 0.008720470137139467,
+    "t_-1_1": 0.340441181974555,
+    "car_0_5": 0.02381479884976086,
+    "t_0_5": 0.6574066763043076
+   },
+   {
+    "deal_id": "d_080f014cbb",
+    "ticker": "DELL",
+    "company": "dell",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-03-09",
+    "usd": 0.0,
+    "car_-1_1": -0.015334824693973695,
+    "t_-1_1": -0.37707508411633905,
+    "car_0_5": 0.06666817985784096,
+    "t_0_5": 1.1591846501977265
+   },
+   {
+    "deal_id": "d_bfafbfd006",
+    "ticker": "IREN",
+    "company": "iren",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2026-03-04",
+    "usd": 2300000000,
+    "car_-1_1": -0.042277911521815405,
+    "t_-1_1": -0.4291046992142533,
+    "car_0_5": 0.036526481831264515,
+    "t_0_5": 0.26214561103974315
+   },
+   {
+    "deal_id": "d_bfafbfd006",
+    "ticker": "DELL",
+    "company": "dell",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2026-03-04",
+    "usd": 2300000000,
+    "car_-1_1": -0.04692715227479391,
+    "t_-1_1": -1.1567501038796315,
+    "car_0_5": 0.0005547498614464387,
+    "t_0_5": 0.009669356030625128
+   },
+   {
+    "deal_id": "d_93d8c74ac8",
+    "ticker": "IREN",
+    "company": "iren",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2026-03-04",
+    "usd": 0.0,
+    "car_-1_1": -0.042277911521815405,
+    "t_-1_1": -0.4291046992142533,
+    "car_0_5": 0.036526481831264515,
+    "t_0_5": 0.26214561103974315
+   },
+   {
+    "deal_id": "d_93d8c74ac8",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2026-03-04",
+    "usd": 0.0,
+    "car_-1_1": 0.00022619392732565417,
+    "t_-1_1": 0.00881135726957805,
+    "car_0_5": 0.013223256221851366,
+    "t_0_5": 0.3642380270629297
+   },
+   {
+    "deal_id": "d_7389a3ce4e",
+    "ticker": "IREN",
+    "company": "iren",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2026-03-03",
+    "usd": 1200000000,
+    "car_-1_1": 0.04520862957093873,
+    "t_-1_1": 0.45989202025129816,
+    "car_0_5": -0.10657959588190652,
+    "t_0_5": -0.7666437564496165
+   },
+   {
+    "deal_id": "d_7389a3ce4e",
+    "ticker": "DELL",
+    "company": "dell",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2026-03-03",
+    "usd": 1200000000,
+    "car_-1_1": -0.01299491323444122,
+    "t_-1_1": -0.3208950232774766,
+    "car_0_5": -0.06245377699166063,
+    "t_0_5": -1.0905191790082502
+   },
+   {
+    "deal_id": "d_7d490879d2",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2026-03-02",
+    "usd": 0.0,
+    "car_-1_1": -0.008232023224127248,
+    "t_-1_1": -0.31875670508754234,
+    "car_0_5": 0.025672981385935496,
+    "t_0_5": 0.7029331907224868
+   },
+   {
+    "deal_id": "d_7d490879d2",
+    "ticker": "LITE",
+    "company": "lumentum",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2026-03-02",
+    "usd": 0.0,
+    "car_-1_1": 0.0417580398761718,
+    "t_-1_1": 0.5952979876701293,
+    "car_0_5": -0.10351160974509563,
+    "t_0_5": -1.0434421460162977
+   },
+   {
+    "deal_id": "d_68c04c5108",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-03-02",
+    "usd": 2000000000,
+    "car_-1_1": -0.008232023224127248,
+    "t_-1_1": -0.31875670508754234,
+    "car_0_5": 0.025672981385935496,
+    "t_0_5": 0.7029331907224868
+   },
+   {
+    "deal_id": "d_68c04c5108",
+    "ticker": "LITE",
+    "company": "lumentum",
+    "role": "recipient",
+    "type": "equity_investment",
+    "date": "2026-03-02",
+    "usd": 2000000000,
+    "car_-1_1": 0.0417580398761718,
+    "t_-1_1": 0.5952979876701293,
+    "car_0_5": -0.10351160974509563,
+    "t_0_5": -1.0434421460162977
+   },
+   {
+    "deal_id": "d_b5b5e6aa2b",
+    "ticker": "AMZN",
+    "company": "amazon",
+    "role": "recipient",
+    "type": "compute_commitment",
+    "date": "2026-02-27",
+    "usd": 100000000000,
+    "car_-1_1": 0.008307166591809913,
+    "t_-1_1": 0.31437237008173274,
+    "car_0_5": 0.04986802439064346,
+    "t_0_5": 1.3344386580361232
+   },
+   {
+    "deal_id": "d_ae9a796090",
+    "ticker": "AMZN",
+    "company": "amazon",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-02-27",
+    "usd": 50000000000,
+    "car_-1_1": 0.008307166591809913,
+    "t_-1_1": 0.31437237008173274,
+    "car_0_5": 0.04986802439064346,
+    "t_0_5": 1.3344386580361232
+   },
+   {
+    "deal_id": "d_627cd58b03",
+    "ticker": "9984.T",
+    "company": "softbank",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-02-27",
+    "usd": 30000000000,
+    "car_-1_1": -0.010212397014601762,
+    "t_-1_1": -0.1398577031736687,
+    "car_0_5": -0.09152279045264952,
+    "t_0_5": -0.886284097402289
+   },
+   {
+    "deal_id": "d_5e8993747a",
+    "ticker": "AMD",
+    "company": "amd",
+    "role": "provider",
+    "type": "equity_grant",
+    "date": "2026-02-23",
+    "usd": 0.0,
+    "car_-1_1": 0.03481733910261185,
+    "t_-1_1": 0.6603193968281864,
+    "car_0_5": -0.010996994032792841,
+    "t_0_5": -0.1474746822386289
+   },
+   {
+    "deal_id": "d_5e8993747a",
+    "ticker": "META",
+    "company": "meta",
+    "role": "recipient",
+    "type": "equity_grant",
+    "date": "2026-02-23",
+    "usd": 0.0,
+    "car_-1_1": -0.014655135630558393,
+    "t_-1_1": -0.46372564594310706,
+    "car_0_5": 0.0033212409803468736,
+    "t_0_5": 0.07431160867542441
+   },
+   {
+    "deal_id": "d_14bf09481e",
+    "ticker": "META",
+    "company": "meta",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2026-02-23",
+    "usd": 0.0,
+    "car_-1_1": -0.014655135630558393,
+    "t_-1_1": -0.46372564594310706,
+    "car_0_5": 0.0033212409803468736,
+    "t_0_5": 0.07431160867542441
+   },
+   {
+    "deal_id": "d_14bf09481e",
+    "ticker": "AMD",
+    "company": "amd",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2026-02-23",
+    "usd": 0.0,
+    "car_-1_1": 0.03481733910261185,
+    "t_-1_1": 0.6603193968281864,
+    "car_0_5": -0.010996994032792841,
+    "t_0_5": -0.1474746822386289
+   },
+   {
+    "deal_id": "d_ef42dca848",
+    "ticker": "OWL",
+    "company": "blue owl",
+    "role": "provider",
+    "type": "debt_financing",
+    "date": "2026-02-12",
+    "usd": 1400000000,
+    "car_-1_1": -0.024818282481909752,
+    "t_-1_1": -0.6735247512194286,
+    "car_0_5": -0.03626288112523965,
+    "t_0_5": -0.8522652376957104
+   },
+   {
+    "deal_id": "d_04a65765a5",
+    "ticker": "BX",
+    "company": "blackstone",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-02-12",
+    "usd": 0.0,
+    "car_-1_1": -0.009846204156246173,
+    "t_-1_1": -0.3355102964289522,
+    "car_0_5": -0.04981998445291213,
+    "t_0_5": -1.4701824551540834
+   },
+   {
+    "deal_id": "d_8645f730b4",
+    "ticker": "AMD",
+    "company": "amd",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-02-03",
+    "usd": 0.0,
+    "car_-1_1": -0.109535510486545,
+    "t_-1_1": -2.217717519502656,
+    "car_0_5": -0.09268834993088171,
+    "t_0_5": -1.3269710363236675
+   },
+   {
+    "deal_id": "d_f315c33e6a",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-01-23",
+    "usd": 2000000000,
+    "car_-1_1": -0.009039862702463116,
+    "t_-1_1": -0.32972993056896666,
+    "car_0_5": 0.024953507499230483,
+    "t_0_5": 0.6435957063795623
+   },
+   {
+    "deal_id": "d_f315c33e6a",
+    "ticker": "CRWV",
+    "company": "coreweave",
+    "role": "recipient",
+    "type": "equity_investment",
+    "date": "2026-01-23",
+    "usd": 2000000000,
+    "car_-1_1": 0.007825198433982182,
+    "t_-1_1": 0.06344053069476187,
+    "car_0_5": 0.004588241658315742,
+    "t_0_5": 0.026302845491776045
+   },
+   {
+    "deal_id": "d_4128975f07",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "role": "provider",
+    "type": "compute_commitment",
+    "date": "2026-01-21",
+    "usd": 0.0,
+    "car_-1_1": -0.022580102444732825,
+    "t_-1_1": -1.6352118339029391,
+    "car_0_5": 0.028644630066791934,
+    "t_0_5": 1.1976521652508227
+   },
+   {
+    "deal_id": "d_4128975f07",
+    "ticker": "NBIS",
+    "company": "nebius",
+    "role": "recipient",
+    "type": "compute_commitment",
+    "date": "2026-01-21",
+    "usd": 0.0,
+    "car_-1_1": -0.0822937127440373,
+    "t_-1_1": -1.002620668366432,
+    "car_0_5": -0.10817737797345932,
+    "t_0_5": -0.760931950852141
+   },
+   {
+    "deal_id": "d_69ed3bd984",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-01-06",
+    "usd": 0.0,
+    "car_-1_1": -0.029562308394135404,
+    "t_-1_1": -0.9044801946492038,
+    "car_0_5": -0.03697338486212182,
+    "t_0_5": -0.7998985912988911
+   },
+   {
+    "deal_id": "d_43a97ca303",
+    "ticker": "CSCO",
+    "company": "cisco",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-01-06",
+    "usd": 0.0,
+    "car_-1_1": -0.03237574692519367,
+    "t_-1_1": -1.669585978121335,
+    "car_0_5": -0.015427832506938598,
+    "t_0_5": -0.5625730319073842
+   },
+   {
+    "deal_id": "d_f65c0ae935",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "role": "recipient",
+    "type": "compute_commitment",
+    "date": "2025-11-18",
+    "usd": 30000000000,
+    "car_-1_1": -0.03493674261208245,
+    "t_-1_1": -1.979602952748648,
+    "car_0_5": -0.06785711952199507,
+    "t_0_5": -2.7187927617249774
+   },
+   {
+    "deal_id": "d_cf22692a49",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2025-11-18",
+    "usd": 0.0,
+    "car_-1_1": 0.004374505140533877,
+    "t_-1_1": 0.1292209788020262,
+    "car_0_5": -0.064996612018584,
+    "t_0_5": -1.3576249687541266
+   },
+   {
+    "deal_id": "d_bff2a0705c",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-11-18",
+    "usd": 5000000000,
+    "car_-1_1": -0.03493674261208245,
+    "t_-1_1": -1.979602952748648,
+    "car_0_5": -0.06785711952199507,
+    "t_0_5": -2.7187927617249774
+   },
+   {
+    "deal_id": "d_7d599a2227",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-11-18",
+    "usd": 10000000000,
+    "car_-1_1": 0.004374505140533877,
+    "t_-1_1": 0.1292209788020262,
+    "car_0_5": -0.064996612018584,
+    "t_0_5": -1.3576249687541266
+   },
+   {
+    "deal_id": "d_b6987466f0",
+    "ticker": "CRWV",
+    "company": "coreweave",
+    "role": "provider",
+    "type": "equity_grant",
+    "date": "2025-11-06",
+    "usd": 0.0,
+    "car_-1_1": -0.09877757127189454,
+    "t_-1_1": -0.7410647778518411,
+    "car_0_5": -0.3583882957970093,
+    "t_0_5": -1.9012387129041137
+   },
+   {
+    "deal_id": "d_146b44c7ab",
+    "ticker": "DELL",
+    "company": "dell",
+    "role": "provider",
+    "type": "vendor_financing",
+    "date": "2025-11-05",
+    "usd": 199800000,
+    "car_-1_1": -0.017022377572883763,
+    "t_-1_1": -0.4113537721642818,
+    "car_0_5": -0.0926019983714752,
+    "t_0_5": -1.5823429847220147
+   },
+   {
+    "deal_id": "d_146b44c7ab",
+    "ticker": "IREN",
+    "company": "iren",
+    "role": "recipient",
+    "type": "vendor_financing",
+    "date": "2025-11-05",
+    "usd": 199800000,
+    "car_-1_1": 0.047776849805733324,
+    "t_-1_1": 0.49685540867649086,
+    "car_0_5": -0.20325340281917448,
+    "t_0_5": -1.494635655019678
+   },
+   {
+    "deal_id": "d_5865740c46",
+    "ticker": "AMZN",
+    "company": "amazon",
+    "role": "recipient",
+    "type": "compute_commitment",
+    "date": "2025-11-03",
+    "usd": 38000000000,
+    "car_-1_1": 0.13169063057815397,
+    "t_-1_1": 5.898202578464059,
+    "car_0_5": 0.03259095360356401,
+    "t_0_5": 1.0321596507937496
+   },
+   {
+    "deal_id": "d_3ff785afd5",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "role": "provider",
+    "type": "compute_commitment",
+    "date": "2025-11-03",
+    "usd": 0.0,
+    "car_-1_1": -0.014442355657452081,
+    "t_-1_1": -0.8243215995399649,
+    "car_0_5": -0.017710116931967355,
+    "t_0_5": -0.7147679569066031
+   },
+   {
+    "deal_id": "d_2f4afca752",
+    "ticker": "IREN",
+    "company": "iren",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2025-11-02",
+    "usd": 5800000000,
+    "car_-1_1": 0.13982939528710664,
+    "t_-1_1": 1.4542732474136184,
+    "car_0_5": -0.010371623756719323,
+    "t_0_5": -0.07627448631453608
+   },
+   {
+    "deal_id": "d_2f4afca752",
+    "ticker": "DELL",
+    "company": "dell",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2025-11-02",
+    "usd": 5800000000,
+    "car_-1_1": -0.02110201038004931,
+    "t_-1_1": -0.5105896201915949,
+    "car_0_5": -0.10790343659567753,
+    "t_0_5": -1.846156136792789
+   },
+   {
+    "deal_id": "d_01f04488f7",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "role": "provider",
+    "type": "compute_commitment",
+    "date": "2025-11-02",
+    "usd": 9700000000,
+    "car_-1_1": -0.014442355657452081,
+    "t_-1_1": -0.8243215995399649,
+    "car_0_5": -0.017710116931967355,
+    "t_0_5": -0.7147679569066031
+   },
+   {
+    "deal_id": "d_01f04488f7",
+    "ticker": "IREN",
+    "company": "iren",
+    "role": "recipient",
+    "type": "compute_commitment",
+    "date": "2025-11-02",
+    "usd": 9700000000,
+    "car_-1_1": 0.13982939528710664,
+    "t_-1_1": 1.4542732474136184,
+    "car_0_5": -0.010371623756719323,
+    "t_0_5": -0.07627448631453608
+   },
+   {
+    "deal_id": "d_d8cda20c6f",
+    "ticker": "META",
+    "company": "meta",
+    "role": "provider",
+    "type": "compute_commitment",
+    "date": "2025-11-01",
+    "usd": 3000000000.0,
+    "car_-1_1": -0.04786215533398159,
+    "t_-1_1": -1.8189177188513888,
+    "car_0_5": -0.016267972938832413,
+    "t_0_5": -0.4371588201534227
+   },
+   {
+    "deal_id": "d_d8cda20c6f",
+    "ticker": "NBIS",
+    "company": "nebius",
+    "role": "recipient",
+    "type": "compute_commitment",
+    "date": "2025-11-01",
+    "usd": 3000000000.0,
+    "car_-1_1": -0.10696152568672818,
+    "t_-1_1": -0.9522832630275887,
+    "car_0_5": -0.19097966394228422,
+    "t_0_5": -1.2022940264627457
+   },
+   {
+    "deal_id": "d_92a8e317e2",
+    "ticker": "005930.KS",
+    "company": "samsung",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2025-10-31",
+    "usd": 0.0,
+    "car_-1_1": 0.09046380118631303,
+    "t_-1_1": 2.5507185340498397,
+    "car_0_5": -0.07946697894548986,
+    "t_0_5": -1.584380215549359
+   },
+   {
+    "deal_id": "d_92a8e317e2",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2025-10-31",
+    "usd": 0.0,
+    "car_-1_1": 0.008747819484350137,
+    "t_-1_1": 0.2533864043096265,
+    "car_0_5": -0.03125858967576456,
+    "t_0_5": -0.6402327381454809
+   },
+   {
+    "deal_id": "d_eb2ce4c9fd",
+    "ticker": "ORCL",
+    "company": "oracle",
+    "role": "recipient",
+    "type": "compute_commitment",
+    "date": "2025-10-30",
+    "usd": 0.0,
+    "car_-1_1": -0.062304459849886404,
+    "t_-1_1": -1.0783573950540135,
+    "car_0_5": -0.08257883060310245,
+    "t_0_5": -1.0106419391136117
+   },
+   {
+    "deal_id": "d_f5837e5b6d",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "role": "recipient",
+    "type": "compute_commitment",
+    "date": "2025-10-28",
+    "usd": 250000000000,
+    "car_-1_1": 0.009327791829075775,
+    "t_-1_1": 0.5283681129466776,
+    "car_0_5": -0.02385214158349947,
+    "t_0_5": -0.9553667791636641
+   },
+   {
+    "deal_id": "d_b8ab5def5c",
+    "ticker": "GOOGL",
+    "company": "google",
+    "role": "provider",
+    "type": "vendor_financing",
+    "date": "2025-10-28",
+    "usd": 1300000000,
+    "car_-1_1": 0.025373423114216857,
+    "t_-1_1": 0.9344743874089034,
+    "car_0_5": 0.03689984663068056,
+    "t_0_5": 0.9609436121025842
+   },
+   {
+    "deal_id": "d_647a11807d",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-10-28",
+    "usd": 0.0,
+    "car_-1_1": 0.009327791829075775,
+    "t_-1_1": 0.5283681129466776,
+    "car_0_5": -0.02385214158349947,
+    "t_0_5": -0.9553667791636641
+   },
+   {
+    "deal_id": "d_aa498482ec",
+    "ticker": "SMCI",
+    "company": "supermicro",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-10-24",
+    "usd": 0.0,
+    "car_-1_1": -0.09711569391768435,
+    "t_-1_1": -0.9526748939660706,
+    "car_0_5": 0.0008444364134107471,
+    "t_0_5": 0.005857432024555049
+   },
+   {
+    "deal_id": "d_8aed3d64aa",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-10-24",
+    "usd": 0.0,
+    "car_-1_1": -0.0005413811042086717,
+    "t_-1_1": -0.015738059361320517,
+    "car_0_5": 0.057374920421297895,
+    "t_0_5": 1.1793838701926531
+   },
+   {
+    "deal_id": "d_36ad5f6ec4",
+    "ticker": "OWL",
+    "company": "blue owl",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-10-24",
+    "usd": 0.0,
+    "car_-1_1": -0.05872054672650078,
+    "t_-1_1": -1.7617026817426853,
+    "car_0_5": -0.05995588716636874,
+    "t_0_5": -1.2719187242448258
+   },
+   {
+    "deal_id": "d_270fd98e8b",
+    "ticker": "GOOGL",
+    "company": "google",
+    "role": "recipient",
+    "type": "compute_commitment",
+    "date": "2025-10-23",
+    "usd": 0.0,
+    "car_-1_1": 0.025503848825797686,
+    "t_-1_1": 0.9382429347065813,
+    "car_0_5": 0.07601829287472939,
+    "t_0_5": 1.977482696357829
+   },
+   {
+    "deal_id": "d_e4b92165f8",
+    "ticker": "ORCL",
+    "company": "oracle",
+    "role": "provider",
+    "type": "infrastructure_lease",
+    "date": "2025-10-20",
+    "usd": 0.0,
+    "car_-1_1": -0.15275099637665393,
+    "t_-1_1": -2.657945853768943,
+    "car_0_5": -0.09027348585162208,
+    "t_0_5": -1.1107269070525934
+   },
+   {
+    "deal_id": "d_e4b92165f8",
+    "ticker": "APLD",
+    "company": "applied digital",
+    "role": "recipient",
+    "type": "infrastructure_lease",
+    "date": "2025-10-20",
+    "usd": 0.0,
+    "car_-1_1": -0.1703174204927427,
+    "t_-1_1": -1.2669528701665533,
+    "car_0_5": -0.10805238976571716,
+    "t_0_5": -0.568356416573983
+   },
+   {
+    "deal_id": "d_d303d3ceda",
+    "ticker": "ORCL",
+    "company": "oracle",
+    "role": "provider",
+    "type": "infrastructure_lease",
+    "date": "2025-10-20",
+    "usd": 0.0,
+    "car_-1_1": -0.15275099637665393,
+    "t_-1_1": -2.657945853768943,
+    "car_0_5": -0.09027348585162208,
+    "t_0_5": -1.1107269070525934
+   },
+   {
+    "deal_id": "d_d303d3ceda",
+    "ticker": "APLD",
+    "company": "applied digital",
+    "role": "recipient",
+    "type": "infrastructure_lease",
+    "date": "2025-10-20",
+    "usd": 0.0,
+    "car_-1_1": -0.1703174204927427,
+    "t_-1_1": -1.2669528701665533,
+    "car_0_5": -0.10805238976571716,
+    "t_0_5": -0.568356416573983
+   },
+   {
+    "deal_id": "d_596d24a3aa",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "role": "provider",
+    "type": "compute_commitment",
+    "date": "2025-10-15",
+    "usd": 14000000000,
+    "car_-1_1": -0.002861055920224799,
+    "t_-1_1": -0.15801012302868686,
+    "car_0_5": 0.0017473792441779525,
+    "t_0_5": 0.06823869925141529
+   },
+   {
+    "deal_id": "d_46895cae26",
+    "ticker": "AVGO",
+    "company": "broadcom",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2025-10-13",
+    "usd": 0.0,
+    "car_-1_1": 0.033014598248714284,
+    "t_-1_1": 0.6965143650698202,
+    "car_0_5": 0.004527317343476285,
+    "t_0_5": 0.06753828070793311
+   },
+   {
+    "deal_id": "d_eb1fc581fa",
+    "ticker": "AMD",
+    "company": "amd",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2025-10-05",
+    "usd": 0.0,
+    "car_-1_1": 0.2522091977691638,
+    "t_-1_1": 6.559942790536617,
+    "car_0_5": 0.3160453792870178,
+    "t_0_5": 5.812642038193188
+   },
+   {
+    "deal_id": "d_9d89ec226b",
+    "ticker": "AMD",
+    "company": "amd",
+    "role": "provider",
+    "type": "equity_grant",
+    "date": "2025-10-05",
+    "usd": 0.0,
+    "car_-1_1": 0.2522091977691638,
+    "t_-1_1": 6.559942790536617,
+    "car_0_5": 0.3160453792870178,
+    "t_0_5": 5.812642038193188
+   },
+   {
+    "deal_id": "d_ddfabac864",
+    "ticker": "000660.KS",
+    "company": "sk hynix",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2025-10-01",
+    "usd": 0.0,
+    "car_-1_1": 0.11763224910549885,
+    "t_-1_1": 2.2228197651105512,
+    "car_0_5": 0.12593350354582697,
+    "t_0_5": 2.9145047301503237
+   },
+   {
+    "deal_id": "d_6135d276c0",
+    "ticker": "OWL",
+    "company": "blue owl",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-10-01",
+    "usd": 0.0,
+    "car_-1_1": -0.10053605689021491,
+    "t_-1_1": -3.0113216334354895,
+    "car_0_5": -0.041207821474996104,
+    "t_0_5": -0.872770289725162
+   },
+   {
+    "deal_id": "d_279108daa7",
+    "ticker": "005930.KS",
+    "company": "samsung",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2025-10-01",
+    "usd": 0.0,
+    "car_-1_1": 0.057028557718385185,
+    "t_-1_1": 1.5787254648316864,
+    "car_0_5": 0.06321229868712694,
+    "t_0_5": 2.143193774469195
+   },
+   {
+    "deal_id": "d_06c275198f",
+    "ticker": "DELL",
+    "company": "dell",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-10-01",
+    "usd": 0.0,
+    "car_-1_1": 0.0851215753090862,
+    "t_-1_1": 2.1170260895012603,
+    "car_0_5": 0.135983509486981,
+    "t_0_5": 2.391430728182336
+   },
+   {
+    "deal_id": "d_5d8f82984b",
+    "ticker": "IREN",
+    "company": "iren",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2025-09-26",
+    "usd": 0.0,
+    "car_-1_1": -0.04370722020561299,
+    "t_-1_1": -0.44265413365130174,
+    "car_0_5": 0.029126379543175034,
+    "t_0_5": 0.2085848899990847
+   },
+   {
+    "deal_id": "d_5d8f82984b",
+    "ticker": "AMD",
+    "company": "amd",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2025-09-26",
+    "usd": 0.0,
+    "car_-1_1": -7.163632978854535e-05,
+    "t_-1_1": -0.001840870381769549,
+    "car_0_5": 0.0036726971921441573,
+    "t_0_5": 0.06673597476757093
+   },
+   {
+    "deal_id": "d_0ac1669046",
+    "ticker": "IREN",
+    "company": "iren",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2025-09-26",
+    "usd": 193000000,
+    "car_-1_1": -0.04370722020561299,
+    "t_-1_1": -0.44265413365130174,
+    "car_0_5": 0.029126379543175034,
+    "t_0_5": 0.2085848899990847
+   },
+   {
+    "deal_id": "d_0ac1669046",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2025-09-26",
+    "usd": 193000000,
+    "car_-1_1": 0.019029083192212665,
+    "t_-1_1": 0.5544629864569824,
+    "car_0_5": 0.026043288341600183,
+    "t_0_5": 0.5365812792531619
+   },
+   {
+    "deal_id": "d_a527522bee",
+    "ticker": "DELL",
+    "company": "dell",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-09-25",
+    "usd": 0.0,
+    "car_-1_1": -0.01807121630013835,
+    "t_-1_1": -0.4476157050561395,
+    "car_0_5": 0.09518361243514648,
+    "t_0_5": 1.6671133030655232
+   },
+   {
+    "deal_id": "d_908cf5ffac",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-09-25",
+    "usd": 0.0,
+    "car_-1_1": 0.0038894532261675102,
+    "t_-1_1": 0.11325438564168183,
+    "car_0_5": 0.03713324472743626,
+    "t_0_5": 0.7645649371087053
+   },
+   {
+    "deal_id": "d_55ba0632e5",
+    "ticker": "OWL",
+    "company": "blue owl",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-09-25",
+    "usd": 0.0,
+    "car_-1_1": -0.03732500012592572,
+    "t_-1_1": -1.115978648000116,
+    "car_0_5": -0.08899484282457676,
+    "t_0_5": -1.8815073101897914
+   },
+   {
+    "deal_id": "d_493480a530",
+    "ticker": "META",
+    "company": "meta",
+    "role": "provider",
+    "type": "compute_commitment",
+    "date": "2025-09-25",
+    "usd": 14200000000,
+    "car_-1_1": -0.011982372845994084,
+    "t_-1_1": -0.45747146031856645,
+    "car_0_5": -0.06622329589942924,
+    "t_0_5": -1.7877919200738965
+   },
+   {
+    "deal_id": "d_b0bc14aea0",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-09-22",
+    "usd": 100000000000,
+    "car_-1_1": 0.0024332886342814768,
+    "t_-1_1": 0.07071755013290013,
+    "car_0_5": 0.027849969812905107,
+    "t_0_5": 0.5723257820431443
+   },
+   {
+    "deal_id": "d_87e817d7b1",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2025-09-22",
+    "usd": 0.0,
+    "car_-1_1": 0.0024332886342814768,
+    "t_-1_1": 0.07071755013290013,
+    "car_0_5": 0.027849969812905107,
+    "t_0_5": 0.5723257820431443
+   },
+   {
+    "deal_id": "d_b06d052c5d",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2025-09-16",
+    "usd": 0.0,
+    "car_-1_1": -0.0544560523830603,
+    "t_-1_1": -1.5828828568262174,
+    "car_0_5": -0.018595968221031805,
+    "t_0_5": -0.382213847796012
+   },
+   {
+    "deal_id": "d_041e563ae4",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "role": "provider",
+    "type": "compute_commitment",
+    "date": "2025-09-16",
+    "usd": 0.0,
+    "car_-1_1": -0.005110827623142511,
+    "t_-1_1": -0.2867642890486847,
+    "car_0_5": -0.023237077317305895,
+    "t_0_5": -0.921935077432833
+   },
+   {
+    "deal_id": "d_c1102dbb88",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-09-15",
+    "usd": 5000000000,
+    "car_-1_1": -0.03504064991708731,
+    "t_-1_1": -1.019897859654717,
+    "car_0_5": -0.015727289887422315,
+    "t_0_5": -0.32368563176369614
+   },
+   {
+    "deal_id": "d_c1102dbb88",
+    "ticker": "INTC",
+    "company": "intel",
+    "role": "recipient",
+    "type": "equity_investment",
+    "date": "2025-09-15",
+    "usd": 5000000000,
+    "car_-1_1": 0.015325351585483874,
+    "t_-1_1": 0.2851521591119059,
+    "car_0_5": 0.1740158313337165,
+    "t_0_5": 2.2894964816808567
+   },
+   {
+    "deal_id": "d_d9ed6456cb",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "compute_commitment",
+    "date": "2025-09-09",
+    "usd": 6300000000.0,
+    "car_-1_1": 0.04440529735039506,
+    "t_-1_1": 1.2865127826036677,
+    "car_0_5": -0.0017537491584818116,
+    "t_0_5": -0.035927897322963954
+   },
+   {
+    "deal_id": "d_73905d7d4d",
+    "ticker": "ASML",
+    "company": "asml",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-09-09",
+    "usd": 0.0,
+    "car_-1_1": 0.008260554414962583,
+    "t_-1_1": 0.23743000255354305,
+    "car_0_5": 0.08155145389675114,
+    "t_0_5": 1.6574602089789
+   },
+   {
+    "deal_id": "d_62c27919a8",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-09-09",
+    "usd": 0.0,
+    "car_-1_1": 0.04440529735039506,
+    "t_-1_1": 1.2865127826036677,
+    "car_0_5": -0.0017537491584818116,
+    "t_0_5": -0.035927897322963954
+   },
+   {
+    "deal_id": "d_e04e7fd373",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "role": "provider",
+    "type": "compute_commitment",
+    "date": "2025-09-07",
+    "usd": 17400000000,
+    "car_-1_1": -0.02645468462915937,
+    "t_-1_1": -1.4799495791422939,
+    "car_0_5": 0.018061055852995715,
+    "t_0_5": 0.7144510334393618
+   },
+   {
+    "deal_id": "d_e04e7fd373",
+    "ticker": "NBIS",
+    "company": "nebius",
+    "role": "recipient",
+    "type": "compute_commitment",
+    "date": "2025-09-07",
+    "usd": 17400000000,
+    "car_-1_1": 0.4418563268290286,
+    "t_-1_1": 4.204935719274109,
+    "car_0_5": 0.32379404464840983,
+    "t_0_5": 2.1788741283014708
+   },
+   {
+    "deal_id": "d_ff00c41f5b",
+    "ticker": "BX",
+    "company": "blackstone",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-09-02",
+    "usd": 0.0,
+    "car_-1_1": -0.02235676253328861,
+    "t_-1_1": -1.385596339026522,
+    "car_0_5": -0.009468767110985633,
+    "t_0_5": -0.26244375692703886
+   },
+   {
+    "deal_id": "d_f7a9e1b579",
+    "ticker": "APLD",
+    "company": "applied digital",
+    "role": "provider",
+    "type": "equity_grant",
+    "date": "2025-08-28",
+    "usd": 0.0,
+    "car_-1_1": -0.0349724699288909,
+    "t_-1_1": -0.2590603946193413,
+    "car_0_5": -0.14431992781250016,
+    "t_0_5": -0.9258308584998961
+   },
+   {
+    "deal_id": "d_9351637a63",
+    "ticker": "9984.T",
+    "company": "softbank",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-08-18",
+    "usd": 2000000000,
+    "car_-1_1": 0.030055995277712133,
+    "t_-1_1": 0.5525464914896406,
+    "car_0_5": -0.0748883506311366,
+    "t_0_5": -0.9735022947650375
+   },
+   {
+    "deal_id": "d_9351637a63",
+    "ticker": "INTC",
+    "company": "intel",
+    "role": "recipient",
+    "type": "equity_investment",
+    "date": "2025-08-18",
+    "usd": 2000000000,
+    "car_-1_1": 0.0880801663271307,
+    "t_-1_1": 1.6725401879627706,
+    "car_0_5": 0.027603749387584364,
+    "t_0_5": 0.37063933992728487
+   },
+   {
+    "deal_id": "d_a2cf719a1a",
+    "ticker": "GOOGL",
+    "company": "google",
+    "role": "provider",
+    "type": "vendor_financing",
+    "date": "2025-08-14",
+    "usd": 1800000000,
+    "car_-1_1": 0.005383144484299627,
+    "t_-1_1": 0.2119381951408307,
+    "car_0_5": 0.01201508608995817,
+    "t_0_5": 0.3344914985448232
+   },
+   {
+    "deal_id": "d_2dba35c4ac",
+    "ticker": "APLD",
+    "company": "applied digital",
+    "role": "recipient",
+    "type": "infrastructure_lease",
+    "date": "2025-07-24",
+    "usd": 10710000000,
+    "car_-1_1": -0.05243127237603672,
+    "t_-1_1": -0.32766756703808214,
+    "car_0_5": 0.1893720886378393,
+    "t_0_5": 0.8368430828753725
+   },
+   {
+    "deal_id": "d_321d6bc1f0",
+    "ticker": "ORCL",
+    "company": "oracle",
+    "role": "recipient",
+    "type": "compute_commitment",
+    "date": "2025-07-22",
+    "usd": 300000000000,
+    "car_-1_1": -0.02390157849458837,
+    "t_-1_1": -0.6509378204890851,
+    "car_0_5": 0.011272656108640937,
+    "t_0_5": 0.21708218418710767
+   },
+   {
+    "deal_id": "d_af2884801e",
+    "ticker": "CORZ",
+    "company": "core scientific",
+    "role": "recipient",
+    "type": "acquisition",
+    "date": "2025-07-07",
+    "usd": 9000000000,
+    "car_-1_1": -0.05692040745163599,
+    "t_-1_1": -1.2560990557788265,
+    "car_0_5": -0.10235734800239775,
+    "t_0_5": -1.0101594055625185
+   },
+   {
+    "deal_id": "d_2b4cacccab",
+    "ticker": "IREN",
+    "company": "iren",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2025-07-03",
+    "usd": 130000000,
+    "car_-1_1": 0.06642978838834851,
+    "t_-1_1": 0.8200527895296191,
+    "car_0_5": 0.04322790949732945,
+    "t_0_5": 0.377335944083001
+   },
+   {
+    "deal_id": "d_2b4cacccab",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2025-07-03",
+    "usd": 130000000,
+    "car_-1_1": 0.007343808100991044,
+    "t_-1_1": 0.23970058032959718,
+    "car_0_5": 0.018166955118878857,
+    "t_0_5": 0.41929039230679377
+   },
+   {
+    "deal_id": "d_9d5816c5ae",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2025-06-08",
+    "usd": 0.0,
+    "car_-1_1": -0.0053773134227982754,
+    "t_-1_1": -0.13871946975964072,
+    "car_0_5": 0.004386010628483119,
+    "t_0_5": 0.08000677255082088
+   },
+   {
+    "deal_id": "d_d20841606d",
+    "ticker": "APLD",
+    "company": "applied digital",
+    "role": "recipient",
+    "type": "infrastructure_lease",
+    "date": "2025-05-28",
+    "usd": 7000000000,
+    "car_-1_1": -0.07414617566798035,
+    "t_-1_1": -0.6064011910181887,
+    "car_0_5": 0.6376112803347919,
+    "t_0_5": 3.01069425793162
+   },
+   {
+    "deal_id": "d_85097facb9",
+    "ticker": "APLD",
+    "company": "applied digital",
+    "role": "provider",
+    "type": "equity_grant",
+    "date": "2025-05-28",
+    "usd": 85700000.0,
+    "car_-1_1": -0.07414617566798035,
+    "t_-1_1": -0.6064011910181887,
+    "car_0_5": 0.6376112803347919,
+    "t_0_5": 3.01069425793162
+   },
+   {
+    "deal_id": "d_1b11114d46",
+    "ticker": "OWL",
+    "company": "blue owl",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-05-21",
+    "usd": 0.0,
+    "car_-1_1": -0.04282268836220818,
+    "t_-1_1": -1.188367448268292,
+    "car_0_5": -0.006200038663864255,
+    "t_0_5": -0.14900534530722387
+   },
+   {
+    "deal_id": "d_c96fe4ecad",
+    "ticker": "9984.T",
+    "company": "softbank",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-03-31",
+    "usd": 0.0,
+    "car_-1_1": -0.05079337521263796,
+    "t_-1_1": -0.9236361433822752,
+    "car_0_5": -0.2351903687634414,
+    "t_0_5": -3.024115553666494
+   },
+   {
+    "deal_id": "d_022206862b",
+    "ticker": "CSCO",
+    "company": "cisco",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-03-03",
+    "usd": 0.0,
+    "car_-1_1": -0.0071264370798955635,
+    "t_-1_1": -0.38024727021079285,
+    "car_0_5": -0.005670286255120262,
+    "t_0_5": -0.21393588408197867
+   },
+   {
+    "deal_id": "d_f9baef99ef",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-02-19",
+    "usd": 0.0,
+    "car_-1_1": 0.013167490879177667,
+    "t_-1_1": 0.39884456402603596,
+    "car_0_5": 0.043316884432554215,
+    "t_0_5": 0.7575254641212896
+   },
+   {
+    "deal_id": "d_013671afdc",
+    "ticker": "SMCI",
+    "company": "supermicro",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-02-19",
+    "usd": 0.0,
+    "car_-1_1": 0.08412054133816574,
+    "t_-1_1": 0.9398210651018521,
+    "car_0_5": 0.07866906974161672,
+    "t_0_5": 0.5074421091995803
+   },
+   {
+    "deal_id": "d_57fc7afd65",
+    "ticker": "GOOGL",
+    "company": "google",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-01-22",
+    "usd": 1000000000.0,
+    "car_-1_1": -0.014235777419172594,
+    "t_-1_1": -0.7006384087495415,
+    "car_0_5": -0.009443289224121408,
+    "t_0_5": -0.26833382186050736
+   },
+   {
+    "deal_id": "d_05479b8115",
+    "ticker": "AMD",
+    "company": "amd",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2024-12-23",
+    "usd": 0.0,
+    "car_-1_1": 0.012420622062506211,
+    "t_-1_1": 0.3268290957310838,
+    "car_0_5": 0.05387492156251662,
+    "t_0_5": 1.2277067616285202
+   },
+   {
+    "deal_id": "d_02beacd3b3",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2024-12-23",
+    "usd": 0.0,
+    "car_-1_1": -0.007577380459694517,
+    "t_-1_1": -0.19995518821366148,
+    "car_0_5": 0.02108244779827988,
+    "t_0_5": 0.4817982840078294
+   },
+   {
+    "deal_id": "d_8b2c6a5aa7",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2024-12-12",
+    "usd": 0.0,
+    "car_-1_1": -0.05695021588566372,
+    "t_-1_1": -1.5200577184221515,
+    "car_0_5": -0.014901586945758223,
+    "t_0_5": -0.28124332742138913
+   },
+   {
+    "deal_id": "d_6417e00a11",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2024-12-02",
+    "usd": 0.0,
+    "car_-1_1": -0.02327861547999261,
+    "t_-1_1": -0.7768266816889263,
+    "car_0_5": -0.06959797680864668,
+    "t_0_5": -1.340920328825126
+   },
+   {
+    "deal_id": "d_57eb79b914",
+    "ticker": "MRVL",
+    "company": "marvell",
+    "role": "provider",
+    "type": "equity_grant",
+    "date": "2024-12-02",
+    "usd": 0.0,
+    "car_-1_1": 0.006757346828116337,
+    "t_-1_1": 0.2144894090949372,
+    "car_0_5": 0.1199962689985451,
+    "t_0_5": 2.199058375572304
+   },
+   {
+    "deal_id": "d_57eb79b914",
+    "ticker": "AMZN",
+    "company": "amazon",
+    "role": "recipient",
+    "type": "equity_grant",
+    "date": "2024-12-02",
+    "usd": 0.0,
+    "car_-1_1": 0.01013216002234392,
+    "t_-1_1": 0.5773442399915781,
+    "car_0_5": 0.055126778620921905,
+    "t_0_5": 1.8135719273141924
+   },
+   {
+    "deal_id": "d_344d0a10b1",
+    "ticker": "AMZN",
+    "company": "amazon",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2024-12-02",
+    "usd": 0.0,
+    "car_-1_1": 0.01013216002234392,
+    "t_-1_1": 0.5773442399915781,
+    "car_0_5": 0.055126778620921905,
+    "t_0_5": 1.8135719273141924
+   },
+   {
+    "deal_id": "d_344d0a10b1",
+    "ticker": "MRVL",
+    "company": "marvell",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2024-12-02",
+    "usd": 0.0,
+    "car_-1_1": 0.006757346828116337,
+    "t_-1_1": 0.2144894090949372,
+    "car_0_5": 0.1199962689985451,
+    "t_0_5": 2.199058375572304
+   },
+   {
+    "deal_id": "d_69d9917acf",
+    "ticker": "AMZN",
+    "company": "amazon",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2024-11-22",
+    "usd": 4000000000,
+    "car_-1_1": -0.014573039847238161,
+    "t_-1_1": -0.685089910708735,
+    "car_0_5": 0.03589414138953302,
+    "t_0_5": 1.461341171639123
+   },
+   {
+    "deal_id": "d_5681bfad01",
+    "ticker": "CORZ",
+    "company": "core scientific",
+    "role": "recipient",
+    "type": "infrastructure_lease",
+    "date": "2024-11-18",
+    "usd": 0.0,
+    "car_-1_1": 0.05934527208792022,
+    "t_-1_1": 0.5845613112188915,
+    "car_0_5": 0.05993493402782851,
+    "t_0_5": 0.4174543365888418
+   },
+   {
+    "deal_id": "d_a0d3090cac",
+    "ticker": "CORZ",
+    "company": "core scientific",
+    "role": "recipient",
+    "type": "vendor_financing",
+    "date": "2024-10-22",
+    "usd": 180000000.0,
+    "car_-1_1": 0.052382843693565016,
+    "t_-1_1": 0.4999467626268695,
+    "car_0_5": 0.04742547231237017,
+    "t_0_5": 0.32005996707725143
+   },
+   {
+    "deal_id": "d_326e3f58bb",
+    "ticker": "CORZ",
+    "company": "core scientific",
+    "role": "recipient",
+    "type": "infrastructure_lease",
+    "date": "2024-10-22",
+    "usd": 2000000000.0,
+    "car_-1_1": 0.052382843693565016,
+    "t_-1_1": 0.4999467626268695,
+    "car_0_5": 0.04742547231237017,
+    "t_0_5": 0.32005996707725143
+   },
+   {
+    "deal_id": "d_e7ef1ca8e1",
+    "ticker": "OWL",
+    "company": "blue owl",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2024-10-15",
+    "usd": 3400000000.0,
+    "car_-1_1": 0.04363509006020959,
+    "t_-1_1": 1.4574093579743004,
+    "car_0_5": 0.06354113871481337,
+    "t_0_5": 1.50067163162193
+   },
+   {
+    "deal_id": "d_c6c3fd0545",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "role": "provider",
+    "type": "infrastructure_lease",
+    "date": "2024-09-20",
+    "usd": 0.0,
+    "car_-1_1": -0.015222026197613994,
+    "t_-1_1": -1.0092059872849564,
+    "car_0_5": -0.0321610098867702,
+    "t_0_5": -1.5077246424694728
+   },
+   {
+    "deal_id": "d_c6c3fd0545",
+    "ticker": "CEG",
+    "company": "constellation energy",
+    "role": "recipient",
+    "type": "infrastructure_lease",
+    "date": "2024-09-20",
+    "usd": 0.0,
+    "car_-1_1": 0.2375337634724647,
+    "t_-1_1": 5.452572324284749,
+    "car_0_5": 0.2134470289723102,
+    "t_0_5": 3.464584845720997
+   },
+   {
+    "deal_id": "d_c22a73b9b7",
+    "ticker": "IREN",
+    "company": "iren",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2024-09-16",
+    "usd": 43900000,
+    "car_-1_1": 0.07915685540824528,
+    "t_-1_1": 0.6333220222291103,
+    "car_0_5": -0.0018138325098362232,
+    "t_0_5": -0.010261674637409835
+   },
+   {
+    "deal_id": "d_c22a73b9b7",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2024-09-16",
+    "usd": 43900000,
+    "car_-1_1": -0.03788164498924014,
+    "t_-1_1": -1.029088507996807,
+    "car_0_5": -0.07511855386833177,
+    "t_0_5": -1.4429660707689917
+   },
+   {
+    "deal_id": "d_e08144d58e",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2024-09-05",
+    "usd": 160000000,
+    "car_-1_1": 0.005492120358309278,
+    "t_-1_1": 0.1521044308899507,
+    "car_0_5": 0.04361283327971538,
+    "t_0_5": 0.8540850555048815
+   },
+   {
+    "deal_id": "d_e08144d58e",
+    "ticker": "APLD",
+    "company": "applied digital",
+    "role": "recipient",
+    "type": "equity_investment",
+    "date": "2024-09-05",
+    "usd": 160000000,
+    "car_-1_1": 0.5872465372108274,
+    "t_-1_1": 5.717916804164048,
+    "car_0_5": 0.8173333221724994,
+    "t_0_5": 5.627319516201828
+   },
+   {
+    "deal_id": "d_12dc249126",
+    "ticker": "SMCI",
+    "company": "supermicro",
+    "role": "recipient",
+    "type": "infrastructure_lease",
+    "date": "2024-06-14",
+    "usd": 0.0,
+    "car_-1_1": 0.058062766388626307,
+    "t_-1_1": 0.6360106142000252,
+    "car_0_5": -0.02219221124134063,
+    "t_0_5": -0.21052217537529525
+   },
+   {
+    "deal_id": "d_e7098f714d",
+    "ticker": "BX",
+    "company": "blackstone",
+    "role": "provider",
+    "type": "debt_financing",
+    "date": "2024-05-16",
+    "usd": 7600000000.0,
+    "car_-1_1": -0.016642371167518377,
+    "t_-1_1": -0.5862823173266735,
+    "car_0_5": -0.0699606975986383,
+    "t_0_5": -1.7427324807501408
+   },
+   {
+    "deal_id": "d_be02a392fc",
+    "ticker": "AMZN",
+    "company": "amazon",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2024-03-27",
+    "usd": 2750000000.0,
+    "car_-1_1": 0.004054513559206762,
+    "t_-1_1": 0.1661205631444761,
+    "car_0_5": 0.023320350165193442,
+    "t_0_5": 0.8274663401874148
+   },
+   {
+    "deal_id": "d_27e6d9e2d1",
+    "ticker": "IREN",
+    "company": "iren",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2024-02-14",
+    "usd": 22000000,
+    "car_-1_1": 0.13772932480901856,
+    "t_-1_1": 1.179525586652837,
+    "car_0_5": -0.01857420830906066,
+    "t_0_5": -0.13775960576524438
+   },
+   {
+    "deal_id": "d_27e6d9e2d1",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2024-02-14",
+    "usd": 22000000,
+    "car_-1_1": 0.0055774865361525455,
+    "t_-1_1": 0.15761939347925985,
+    "car_0_5": -0.027765117106341934,
+    "t_0_5": -0.6795184651173491
+   },
+   {
+    "deal_id": "d_85d25b91ee",
+    "ticker": "BX",
+    "company": "blackstone",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2023-12-07",
+    "usd": 700000000,
+    "car_-1_1": -0.037492410595694525,
+    "t_-1_1": -1.3117394102780937,
+    "car_0_5": 0.08618436600435248,
+    "t_0_5": 2.132149709985275
+   },
+   {
+    "deal_id": "d_85d25b91ee",
+    "ticker": "DLR",
+    "company": "digital realty",
+    "role": "recipient",
+    "type": "equity_investment",
+    "date": "2023-12-07",
+    "usd": 700000000,
+    "car_-1_1": -0.03900281203201955,
+    "t_-1_1": -1.2553279796853754,
+    "car_0_5": -0.05066468606242562,
+    "t_0_5": -1.1530593105703484
+   },
+   {
+    "deal_id": "d_0b0c552bfa",
+    "ticker": "AMZN",
+    "company": "amazon",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2023-09-25",
+    "usd": 1250000000.0,
+    "car_-1_1": -0.009437012817251627,
+    "t_-1_1": -0.3301763623553346,
+    "car_0_5": -0.0027230202987950404,
+    "t_0_5": -0.06736701657447955
+   },
+   {
+    "deal_id": "d_c571aef5d4",
+    "ticker": "TSM",
+    "company": "tsmc",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2023-09-12",
+    "usd": 100000000,
+    "car_-1_1": 0.012555532214917956,
+    "t_-1_1": 0.40076967661412616,
+    "car_0_5": 0.0065704933011013975,
+    "t_0_5": 0.1483005311385971
+   },
+   {
+    "deal_id": "d_6a6e00a5bf",
+    "ticker": "TSM",
+    "company": "tsmc",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2023-09-12",
+    "usd": 432800000,
+    "car_-1_1": 0.012555532214917956,
+    "t_-1_1": 0.40076967661412616,
+    "car_0_5": 0.0065704933011013975,
+    "t_0_5": 0.1483005311385971
+   },
+   {
+    "deal_id": "d_6a6e00a5bf",
+    "ticker": "INTC",
+    "company": "intel",
+    "role": "recipient",
+    "type": "equity_investment",
+    "date": "2023-09-12",
+    "usd": 432800000,
+    "car_-1_1": 0.012792670642292326,
+    "t_-1_1": 0.3815774066988832,
+    "car_0_5": -0.04101224424447544,
+    "t_0_5": -0.8650076944010319
+   },
+   {
+    "deal_id": "d_c23905c632",
+    "ticker": "DELL",
+    "company": "dell",
+    "role": "provider",
+    "type": "vendor_financing",
+    "date": "2023-08-30",
+    "usd": 0.0,
+    "car_-1_1": -0.04507159572597917,
+    "t_-1_1": -1.589216999263652,
+    "car_0_5": 0.24023796207797105,
+    "t_0_5": 7.335885336766769
+   },
+   {
+    "deal_id": "d_e93dc8d678",
+    "ticker": "IREN",
+    "company": "iren",
+    "role": "provider",
+    "type": "hardware_commitment",
+    "date": "2023-08-29",
+    "usd": 10000000,
+    "car_-1_1": 0.19249602701524454,
+    "t_-1_1": 1.3651675324769854,
+    "car_0_5": 0.02171217918317546,
+    "t_0_5": 0.133351598716089
+   },
+   {
+    "deal_id": "d_e93dc8d678",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "recipient",
+    "type": "hardware_commitment",
+    "date": "2023-08-29",
+    "usd": 10000000,
+    "car_-1_1": -0.00452748011307939,
+    "t_-1_1": -0.1129755013113713,
+    "car_0_5": -0.031193050108534508,
+    "t_0_5": -0.6740873859176221
+   },
+   {
+    "deal_id": "d_41c251eb67",
+    "ticker": "CG",
+    "company": "carlyle",
+    "role": "provider",
+    "type": "debt_financing",
+    "date": "2023-08-03",
+    "usd": 0.0,
+    "car_-1_1": -0.059698661183044274,
+    "t_-1_1": -1.8095017649489706,
+    "car_0_5": -0.004472022363614532,
+    "t_0_5": -0.09584807351652055
+   },
+   {
+    "deal_id": "d_2c321cac1a",
+    "ticker": "BX",
+    "company": "blackstone",
+    "role": "provider",
+    "type": "debt_financing",
+    "date": "2023-08-03",
+    "usd": 2300000000,
+    "car_-1_1": 0.008435196620950366,
+    "t_-1_1": 0.2521006611281128,
+    "car_0_5": -0.0002013145454309057,
+    "t_0_5": -0.004254405988347865
+   },
+   {
+    "deal_id": "d_026127ad27",
+    "ticker": "CEG",
+    "company": "constellation energy",
+    "role": "provider",
+    "type": "acquisition",
+    "date": "2023-05-31",
+    "usd": 1750000000.0,
+    "car_-1_1": 0.05441294584599363,
+    "t_-1_1": 1.8204536173782546,
+    "car_0_5": 0.07408573825222206,
+    "t_0_5": 1.431038655164277
+   },
+   {
+    "deal_id": "d_026127ad27",
+    "ticker": "NRG",
+    "company": "nrg energy",
+    "role": "recipient",
+    "type": "acquisition",
+    "date": "2023-05-31",
+    "usd": 1750000000.0,
+    "car_-1_1": -0.05095715724859812,
+    "t_-1_1": -1.8149637495267261,
+    "car_0_5": 0.010247714518464852,
+    "t_0_5": 0.21073135234837378
+   },
+   {
+    "deal_id": "d_78906f30f7",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "role": "provider",
+    "type": "compute_commitment",
+    "date": "2023-02-01",
+    "usd": 1200000000.0,
+    "car_-1_1": 0.015087765197015053,
+    "t_-1_1": 0.86751976289282,
+    "car_0_5": 0.04169095822090113,
+    "t_0_5": 1.6950454188495407
+   },
+   {
+    "deal_id": "d_4da6eb386e",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2023-01-23",
+    "usd": 0.0,
+    "car_-1_1": -0.0038812115647487975,
+    "t_-1_1": -0.2243520572864152,
+    "car_0_5": -0.015408878482047217,
+    "t_0_5": -0.6298233708455612
+   },
+   {
+    "deal_id": "d_9bec7587ac",
+    "ticker": "9984.T",
+    "company": "softbank",
+    "role": "provider",
+    "type": "acquisition",
+    "date": "2022-03-28",
+    "usd": 930000000,
+    "car_-1_1": -0.00451470624401773,
+    "t_-1_1": -0.1022122911779505,
+    "car_0_5": 0.07718826473494357,
+    "t_0_5": 1.2356910632378677
+   },
+   {
+    "deal_id": "d_7e251f11b4",
+    "ticker": "DELL",
+    "company": "dell",
+    "role": "provider",
+    "type": "vendor_financing",
+    "date": "2021-02-25",
+    "usd": 0.0,
+    "car_-1_1": 0.023133521876400075,
+    "t_-1_1": 0.554677810001268,
+    "car_0_5": 0.06257526770656319,
+    "t_0_5": 1.0609300613502863
+   },
+   {
+    "deal_id": "d_55c5b5c564",
+    "ticker": "DELL",
+    "company": "dell",
+    "role": "provider",
+    "type": "debt_financing",
+    "date": "2021-02-25",
+    "usd": 0.0,
+    "car_-1_1": 0.023133521876400075,
+    "t_-1_1": 0.554677810001268,
+    "car_0_5": 0.06257526770656319,
+    "t_0_5": 1.0609300613502863
+   },
+   {
+    "deal_id": "d_41296b1300",
+    "ticker": "000660.KS",
+    "company": "sk hynix",
+    "role": "provider",
+    "type": "acquisition",
+    "date": "2020-10-19",
+    "usd": 1900000000.0,
+    "car_-1_1": -0.019311612118233172,
+    "t_-1_1": -0.44307202007317115,
+    "car_0_5": -0.022350745784624423,
+    "t_0_5": -0.3626041886202542
+   },
+   {
+    "deal_id": "d_41296b1300",
+    "ticker": "INTC",
+    "company": "intel",
+    "role": "recipient",
+    "type": "acquisition",
+    "date": "2020-10-19",
+    "usd": 1900000000.0,
+    "car_-1_1": 0.022399516785000084,
+    "t_-1_1": 0.6508513023030508,
+    "car_0_5": -0.0947940186181875,
+    "t_0_5": -1.9476417048804662
+   },
+   {
+    "deal_id": "d_eb19373705",
+    "ticker": "MSFT",
+    "company": "microsoft",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2019-07-22",
+    "usd": 1000000000.0,
+    "car_-1_1": 0.010664425120435896,
+    "t_-1_1": 0.8031305673040576,
+    "car_0_5": 0.006483221250361321,
+    "t_0_5": 0.3452427373414226
+   }
+  ]
+ }
+}

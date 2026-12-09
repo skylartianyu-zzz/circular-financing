@@ -1,16 +1,18 @@
 {
   "_comment": "Valuations for private companies or non-US-listed companies (USD). Update as new funding rounds occur.",
   "_format": "{ valuation_usd: number, as_of: 'YYYY-MM', source: string }",
-
   "openai": {
     "valuation_usd": 300000000000,
     "as_of": "2025-01",
     "source": "SoftBank-led funding round, Jan 2025"
   },
   "anthropic": {
-    "valuation_usd": 61500000000,
-    "as_of": "2025-03",
-    "source": "Series E / Google + Amazon follow-on, 2025"
+    "valuation_usd": 965000000000.0,
+    "as_of": "2026-04-20",
+    "source": "Anthropic Series H ($65B) post-money valuation",
+    "source_url": "https://www.anthropic.com/news/anthropic-amazon-compute",
+    "method": "extracted",
+    "evidence": "reported"
   },
   "xai": {
     "valuation_usd": 50000000000,
@@ -23,14 +25,18 @@
     "source": "Series B funding round, Jun 2024"
   },
   "lambda labs": {
-    "valuation_usd": 2500000000,
-    "as_of": "2025-01",
-    "source": "$1.5B Series E close, implied valuation"
+    "valuation_usd": 2500000000.0,
+    "as_of": "2025-02-19",
+    "source": "Supermicro investment in Lambda $480M Series D",
+    "source_url": "https://lambda.com/blog/lambda-raises-480m-to-expand-ai-cloud-platform",
+    "method": "extracted"
   },
   "crusoe": {
-    "valuation_usd": 2800000000,
-    "as_of": "2024-09",
-    "source": "Blue Owl $3.4B DC financing deal context, 2024"
+    "valuation_usd": 30900000000,
+    "as_of": "2026-09-17",
+    "source": "NVIDIA participation in Crusoe $3.9B Series F",
+    "source_url": "https://www.crusoe.ai/resources/newsroom/crusoe-announces-series-f-funding",
+    "method": "extracted"
   },
   "nscale": {
     "valuation_usd": 1500000000,
@@ -59,5 +65,13 @@
     "as_of": "2025-01",
     "note": "Listed on KRX (005930.KS) — prefer Yahoo Finance live data; this is fallback",
     "source": "Approximate market cap, Jan 2025"
+  },
+  "cerebras": {
+    "valuation_usd": 23000000000.0,
+    "as_of": "2026-02",
+    "source": "Cerebras $1bn raise at $23bn valuation",
+    "source_url": "https://www.datacenterdynamics.com/en/news/cerebras-systems-raises-1bn-at-23bn-valuation/",
+    "method": "extracted",
+    "evidence": "secondary"
   }
 }

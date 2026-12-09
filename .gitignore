@@ -26,3 +26,4 @@ ref pics/
 .DS_Store
 Thumbs.db
 *.zip
+.run_logs/
