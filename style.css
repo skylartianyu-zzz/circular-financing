@@ -1014,3 +1014,15 @@ html.mobile #m-fab-actions .group-toggle {
 #selection-bar button:hover { border-color: rgba(190, 205, 245, 0.7); }
 html.mobile #selection-bar { top: auto; bottom: 86px; }
 .node-label-wrap.faded > * { opacity: 0.18; }
+
+/* Mobile: deal ledger entrance, same look as the desktop top-bar button */
+#m-ledger-tab { display: none; }
+html.mobile #m-ledger-tab {
+  display: inline-flex; align-items: center; gap: 6px; position: absolute; top: 12px; right: 14px;
+  font: 500 12px 'Inter', system-ui, sans-serif; letter-spacing: 0; text-shadow: none;
+  color: #e6e9f2; text-decoration: none; background: rgba(14, 16, 30, 0.85);
+  border: 1px solid rgba(231, 102, 36, 0.6); border-radius: 16px; padding: 6px 12px;
+}
+html.mobile #m-ledger-tab:active { border-color: rgba(231, 102, 36, 1); background: rgba(40, 46, 80, 0.85); }
+.role-list.role-list-static { flex-wrap: wrap; justify-content: center; gap: 2px 12px; margin: 4px 0 10px; }
+.role-list-static .role-chip { white-space: nowrap; padding: 2px 0; font-size: inherit; }

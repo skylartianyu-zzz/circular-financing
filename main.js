@@ -697,6 +697,7 @@ function buildMobileScaleRow() {
     const ball = document.createElement('div');
     ball.className = 'm-scale-ball';
     ball.style.cssText = `width:${diam}px;height:${diam}px;background:${hex};opacity:0.80`;
+    ball.dataset.r = r;   // world radius: resized every frame to match the scene's zoom
 
     const name = document.createElement('div');
     name.className = 'm-scale-name';
@@ -711,6 +712,18 @@ function buildMobileScaleRow() {
   });
 
   document.getElementById('m-scene-controls')?.append(row);
+}
+
+// Mobile scale balls: same on-screen size a scene sphere of that radius would have
+// at the orbit target, so they shrink and grow with pinch-zoom
+function sizeMobileScaleBalls() {
+  if (!scaleVisible || !document.documentElement.classList.contains('mobile')) return;
+  const d = camera.position.distanceTo(controls.target);
+  const pxPerUnit = renderer.domElement.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * d);
+  document.querySelectorAll('#m-scale-row .m-scale-ball').forEach(b => {
+    const diam = Math.max(3, Math.min(160, 2 * (+b.dataset.r) * pxPerUnit));
+    b.style.width = b.style.height = `${diam.toFixed(1)}px`;
+  });
 }
 
 function updateScalePositions() {
@@ -1432,6 +1445,7 @@ function animate() {
 
   // Scale reference spheres: keep pinned above HIDE SCALE button
   updateScalePositions();
+  sizeMobileScaleBalls();
   scaleMeshes.forEach(s => {
     if (s.iconSprite) {
       const r      = s.mesh.geometry.parameters.radius;
