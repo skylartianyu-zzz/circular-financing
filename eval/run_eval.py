@@ -2,6 +2,7 @@
 
   python -m eval.run_eval                 # run extraction on gold docs, score, write results
   python -m eval.run_eval --score-only    # re-score saved predictions (no API calls)
+  python -m eval.run_eval --from-pipeline # score the published extractions (no API calls)
   python -m eval.run_eval --budget 6
 
 Gold format (eval/gold.jsonl), one document per line:
@@ -127,9 +128,21 @@ def main(argv=None):
     ap.add_argument("--score-only", action="store_true")
     ap.add_argument("--budget", type=float, default=6.0)
     ap.add_argument("--all", action="store_true", help="include draft (unreviewed) gold labels")
+    ap.add_argument("--from-pipeline", action="store_true",
+                    help="score the production extractions already in data/ledger (no API calls)")
     args = ap.parse_args(argv)
     gold = load(GOLD)
-    if not args.score_only:
+    if args.from_pipeline:
+        from pipeline.config import EXTRACT_OUT
+        from pipeline.extract import load_jsonl
+        by_doc = {}
+        for r in load_jsonl(EXTRACT_OUT):
+            by_doc.setdefault(r["doc_id"], [])
+            if r.get("rel_id"):
+                by_doc[r["doc_id"]].append(r)
+        PRED.write_text("".join(json.dumps({"doc_id": g["doc_id"], "relationships": by_doc.get(g["doc_id"], [])}) + "\n"
+                                for g in gold))
+    elif not args.score_only:
         predict(gold, Budget(args.budget))
     preds = {x["doc_id"]: x["relationships"] for x in load(PRED)}
     res = score(gold, preds, only_reviewed=not args.all)

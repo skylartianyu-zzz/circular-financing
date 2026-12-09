@@ -149,7 +149,15 @@ XBRL_CONCEPTS = {
     "revenue": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"],
     "purchase_obligations": ["UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount",
                              "PurchaseObligation"],
+    # on-balance-sheet borrowing, to set off-balance-sheet commitments against
+    "debt": ["LongTermDebt", "LongTermDebtNoncurrent",
+             "LongTermDebtAndCapitalLeaseObligations"],
+    "operating_lease_liabilities": ["OperatingLeaseLiability"],
+    "finance_lease_liabilities": ["FinanceLeaseLiability"],
 }
+# Stock concepts where filers switch tags over time: use the tag with the most
+# recent period instead of the first one found.
+LATEST_TAG = {"debt"}
 
 
 def _quarterly(units: list[dict]) -> list[dict]:
@@ -179,6 +187,11 @@ def fetch_fundamentals() -> dict:
         gaap = {**facts.get("us-gaap", {}), **facts.get("ifrs-full", {})}
         series = {}
         for name, candidates in XBRL_CONCEPTS.items():
+            if name in LATEST_TAG:
+                # latest period wins; on a tie, the earlier (more complete) tag
+                have = [(max(u["end"] for u in gaap[c]["units"]["USD"]), -i, c)
+                        for i, c in enumerate(candidates) if gaap.get(c, {}).get("units", {}).get("USD")]
+                candidates = [max(have)[2]] if have else []
             for concept in candidates:
                 units = gaap.get(concept, {}).get("units", {}).get("USD")
                 if units:

@@ -4,7 +4,15 @@ An audited, source-linked ledger of the money flowing between AI companies (equi
 
 **Live:** https://circular-financing.onrender.com · **Ledger & analysis:** [`/ledger.html`](https://circular-financing.onrender.com/ledger.html)
 
-Coverage: July 2024 to present, backfilled to 2023 for context. 47 companies across labs, hyperscalers, neoclouds, chips, data-center infrastructure and investors.
+Coverage: July 2024 to present, backfilled to 2023 for context. 46 companies across labs, hyperscalers, neoclouds, chips, data-center infrastructure and investors.
+
+**First full run (2026-12-09):**
+- 2,416 source documents: SEC filings, company newsrooms, and web-discovered primary sources.
+- 2,220 extracted relationships. Every quote was matched to its source text.
+- 852 deals (248 financing) and $1.73T of disclosed financing.
+- 40 capital loops (e.g. Amazon → OpenAI → Amazon: $50B equity out, $138B compute commitments back).
+- Off-balance-sheet commitments for 13 companies. For example, Meta discloses $424B of leases not yet started plus venture exposure, against $107B of debt and lease liabilities.
+- Total LLM cost: $36.55.
 
 ## What it does
 
@@ -26,7 +34,17 @@ Coverage: July 2024 to present, backfilled to 2023 for context. 47 companies acr
    - Customer concentration (HHI) against reported remaining performance obligations (XBRL).
    - Quarterly deal volume.
    - An event study of announcement-day abnormal returns (market model against QQQ; CAR over [-1,+1] and [0,+5]).
-6. **Visualises it.**
+6. **Traces shadow borrowing** (`pipeline/shadow.py`).
+   - A second extraction pass reads filing sections on:
+     - unconsolidated VIEs and data-center ventures;
+     - residual value guarantees;
+     - leases signed but not yet commenced;
+     - credit support;
+     - GPU-backed loans.
+   - These are set against reported debt and lease liabilities (XBRL).
+   - Every fact carries an evidence level (reported / secondary / inferred / unverified) that code assigns from the publisher; a model never assigns it, and levels are never raised automatically.
+   - The pilot is Meta's Louisiana venture (Hyperion), in `data/shadow/`. Leads that need registry or rating-agency lookups are listed in `data/shadow/MANUAL_LOOKUPS.md`.
+7. **Visualises it.**
    - A 3D force graph. Financing edges are thick orange, scaled by log-$; operating relationships (customer, partnership) are thin blue.
    - A filterable ledger in which every row links to its source.
 
@@ -43,6 +61,8 @@ sources ─► corpus ─► screen (Haiku) ─► extract (Opus, JSON schema) �
 - type accuracy and amount accuracy (within 2%) on matched pairs.
 
 Predictions are scored after the production verifier, so the numbers describe what actually gets published. The latest results appear on the ledger page under *Methodology*.
+
+Labels are drafted from pipeline output and must each be checked by a person, using `eval/review.html` (served with the site). Only documents marked *reviewed* count toward the score, so the eval is never the model grading itself. `python -m eval.run_eval --from-pipeline` scores the published extractions without API calls.
 
 ## Cost control
 
@@ -97,7 +117,8 @@ It needs the repo secrets `ANTHROPIC_API_KEY` and `SEC_USER_AGENT`. New deals of
 ```
 pipeline/      config, sources/ (sec, newsroom, discover), corpus, passages,
                schema, extract, verify, build, analytics, run
-eval/          gold set, sampler, scorer
+eval/          gold set, sampler, scorer, review.html (labelling UI)
+pipeline/shadow.py  off-balance-sheet extraction and leverage summary
 data/          graph.json, analytics.json, ledger/ (relationships, deals, overrides, costs)
 index.html     3D graph       ledger.html   tables, charts, methodology
 server.py      Flask static + live market caps

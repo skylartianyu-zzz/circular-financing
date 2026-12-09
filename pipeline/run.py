@@ -17,7 +17,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from .config import (BACKFILL_START, EXTRACT_MODEL, PRICING, SCREEN_MODEL, STATUS_OUT)
 from .corpus import Corpus
-from .config import CORPUS_DIR
+from .config import CORPUS_DIR, COST_LOG
 from .llm import Budget, estimate_tokens
 
 ALL_STAGES = ["sources", "fundamentals", "discover", "screen", "extract", "build", "analytics"]
@@ -144,6 +144,8 @@ def main(argv=None):
         "last_run": now,
         "last_mode": args.mode,
         "last_budget": budget.summary(),
+        "total_llm_usd": round(sum(json.loads(l)["usd"] for l in COST_LOG.read_text().splitlines() if l.strip()), 2)
+                         if COST_LOG.exists() else 0.0,
         "corpus_documents": len(corpus.index),
         "corpus_by_source": _count(corpus, "source"),
         "last_report": report,
