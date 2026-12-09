@@ -52,6 +52,11 @@ def sample(n: int):
             rng.shuffle(items)
             k = max(1, round(quota * len(items) / total)) if items else 0
             picked += items[:k]
+    # rounding per stratum can leave the sample short: top up at random
+    ids = {m["doc_id"] for m, _ in picked}
+    rest = [it for items in strata.values() for it in items if it[0]["doc_id"] not in ids]
+    rng.shuffle(rest)
+    picked += rest[:max(0, n - len(picked))]
     rng.shuffle(picked)
     rows = [{
         "doc_id": m["doc_id"], "url": m["url"], "title": m.get("title"), "published": m.get("published"),

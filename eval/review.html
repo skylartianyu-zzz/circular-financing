@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold-set review</title>
+<style>
+  :root { --bg:#0b0c16; --panel:#14162a; --line:#2a2d48; --ink:#e8e9f3; --muted:#9a9cb8; --fin:#e76624; --rel:#338ced; --ok:#0aac23; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.5 Inter, system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  header { position:sticky; top:0; z-index:2; display:flex; gap:12px; align-items:center; padding:10px 16px; background:#0b0c16ee; border-bottom:1px solid var(--line); }
+  header h1 { font-size:15px; margin:0 12px 0 0; }
+  button, select, input { font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:4px 8px; }
+  button:hover { border-color:var(--muted); cursor:pointer; }
+  button.primary { border-color:var(--ok); }
+  .muted { color:var(--muted); }
+  main { display:grid; grid-template-columns: 1fr 520px; gap:16px; padding:16px; height:calc(100vh - 52px); }
+  .text { overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; white-space:pre-wrap; font:13px/1.55 "JetBrains Mono", ui-monospace, monospace; }
+  .text mark { background:#e7662455; color:inherit; }
+  .side { overflow:auto; }
+  .meta { margin-bottom:12px; }
+  .meta a { color:var(--rel); }
+  .row { border:1px solid var(--line); border-radius:8px; padding:10px; margin-bottom:10px; background:var(--panel); }
+  .row .grid { display:grid; grid-template-columns: 1fr 1fr; gap:6px; }
+  .row label { font-size:12px; color:var(--muted); display:block; }
+  .row select, .row input { width:100%; }
+  .row .q { margin-top:6px; font-size:12px; color:var(--muted); }
+  .status { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+  .status.reviewed { border-color:var(--ok); color:var(--ok); }
+  textarea { width:100%; min-height:48px; font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:6px; }
+  .help { font-size:12px; color:var(--muted); margin:8px 0 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Gold-set review</h1>
+  <button id="prev">← Prev</button>
+  <span id="pos" class="muted"></span>
+  <button id="next">Next →</button>
+  <select id="jump"></select>
+  <span id="progress" class="muted"></span>
+  <span style="flex:1"></span>
+  <button id="save" class="primary">Download gold.jsonl</button>
+</header>
+<main>
+  <div class="text" id="text"></div>
+  <div class="side">
+    <div class="meta" id="meta"></div>
+    <div class="help">
+      List every relationship <b>this document states</b> between two tracked companies, including ones the
+      drafts missed. Direction: <i>from</i> = who pays, invests, lends or commits spend; <i>to</i> = who receives.
+      Amount only if the text states it (USD). A document with no relationships is a valid answer.
+      Changes are kept in this browser until you download.
+    </div>
+    <div id="rows"></div>
+    <button id="add">+ Add relationship</button>
+    <p><label class="muted">Notes</label><textarea id="notes"></textarea></p>
+    <p><button id="mark" class="primary">Mark reviewed &amp; next</button></p>
+  </div>
+</main>
+<script type="module">
+const TYPES = ["equity_investment","debt_financing","vendor_financing","equity_grant","compute_commitment",
+  "hardware_commitment","infrastructure_lease","acquisition","customer","partnership"];
+const KEY = "gold-review-v1";
+const src = await (await fetch("gold.jsonl")).text();
+let docs = src.split("\n").filter(Boolean).map(l => JSON.parse(l));
+const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+docs = docs.map(d => saved[d.doc_id] ? { ...d, ...saved[d.doc_id] } : d);
+const companies = await (await fetch("../data/graph.json")).json().then(g => g.nodes.map(n => n.id).sort());
+let i = 0;
+
+const $ = id => document.getElementById(id);
+const persist = () => {
+  const s = {};
+  docs.forEach(d => s[d.doc_id] = { relationships: d.relationships, label_status: d.label_status, notes: d.notes });
+  localStorage.setItem(KEY, JSON.stringify(s));
+  $("progress").textContent = `${docs.filter(d => d.label_status === "reviewed").length}/${docs.length} reviewed`;
+};
+const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;" }[c]));
+const opts = (list, v) => list.map(x => `<option ${x === v ? "selected" : ""}>${x}</option>`).join("");
+
+function render() {
+  const d = docs[i];
+  $("pos").textContent = `${i + 1} / ${docs.length}`;
+  $("jump").value = i;
+  let html = esc(d.text);
+  d.relationships.forEach(r => {
+    if (r.quote && r.quote.length > 20) {
+      const q = esc(r.quote.slice(0, 120));
+      html = html.split(q).join(`<mark>${q}</mark>`);
+    }
+  });
+  $("text").innerHTML = html;
+  $("meta").innerHTML = `<div><b>${esc(d.title)}</b></div>
+    <div class="muted">${esc(d.publisher || d.source)} · ${esc(d.published || "no date")} · owner: ${esc(d.owner || "—")}
+    · <span class="status ${d.label_status}">${d.label_status}</span></div>
+    <div><a href="${esc(d.url)}" target="_blank" rel="noopener">open source</a></div>`;
+  $("rows").innerHTML = d.relationships.map((r, k) => `
+    <div class="row" data-k="${k}">
+      <div class="grid">
+        <div><label>from</label><select data-f="from">${opts(companies, r.from)}</select></div>
+        <div><label>to</label><select data-f="to">${opts(companies, r.to)}</select></div>
+        <div><label>type</label><select data-f="type">${opts(TYPES, r.type)}</select></div>
+        <div><label>amount (USD)</label><input data-f="amount_usd" type="number" value="${r.amount_usd ?? ""}" placeholder="not stated"></div>
+      </div>
+      ${r.quote ? `<div class="q">draft quote: “${esc(r.quote)}”</div>` : ""}
+      <button data-del="${k}" style="margin-top:6px">Delete</button>
+    </div>`).join("") || `<p class="muted">No relationships.</p>`;
+  $("notes").value = d.notes || "";
+}
+
+$("rows").addEventListener("change", e => {
+  const k = +e.target.closest(".row").dataset.k, f = e.target.dataset.f;
+  const v = f === "amount_usd" ? (e.target.value === "" ? null : Number(e.target.value)) : e.target.value;
+  docs[i].relationships[k][f] = v;
+  persist();
+});
+$("rows").addEventListener("click", e => {
+  if (e.target.dataset.del === undefined) return;
+  docs[i].relationships.splice(+e.target.dataset.del, 1);
+  persist(); render();
+});
+$("add").onclick = () => {
+  docs[i].relationships.push({ from: companies[0], to: companies[1], type: "partnership", amount_usd: null });
+  persist(); render();
+};
+$("notes").oninput = e => { docs[i].notes = e.target.value; persist(); };
+$("mark").onclick = () => { docs[i].label_status = "reviewed"; persist(); i = Math.min(docs.length - 1, i + 1); render(); };
+$("prev").onclick = () => { i = Math.max(0, i - 1); render(); };
+$("next").onclick = () => { i = Math.min(docs.length - 1, i + 1); render(); };
+$("jump").innerHTML = docs.map((d, k) => `<option value="${k}">${k + 1}. ${esc((d.title || "").slice(0, 50))}</option>`).join("");
+$("jump").onchange = e => { i = +e.target.value; render(); };
+$("save").onclick = () => {
+  const blob = new Blob([docs.map(d => JSON.stringify(d)).join("\n") + "\n"], { type: "application/jsonl" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "gold.jsonl" });
+  a.click();
+};
+persist(); render();
+</script>
+</body>
+</html>
