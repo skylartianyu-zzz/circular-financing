@@ -17,6 +17,14 @@
   main { display:grid; grid-template-columns: 1fr 520px; gap:16px; padding:16px; height:calc(100vh - 52px); }
   .text { overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; white-space:pre-wrap; font:13px/1.55 "JetBrains Mono", ui-monospace, monospace; }
   .text mark { background:#e7662455; color:inherit; }
+  .co { border-bottom:2px solid #338ced; background:#338ced26; border-radius:2px; padding:0 1px; cursor:help; }
+  .co.owner { border-bottom-color:#9887ef; background:#9887ef26; }
+  .co.flash { outline:2px solid #fff; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 4px; }
+  .chip { font-size:12px; padding:2px 8px; border-radius:10px; border:1px solid #338ced; background:#338ced1f; cursor:pointer; }
+  .chip.owner { border-color:#9887ef; background:#9887ef1f; }
+  .chip b { font-family:"JetBrains Mono", ui-monospace, monospace; font-weight:500; color:var(--muted); margin-left:4px; }
+  .togg { font-size:12px; color:var(--muted); }
   .side { overflow:auto; }
   .meta { margin-bottom:12px; }
   .meta a { color:var(--rel); }
@@ -39,6 +47,7 @@
   <button id="next">Next →</button>
   <select id="jump"></select>
   <span id="progress" class="muted"></span>
+  <label class="togg"><input type="checkbox" id="hl" checked> highlight companies</label>
   <span style="flex:1"></span>
   <button id="save" class="primary">Download gold.jsonl</button>
 </header>
@@ -46,6 +55,8 @@
   <div class="text" id="text"></div>
   <div class="side">
     <div class="meta" id="meta"></div>
+    <div class="muted" style="font-size:12px">Companies in this document (click to jump; purple = publisher/filer):</div>
+    <div class="chips" id="chips"></div>
     <div class="help">
       List every relationship <b>this document states</b> between two tracked companies, including ones the
       drafts missed. Direction: <i>from</i> = who pays, invests, lends or commits spend; <i>to</i> = who receives.
@@ -53,7 +64,9 @@
       Changes are kept in this browser until you download.
     </div>
     <div id="rows"></div>
-    <button id="add">+ Add relationship</button>
+    <button id="add-sel" class="primary">+ Add from highlighted text</button>
+    <button id="add">+ Add blank</button>
+    <div class="help" id="sel-hint">Tip: select the sentence that states the relationship in the document, then click “Add from highlighted text”. Companies it names are pre-filled in order (check the direction).</div>
     <p><label class="muted">Notes</label><textarea id="notes"></textarea></p>
     <p><button id="mark" class="primary">Mark reviewed &amp; next</button></p>
   </div>
@@ -67,7 +80,66 @@ let docs = src.split("\n").filter(Boolean).map(l => JSON.parse(l));
 const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
 docs = docs.map(d => saved[d.doc_id] ? { ...d, ...saved[d.doc_id] } : d);
 const companies = await (await fetch("../data/graph.json")).json().then(g => g.nodes.map(n => n.id).sort());
+const AL = await (await fetch("aliases.json")).json();
+const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const ci = AL.aliases.filter(a => !a.case_sensitive_title);
+const cs = AL.aliases.filter(a => a.case_sensitive_title);
+const RE_CI = new RegExp(`\\b(${ci.map(a => reEsc(a.alias)).join("|")})\\b`, "gi");
+const RE_CS = new RegExp(`\\b(${cs.map(a => reEsc(a.alias.replace(/\\b\\w/g, c => c.toUpperCase()))).join("|")})\\b`, "g");
+const ALIAS_KEY = Object.fromEntries(AL.aliases.map(a => [a.alias.toLowerCase(), a.key]));
 let i = 0;
+
+function companiesIn(text) {
+  const hits = [];
+  for (const re of [RE_CI, RE_CS]) {
+    re.lastIndex = 0; let m;
+    while ((m = re.exec(text))) hits.push([m.index, ALIAS_KEY[m[0].toLowerCase()]]);
+  }
+  return [...new Set(hits.sort((a, b) => a[0] - b[0]).map(h => h[1]).filter(Boolean))];
+}
+
+// Text currently selected inside the document pane ("" if none)
+function selectedText() {
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed || !$("text").contains(sel.anchorNode)) return "";
+  return sel.toString().replace(/\s+/g, " ").trim();
+}
+
+// Wrap company names in text nodes (after quote marks are in place).
+function highlightCompanies(root, owner) {
+  const found = new Map();
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    const t = node.nodeValue;
+    const hits = [];
+    for (const re of [RE_CI, RE_CS]) {
+      re.lastIndex = 0;
+      let m;
+      while ((m = re.exec(t))) hits.push([m.index, m.index + m[0].length, ALIAS_KEY[m[0].toLowerCase()]]);
+    }
+    if (!hits.length) continue;
+    hits.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+    const frag = document.createDocumentFragment();
+    let pos = 0;
+    for (const [s0, e0, key] of hits) {
+      if (s0 < pos || !key) continue;
+      frag.append(t.slice(pos, s0));
+      const span = document.createElement("span");
+      span.className = "co" + (key === owner ? " owner" : "");
+      span.dataset.key = key;
+      span.title = AL.names[key] || key;
+      span.textContent = t.slice(s0, e0);
+      frag.append(span);
+      found.set(key, (found.get(key) || 0) + 1);
+      pos = e0;
+    }
+    frag.append(t.slice(pos));
+    node.replaceWith(frag);
+  }
+  return found;
+}
 
 const $ = id => document.getElementById(id);
 const persist = () => {
@@ -91,6 +163,10 @@ function render() {
     }
   });
   $("text").innerHTML = html;
+  const found = $("hl").checked ? highlightCompanies($("text"), d.owner) : new Map();
+  $("chips").innerHTML = [...found.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) =>
+    `<span class="chip ${k === d.owner ? "owner" : ""}" data-key="${k}">${esc(AL.names[k] || k)}<b>${n}</b></span>`).join("")
+    || `<span class="muted" style="font-size:12px">none found</span>`;
   $("meta").innerHTML = `<div><b>${esc(d.title)}</b></div>
     <div class="muted">${esc(d.publisher || d.source)} · ${esc(d.published || "no date")} · owner: ${esc(d.owner || "—")}
     · <span class="status ${d.label_status}">${d.label_status}</span></div>
@@ -103,11 +179,25 @@ function render() {
         <div><label>type</label><select data-f="type">${opts(TYPES, r.type)}</select></div>
         <div><label>amount (USD)</label><input data-f="amount_usd" type="number" value="${r.amount_usd ?? ""}" placeholder="not stated"></div>
       </div>
-      ${r.quote ? `<div class="q">draft quote: “${esc(r.quote)}”</div>` : ""}
+      <label style="margin-top:6px">quote (the snippet that states it)</label>
+      <textarea data-f="quote" placeholder="Select text in the document, then click “Use highlighted text”">${esc(r.quote || "")}</textarea>
+      <button data-usesel="${k}" style="margin-top:6px">Use highlighted text</button>
       <button data-del="${k}" style="margin-top:6px">Delete</button>
     </div>`).join("") || `<p class="muted">No relationships.</p>`;
   $("notes").value = d.notes || "";
 }
+
+let jumpIdx = {};
+$("chips").addEventListener("click", e => {
+  const c = e.target.closest(".chip"); if (!c) return;
+  const all = [...$("text").querySelectorAll(`.co[data-key="${c.dataset.key}"]`)];
+  if (!all.length) return;
+  const k = (jumpIdx[c.dataset.key] = ((jumpIdx[c.dataset.key] ?? -1) + 1) % all.length);
+  $("text").querySelectorAll(".co.flash").forEach(x => x.classList.remove("flash"));
+  all[k].classList.add("flash");
+  all[k].scrollIntoView({ block: "center", behavior: "smooth" });
+});
+$("hl").onchange = () => render();
 
 $("rows").addEventListener("change", e => {
   const k = +e.target.closest(".row").dataset.k, f = e.target.dataset.f;
@@ -115,11 +205,34 @@ $("rows").addEventListener("change", e => {
   docs[i].relationships[k][f] = v;
   persist();
 });
+$("rows").addEventListener("input", e => {
+  if (e.target.dataset.f !== "quote") return;
+  docs[i].relationships[+e.target.closest(".row").dataset.k].quote = e.target.value;
+  persist();
+});
+$("rows").addEventListener("mousedown", e => { if (e.target.dataset.usesel !== undefined) e.preventDefault(); });
 $("rows").addEventListener("click", e => {
+  if (e.target.dataset.usesel !== undefined) {
+    const t = selectedText();
+    if (!t) { alert("Select the snippet in the document first."); return; }
+    docs[i].relationships[+e.target.dataset.usesel].quote = t;
+    persist(); render(); return;
+  }
   if (e.target.dataset.del === undefined) return;
   docs[i].relationships.splice(+e.target.dataset.del, 1);
   persist(); render();
 });
+$("add-sel").addEventListener("mousedown", e => e.preventDefault());   // keep the selection
+$("add-sel").onclick = () => {
+  const t = selectedText();
+  if (!t) { alert("Select the snippet in the document first."); return; }
+  const cos = companiesIn(t);
+  const owner = docs[i].owner;
+  const from = cos[0] || owner || companies[0];
+  const to = cos.find(c => c !== from) || (owner && owner !== from ? owner : companies[1]);
+  docs[i].relationships.push({ from, to, type: "partnership", amount_usd: null, quote: t, added_by: "reviewer" });
+  persist(); render();
+};
 $("add").onclick = () => {
   docs[i].relationships.push({ from: companies[0], to: companies[1], type: "partnership", amount_usd: null });
   persist(); render();

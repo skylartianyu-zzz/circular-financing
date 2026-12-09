@@ -1,0 +1,508 @@
+{
+"_doc": "Company aliases for eval/review.html highlighting; generated from pipeline.config (same rules as the extractor).",
+"aliases": [
+{
+"alias": "oracle cloud infrastructure",
+"key": "oracle",
+"case_sensitive_title": false
+},
+{
+"alias": "hewlett packard enterprise",
+"key": "hpe",
+"case_sensitive_title": false
+},
+{
+"alias": "advanced micro devices",
+"key": "amd",
+"case_sensitive_title": false
+},
+{
+"alias": "taiwan semiconductor",
+"key": "tsmc",
+"case_sensitive_title": false
+},
+{
+"alias": "super micro computer",
+"key": "supermicro",
+"case_sensitive_title": false
+},
+{
+"alias": "constellation energy",
+"key": "constellation energy",
+"case_sensitive_title": false
+},
+{
+"alias": "softbank vision fund",
+"key": "softbank",
+"case_sensitive_title": false
+},
+{
+"alias": "amazon web services",
+"key": "amazon",
+"case_sensitive_title": false
+},
+{
+"alias": "samsung electronics",
+"key": "samsung",
+"case_sensitive_title": false
+},
+{
+"alias": "marvell technology",
+"key": "marvell",
+"case_sensitive_title": false
+},
+{
+"alias": "alphabet / google",
+"key": "google",
+"case_sensitive_title": false
+},
+{
+"alias": "micron technology",
+"key": "micron",
+"case_sensitive_title": false
+},
+{
+"alias": "dell technologies",
+"key": "dell",
+"case_sensitive_title": false
+},
+{
+"alias": "cerebras systems",
+"key": "cerebras",
+"case_sensitive_title": false
+},
+{
+"alias": "blue owl capital",
+"key": "blue owl",
+"case_sensitive_title": false
+},
+{
+"alias": "microsoft azure",
+"key": "microsoft",
+"case_sensitive_title": false
+},
+{
+"alias": "google deepmind",
+"key": "google",
+"case_sensitive_title": false
+},
+{
+"alias": "applied digital",
+"key": "applied digital",
+"case_sensitive_title": false
+},
+{
+"alias": "core scientific",
+"key": "core scientific",
+"case_sensitive_title": false
+},
+{
+"alias": "arista networks",
+"key": "arista",
+"case_sensitive_title": false
+},
+{
+"alias": "meta platforms",
+"key": "meta",
+"case_sensitive_title": false
+},
+{
+"alias": "digital realty",
+"key": "digital realty",
+"case_sensitive_title": false
+},
+{
+"alias": "softbank group",
+"key": "softbank",
+"case_sensitive_title": false
+},
+{
+"alias": "anthropic pbc",
+"key": "anthropic",
+"case_sensitive_title": false
+},
+{
+"alias": "crusoe energy",
+"key": "crusoe",
+"case_sensitive_title": false
+},
+{
+"alias": "constellation",
+"key": "constellation energy",
+"case_sensitive_title": true
+},
+{
+"alias": "carlyle group",
+"key": "carlyle",
+"case_sensitive_title": false
+},
+{
+"alias": "openai group",
+"key": "openai",
+"case_sensitive_title": false
+},
+{
+"alias": "xai holdings",
+"key": "xai",
+"case_sensitive_title": false
+},
+{
+"alias": "google cloud",
+"key": "google",
+"case_sensitive_title": false
+},
+{
+"alias": "nebius group",
+"key": "nebius",
+"case_sensitive_title": false
+},
+{
+"alias": "arm holdings",
+"key": "arm",
+"case_sensitive_title": false
+},
+{
+"alias": "lambda labs",
+"key": "lambda labs",
+"case_sensitive_title": false
+},
+{
+"alias": "iris energy",
+"key": "iren",
+"case_sensitive_title": false
+},
+{
+"alias": "openai inc",
+"key": "openai",
+"case_sensitive_title": false
+},
+{
+"alias": "mistral ai",
+"key": "mistral",
+"case_sensitive_title": false
+},
+{
+"alias": "amazon.com",
+"key": "amazon",
+"case_sensitive_title": false
+},
+{
+"alias": "lambda inc",
+"key": "lambda labs",
+"case_sensitive_title": false
+},
+{
+"alias": "fluidstack",
+"key": "fluidstack",
+"case_sensitive_title": false
+},
+{
+"alias": "supermicro",
+"key": "supermicro",
+"case_sensitive_title": false
+},
+{
+"alias": "nrg energy",
+"key": "nrg energy",
+"case_sensitive_title": false
+},
+{
+"alias": "blackstone",
+"key": "blackstone",
+"case_sensitive_title": false
+},
+{
+"alias": "anthropic",
+"key": "anthropic",
+"case_sensitive_title": false
+},
+{
+"alias": "microsoft",
+"key": "microsoft",
+"case_sensitive_title": false
+},
+{
+"alias": "coreweave",
+"key": "coreweave",
+"case_sensitive_title": false
+},
+{
+"alias": "xai corp",
+"key": "xai",
+"case_sensitive_title": false
+},
+{
+"alias": "facebook",
+"key": "meta",
+"case_sensitive_title": false
+},
+{
+"alias": "deepmind",
+"key": "google",
+"case_sensitive_title": false
+},
+{
+"alias": "alphabet",
+"key": "google",
+"case_sensitive_title": false
+},
+{
+"alias": "broadcom",
+"key": "broadcom",
+"case_sensitive_title": false
+},
+{
+"alias": "sk hynix",
+"key": "sk hynix",
+"case_sensitive_title": false
+},
+{
+"alias": "cerebras",
+"key": "cerebras",
+"case_sensitive_title": false
+},
+{
+"alias": "lumentum",
+"key": "lumentum",
+"case_sensitive_title": false
+},
+{
+"alias": "softbank",
+"key": "softbank",
+"case_sensitive_title": false
+},
+{
+"alias": "mgx fund",
+"key": "mgx",
+"case_sensitive_title": false
+},
+{
+"alias": "blue owl",
+"key": "blue owl",
+"case_sensitive_title": false
+},
+{
+"alias": "mistral",
+"key": "mistral",
+"case_sensitive_title": false
+},
+{
+"alias": "marvell",
+"key": "marvell",
+"case_sensitive_title": false
+},
+{
+"alias": "samsung",
+"key": "samsung",
+"case_sensitive_title": false
+},
+{
+"alias": "equinix",
+"key": "equinix",
+"case_sensitive_title": false
+},
+{
+"alias": "carlyle",
+"key": "carlyle",
+"case_sensitive_title": false
+},
+{
+"alias": "openai",
+"key": "openai",
+"case_sensitive_title": false
+},
+{
+"alias": "amazon",
+"key": "amazon",
+"case_sensitive_title": false
+},
+{
+"alias": "google",
+"key": "google",
+"case_sensitive_title": false
+},
+{
+"alias": "oracle",
+"key": "oracle",
+"case_sensitive_title": true
+},
+{
+"alias": "nebius",
+"key": "nebius",
+"case_sensitive_title": false
+},
+{
+"alias": "lambda",
+"key": "lambda labs",
+"case_sensitive_title": true
+},
+{
+"alias": "crusoe",
+"key": "crusoe",
+"case_sensitive_title": true
+},
+{
+"alias": "nscale",
+"key": "nscale",
+"case_sensitive_title": false
+},
+{
+"alias": "nvidia",
+"key": "nvidia",
+"case_sensitive_title": false
+},
+{
+"alias": "micron",
+"key": "micron",
+"case_sensitive_title": false
+},
+{
+"alias": "arista",
+"key": "arista",
+"case_sensitive_title": false
+},
+{
+"alias": "vertiv",
+"key": "vertiv",
+"case_sensitive_title": false
+},
+{
+"alias": "azure",
+"key": "microsoft",
+"case_sensitive_title": false
+},
+{
+"alias": "intel",
+"key": "intel",
+"case_sensitive_title": true
+},
+{
+"alias": "hynix",
+"key": "sk hynix",
+"case_sensitive_title": false
+},
+{
+"alias": "cisco",
+"key": "cisco",
+"case_sensitive_title": false
+},
+{
+"alias": "x.ai",
+"key": "xai",
+"case_sensitive_title": false
+},
+{
+"alias": "meta",
+"key": "meta",
+"case_sensitive_title": true
+},
+{
+"alias": "iren",
+"key": "iren",
+"case_sensitive_title": false
+},
+{
+"alias": "tsmc",
+"key": "tsmc",
+"case_sensitive_title": false
+},
+{
+"alias": "asml",
+"key": "asml",
+"case_sensitive_title": false
+},
+{
+"alias": "dell",
+"key": "dell",
+"case_sensitive_title": true
+},
+{
+"alias": "xai",
+"key": "xai",
+"case_sensitive_title": false
+},
+{
+"alias": "aws",
+"key": "amazon",
+"case_sensitive_title": false
+},
+{
+"alias": "oci",
+"key": "oracle",
+"case_sensitive_title": false
+},
+{
+"alias": "amd",
+"key": "amd",
+"case_sensitive_title": false
+},
+{
+"alias": "arm",
+"key": "arm",
+"case_sensitive_title": true
+},
+{
+"alias": "hpe",
+"key": "hpe",
+"case_sensitive_title": false
+},
+{
+"alias": "nrg",
+"key": "nrg energy",
+"case_sensitive_title": true
+},
+{
+"alias": "mgx",
+"key": "mgx",
+"case_sensitive_title": false
+}
+],
+"names": {
+"openai": "OpenAI",
+"anthropic": "Anthropic",
+"xai": "xAI",
+"mistral": "Mistral AI",
+"meta": "Meta",
+"microsoft": "Microsoft",
+"amazon": "Amazon",
+"google": "Alphabet / Google",
+"oracle": "Oracle",
+"coreweave": "CoreWeave",
+"nebius": "Nebius",
+"lambda labs": "Lambda",
+"crusoe": "Crusoe",
+"nscale": "Nscale",
+"fluidstack": "Fluidstack",
+"iren": "IREN",
+"applied digital": "Applied Digital",
+"core scientific": "Core Scientific",
+"nvidia": "Nvidia",
+"amd": "AMD",
+"broadcom": "Broadcom",
+"intel": "Intel",
+"marvell": "Marvell",
+"arm": "Arm",
+"tsmc": "TSMC",
+"sk hynix": "SK hynix",
+"samsung": "Samsung",
+"micron": "Micron",
+"asml": "ASML",
+"cerebras": "Cerebras",
+"supermicro": "Supermicro",
+"dell": "Dell",
+"hpe": "HPE",
+"cisco": "Cisco",
+"arista": "Arista",
+"lumentum": "Lumentum",
+"equinix": "Equinix",
+"digital realty": "Digital Realty",
+"vertiv": "Vertiv",
+"constellation energy": "Constellation",
+"nrg energy": "NRG",
+"softbank": "SoftBank",
+"mgx": "MGX",
+"blackstone": "Blackstone",
+"blue owl": "Blue Owl",
+"carlyle": "Carlyle"
+}
+}
