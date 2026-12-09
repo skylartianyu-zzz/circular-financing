@@ -142,6 +142,9 @@ let scaleMeshes  = [];   // [{ mesh, iconSprite, key }]
 let scaleVisible = false;
 
 const texLoader = new THREE.TextureLoader();
+// Phones: cheaper spheres (no transmission pass, fewer segments) and a pixel-ratio cap
+const IS_MOBILE = document.documentElement.classList.contains('mobile');
+const SPHERE_SEGS = IS_MOBILE ? 32 : 48;
 
 // ─── Market cap → sphere radius (log scale) ───────────────────────────────────
 function marketCapRadius(nodeId) {
@@ -200,28 +203,12 @@ async function fetchMarketCaps() {
     if (el) el.style.color = '';
   };
 
-  showOverlay('FETCHING LIVE MARKET CAPS');
-
-  // Always load private valuations for as_of dates
+  // Fast path: the committed snapshot (static file) so the scene draws at once;
+  // refreshLiveCaps() swaps in live values when the server answers.
   try {
     const pv = await fetch('./data/private_valuations.json').then(r => r.json());
     privateVals = pv;
   } catch (_) {}
-
-  // Try live server first
-  try {
-    const r = await fetch('/api/market_caps', { signal: AbortSignal.timeout(10000) });
-    if (r.ok) {
-      marketCaps = await r.json();
-      lastCapsRefresh = marketCaps['_refreshed_at'] || new Date().toISOString();
-      hideOverlay();
-      updateStatusBar();
-      return;
-    }
-  } catch (_) { /* server not running */ }
-
-  // Fall back to cached file
-  showOverlay('LOADING CACHED CAPS', '#886644');
   try {
     const r = await fetch('./data/market_caps.json');
     if (r.ok) {
@@ -234,6 +221,33 @@ async function fetchMarketCaps() {
     hideOverlay();
     if (el) { el.textContent = 'CAPS UNAVAILABLE'; el.style.color = '#884444'; }
   }
+}
+
+// Live caps from the server (cached there; may take a few seconds when the
+// host has just woken up). Resizes spheres and relabels in place.
+async function refreshLiveCaps() {
+  try {
+    const r = await fetch('/api/market_caps', { signal: AbortSignal.timeout(60000) });
+    if (!r.ok) return;
+    const caps = await r.json();
+    if (!caps || !caps._refreshed_at) return;
+    marketCaps = caps;
+    lastCapsRefresh = caps._refreshed_at;
+    nodeObjects.forEach(o => {
+      const r1 = marketCapRadius(o.nodeData.id);
+      const r0 = o.mesh.geometry.parameters.radius;
+      if (Math.abs(r1 - r0) > 1e-3) {
+        o.mesh.geometry.dispose();
+        o.mesh.geometry = new THREE.SphereGeometry(r1, SPHERE_SEGS, SPHERE_SEGS);
+        if (o.iconSprite) o.iconSprite.scale.multiplyScalar(r1 / r0);
+        o.logoH *= r1 / r0;
+      }
+      const txt = capLabel(o.nodeData.id);
+      if (o.capLine && txt) o.capLine.textContent = txt;
+    });
+    edgeObjects.forEach(rebuildEdge);
+    updateStatusBar();
+  } catch (_) { /* static hosting or server asleep: keep the snapshot */ }
 }
 
 // Returns the display label string for market cap or valuation
@@ -394,14 +408,14 @@ function addNode(nodeData) {
   const satColor  = new THREE.Color(satHex);
   const pastColor = satColor.clone();
 
-  const geo = new THREE.SphereGeometry(r, 64, 64);
+  const geo = new THREE.SphereGeometry(r, SPHERE_SEGS, SPHERE_SEGS);
   const mat = new THREE.MeshPhysicalMaterial({
     color:       pastColor,
     emissive:    satColor.clone(),
     emissiveIntensity: 0.32,
     metalness:   0.0,
     roughness:   0.28,
-    transmission: 0.12,
+    transmission: IS_MOBILE ? 0 : 0.12,
     thickness:   r * 1.2,
     ior:         1.35,
     iridescence: 0.08,
@@ -462,10 +476,9 @@ function addNode(nodeData) {
     );
   }
 
-  const glowLight = new THREE.PointLight(satHex, 0, r * 10);
-  mesh.add(glowLight);
-
-  nodeObjects.push({ mesh, nodeData, iconSprite: null, label, logoH, satColor, pastColor, selected: false, glowLight, baseY: nodeData.py });
+  // (no per-node PointLight: 46 lights made every lit fragment loop over all of
+  // them; hover glow is the emissive ramp in animate())
+  nodeObjects.push({ mesh, nodeData, iconSprite: null, label, logoH, satColor, pastColor, selected: false, baseY: nodeData.py, capLine: wrap.querySelector('.node-cap') });
 }
 
 // ─── Add Edge ─────────────────────────────────────────────────────────────────
@@ -512,7 +525,8 @@ function addEdge(edgeData, posMap, allEdges) {
 
   // ── Wide invisible hit mesh ────────────────────────────────────────────────
   const hitGeo  = new THREE.TubeGeometry(curve, 32, HIT_R, 6, false);
-  const hitMat  = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
+  // never drawn (material.visible=false); the raycaster still hits it
+  const hitMat  = new THREE.MeshBasicMaterial({ visible: false });
   const hitMesh = new THREE.Mesh(hitGeo, hitMat);
   scene.add(hitMesh);
 
@@ -827,7 +841,6 @@ function refreshDimming() {
     if (m.transparent !== (op < 1)) { m.transparent = op < 1; m.needsUpdate = true; }
     m.opacity = op;
     m.depthWrite = op === 1;
-    o.glowLight.visible = op === 1;
     if (o.iconSprite) o.iconSprite.material.opacity = op;
     o.label.element.classList.toggle('faded', op < 1);   // class: the occlusion pass owns style.opacity
   });
@@ -1077,7 +1090,11 @@ function hidePopup() {
 // ─── Status bar ───────────────────────────────────────────────────────────────
 function updateStatusBar() {
   const el = document.getElementById('caps-refresh');
-  if (el) el.textContent = lastCapsRefresh ? `Market caps ${fmtTime(lastCapsRefresh)}` : 'Market caps —';
+  if (!el) return;
+  if (!lastCapsRefresh) { el.textContent = 'Market caps —'; return; }
+  // outside US trading hours the figures are the previous close: say so
+  const basis = marketCaps._basis === 'live' ? 'live' : 'last close';
+  el.textContent = `Market caps (${basis}) · fetched ${fmtTime(lastCapsRefresh)}`;
 }
 
 async function fetchAndShowScrapeStatus() {
@@ -1384,9 +1401,7 @@ function animate() {
                 || o === hoveredNode || id === hvSrc || id === hvTgt || loopNodes.has(id);
     const targetY = o.baseY + (active ? 0.55 : 0);
     o.mesh.position.y += (targetY - o.mesh.position.y) * (1 - Math.pow(0.93, dt * 60));
-    const targetGlow = active ? 2.8 : 0;
-    o.glowLight.intensity += (targetGlow - o.glowLight.intensity) * 0.09;
-    const targetEmissive = active ? 0.6 : 0.32;
+    const targetEmissive = active ? 0.75 : 0.32;
     o.mesh.material.emissiveIntensity += (targetEmissive - o.mesh.material.emissiveIntensity) * 0.09;
   });
 
@@ -1651,7 +1666,7 @@ function initScene() {
 
   renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('canvas'), antialias: true, alpha: true });
   renderer.setClearColor(0x000000, 0);
-  renderer.setPixelRatio(devicePixelRatio);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, IS_MOBILE ? 1.5 : 2));
   renderer.setSize(innerWidth, innerHeight);
   renderer.toneMapping        = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
@@ -1776,6 +1791,7 @@ async function main() {
 
   initFilters();
   initLoops();
+  refreshLiveCaps();
   fetchAndShowScrapeStatus();
   initMobile();
   animate();

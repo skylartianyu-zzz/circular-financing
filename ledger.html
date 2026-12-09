@@ -190,7 +190,7 @@
       <p><b>Pipeline.</b> Documents → passage selection (regex over company names and money/deal vocabulary) → relevance screen (Claude Haiku) → extraction into a fixed schema with strict structured outputs (Claude Opus) → deterministic verification → deal resolution → analytics. Code: <code>pipeline/</code>.</p>
       <p><b>Verification.</b> A row is published only if its quote is found in the source document (exact after whitespace and punctuation normalisation, or ≥ 0.93 similarity with identical numbers). A dollar amount survives only if that figure is written in the quote; otherwise the amount is removed and the relationship kept.</p>
       <p><b>Resolution.</b> One deal is often reported by several documents. Rows are merged by rule (same direction and type, with matching amounts, the same name, or dates within 21 days), and ambiguous company pairs are clustered by a model that keeps separate tranches apart.</p>
-      <p><b>Limits.</b> Coverage depends on what companies disclose; many commitments have no stated amount. "Up to" figures are ceilings. Private valuations are the latest stated round, not marks.</p>
+      <p><b>Limits.</b> Coverage depends on what companies disclose; many commitments have no stated amount. "Up to" figures are ceilings. Private valuations are the latest <em>closed</em> round (rounds still in talks are not used), not marks; each has a source and date in <code>data/private_valuations.json</code>.</p>
       <div id="eval"></div>
     </section>
   </main>

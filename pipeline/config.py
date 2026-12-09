@@ -121,7 +121,7 @@ COMPANIES: list[Company] = [
     C("samsung", "Samsung", "005930.KS", status="public", sector="Memory", aliases=["samsung electronics"]),
     C("micron", "Micron", "MU", "MU", sector="Memory", aliases=["micron technology"]),
     C("asml", "ASML", "ASML", "ASML", sector="Semi equipment"),
-    C("cerebras", "Cerebras", status="private", sector="Semiconductors", aliases=["cerebras systems"]),
+    C("cerebras", "Cerebras", "CBRS", "CBRS", sector="Semiconductors", aliases=["cerebras systems"]),
     C("supermicro", "Supermicro", "SMCI", "SMCI", sector="Servers", aliases=["super micro computer"]),
     C("dell", "Dell", "DELL", "DELL", sector="Servers", aliases=["dell technologies"]),
     C("hpe", "HPE", "HPE", "HPE", sector="Servers", aliases=["hewlett packard enterprise"]),

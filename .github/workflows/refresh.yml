@@ -71,6 +71,11 @@ jobs:
           echo "mode=$MODE budget=$BUDGET stages=$STAGES"
           python -m pipeline.run --mode "$MODE" --budget "$BUDGET" --stages "$STAGES"
 
+      # Snapshot the page draws first (the live server updates it during the day)
+      - name: Market-cap snapshot
+        if: always()
+        run: python -c "import json, server; c = server.fetch_market_caps(); assert len(c) > 10; open('data/market_caps.json', 'w').write(json.dumps(c, indent=1))"
+
       - name: Save document corpus
         if: always()
         uses: actions/cache/save@v4
@@ -83,7 +88,7 @@ jobs:
           git config user.name "circular-financing-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/deals.json data/graph.json data/analytics.json data/fundamentals.json \
-                  data/private_valuations.json data/pipeline_status.json data/corpus_index.jsonl data/ledger
+                  data/private_valuations.json data/market_caps.json data/pipeline_status.json data/corpus_index.jsonl data/ledger
           if git diff --cached --quiet; then
             echo "No data changes."
           else

@@ -16,8 +16,10 @@ import argparse
 import json
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from flask import Flask, jsonify, send_from_directory
 
@@ -53,18 +55,32 @@ def _fx_to_usd(currencies: set[str]) -> dict[str, float]:
     return rates
 
 
-def fetch_market_caps() -> dict:
+def us_market_open(now: datetime | None = None) -> bool:
+    """NYSE regular session (holidays not modelled). Outside it, Yahoo's
+    market cap is the last close, so the page labels it that way."""
+    et = (now or datetime.now(timezone.utc)).astimezone(ZoneInfo("America/New_York"))
+    mins = et.hour * 60 + et.minute
+    return et.weekday() < 5 and 9 * 60 + 30 <= mins < 16 * 60
+
+
+def _one_cap(item):
     import yfinance as yf
 
-    raw: dict[str, tuple[float, str]] = {}
-    for key, sym in TICKER_MAP.items():
-        try:
-            fi = yf.Ticker(sym).fast_info
-            cap = getattr(fi, "market_cap", None) or 0
-            if cap > 0:
-                raw[key] = (float(cap), (getattr(fi, "currency", None) or "USD").upper())
-        except Exception as e:  # noqa: BLE001
-            print(f"  ! {sym}: {e}")
+    key, sym = item
+    try:
+        fi = yf.Ticker(sym).fast_info
+        cap = getattr(fi, "market_cap", None) or 0
+        if cap > 0:
+            return key, (float(cap), (getattr(fi, "currency", None) or "USD").upper())
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! {sym}: {e}")
+    return key, None
+
+
+def fetch_market_caps() -> dict:
+    # ~45 symbols: in parallel (one at a time took ~8 s)
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        raw = {k: v for k, v in pool.map(_one_cap, TICKER_MAP.items()) if v}
     fx = _fx_to_usd({cur for _, cur in raw.values()})
     caps = {k: v * fx.get(cur, 0) for k, (v, cur) in raw.items() if fx.get(cur)}
 
@@ -74,23 +90,35 @@ def fetch_market_caps() -> dict:
             if isinstance(v, dict) and v.get("valuation_usd") and k not in caps:
                 caps[k] = float(v["valuation_usd"])
     caps["_refreshed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    caps["_basis"] = "live" if us_market_open() else "last_close"
     return caps
+
+
+def _refresh() -> None:
+    if not _lock.acquire(blocking=False):
+        return  # a refresh is already running
+    try:
+        caps = fetch_market_caps()
+        if len(caps) > 10:  # don't overwrite a good file with a mostly-failed fetch
+            MCAP_FILE.write_text(json.dumps(caps, indent=1))
+    except Exception as e:  # noqa: BLE001
+        print(f"market cap refresh failed: {e}")
+    finally:
+        _lock.release()
 
 
 @app.route("/api/market_caps")
 def api_market_caps():
-    with _lock:
-        if MCAP_FILE.exists() and time.time() - MCAP_FILE.stat().st_mtime < CACHE_SECONDS:
-            return app.response_class(MCAP_FILE.read_text(), mimetype="application/json")
-        try:
-            caps = fetch_market_caps()
-        except Exception as e:  # noqa: BLE001 - fall back to the last good file
-            print(f"market cap refresh failed: {e}")
-            if MCAP_FILE.exists():
-                return app.response_class(MCAP_FILE.read_text(), mimetype="application/json")
-            return jsonify({}), 503
-        MCAP_FILE.write_text(json.dumps(caps, indent=1))
-        return jsonify(caps)
+    """Serve the newest file at once; if it is stale, refresh in the background
+    (only the very first request on an empty disk waits for a fetch)."""
+    fresh = MCAP_FILE.exists() and time.time() - MCAP_FILE.stat().st_mtime < CACHE_SECONDS
+    if not MCAP_FILE.exists():
+        _refresh()
+    elif not fresh:
+        threading.Thread(target=_refresh, daemon=True).start()
+    if not MCAP_FILE.exists():
+        return jsonify({}), 503
+    return app.response_class(MCAP_FILE.read_text(), mimetype="application/json")
 
 
 @app.route("/api/status")

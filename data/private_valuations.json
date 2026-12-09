@@ -2,9 +2,13 @@
   "_comment": "Valuations for private companies or non-US-listed companies (USD). Update as new funding rounds occur.",
   "_format": "{ valuation_usd: number, as_of: 'YYYY-MM', source: string }",
   "openai": {
-    "valuation_usd": 300000000000,
-    "as_of": "2025-01",
-    "source": "SoftBank-led funding round, Jan 2025"
+    "valuation_usd": 852000000000.0,
+    "as_of": "2026-03-31",
+    "source": "$122B round closed at $852B post-money",
+    "source_url": "https://openai.com/index/accelerating-the-next-phase-ai/",
+    "evidence": "reported",
+    "note": "A further round at a reported $1.25T (pre-money) had not closed as of Dec 2026",
+    "method": "manual"
   },
   "anthropic": {
     "valuation_usd": 965000000000.0,
@@ -15,21 +19,29 @@
     "evidence": "reported"
   },
   "xai": {
-    "valuation_usd": 50000000000,
-    "as_of": "2024-11",
-    "source": "$6B Series C funding round, Nov 2024"
+    "valuation_usd": 250000000000.0,
+    "as_of": "2026-02-02",
+    "source": "All-stock acquisition by SpaceX valued xAI at $250B (now a SpaceX subsidiary)",
+    "source_url": "https://www.cnbc.com/2026/02/03/musk-xai-spacex-biggest-merger-ever.html",
+    "evidence": "secondary",
+    "method": "manual"
   },
   "mistral": {
-    "valuation_usd": 6200000000,
-    "as_of": "2024-06",
-    "source": "Series B funding round, Jun 2024"
+    "valuation_usd": 24000000000.0,
+    "as_of": "2026-09",
+    "source": "€3B Series D at ~€21B (~$24B), per Reuters",
+    "source_url": "https://live.euronext.com/en/financial-news/french-ai-company-mistral-hits-24-billion-valuation-funding-round",
+    "evidence": "secondary",
+    "method": "manual"
   },
   "lambda labs": {
-    "valuation_usd": 2500000000.0,
-    "as_of": "2025-02-19",
-    "source": "Supermicro investment in Lambda $480M Series D",
-    "source_url": "https://lambda.com/blog/lambda-raises-480m-to-expand-ai-cloud-platform",
-    "method": "extracted"
+    "valuation_usd": 5900000000.0,
+    "as_of": "2025-11-18",
+    "source": "$1.5B Series E led by TWG Global; ~$5.9B post-money per data trackers (Lambda did not state it)",
+    "source_url": "https://www.businesswire.com/news/home/20251118345878/en/Lambda-Raises-Over-$1.5B-From-TWG-Global-USIT-to-Build-Superintelligence-Cloud-Infrastructure",
+    "evidence": "secondary",
+    "note": "Reported talks to raise up to $4B at $14.5B pre-money (Oct 2026) had not closed",
+    "method": "manual"
   },
   "crusoe": {
     "valuation_usd": 30900000000,
@@ -39,14 +51,20 @@
     "method": "extracted"
   },
   "nscale": {
-    "valuation_usd": 1500000000,
-    "as_of": "2025-01",
-    "source": "Estimated from $23B Microsoft deal scale"
+    "valuation_usd": 14600000000.0,
+    "as_of": "2026-03-09",
+    "source": "$2B Series C at $14.6B valuation",
+    "source_url": "https://siliconangle.com/2026/03/09/ai-cloud-startup-nscale-raises-2b-funding-14-6b-valuation/",
+    "evidence": "reported",
+    "method": "manual"
   },
   "fluidstack": {
-    "valuation_usd": 500000000,
-    "as_of": "2024-01",
-    "source": "Estimated; $50B Anthropic partnership announced 2024"
+    "valuation_usd": 7500000000.0,
+    "as_of": "2026-07-20",
+    "source": "$830M Series A at $7.5B valuation (confirmed July 2026)",
+    "source_url": "https://siliconangle.com/2026/07/21/ai-data-center-builder-fluidstack-raises-830m-7-5b-valuation/",
+    "evidence": "secondary",
+    "method": "manual"
   },
   "softbank": {
     "valuation_usd": 70000000000,
@@ -65,13 +83,5 @@
     "as_of": "2025-01",
     "note": "Listed on KRX (005930.KS) — prefer Yahoo Finance live data; this is fallback",
     "source": "Approximate market cap, Jan 2025"
-  },
-  "cerebras": {
-    "valuation_usd": 23000000000.0,
-    "as_of": "2026-02",
-    "source": "Cerebras $1bn raise at $23bn valuation",
-    "source_url": "https://www.datacenterdynamics.com/en/news/cerebras-systems-raises-1bn-at-23bn-valuation/",
-    "method": "extracted",
-    "evidence": "secondary"
   }
 }
