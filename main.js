@@ -561,7 +561,7 @@ function addEdge(edgeData, posMap, allEdges) {
 function resetArrow(obj) {
   obj.arrowMat.color.set(obj.style.base);
   obj.arrowMat.emissive.set(obj.style.base).multiplyScalar(0.25);
-  obj.arrowMat.opacity = 0.85;
+  obj.arrowMat.opacity = 0.85 * (obj.dim ?? 1);   // keep the isolate/loop fade
 }
 
 function litArrow(obj, k = 1) {
@@ -779,7 +779,8 @@ function pickEdge(clientX, clientY) {
   mouse.x =  (clientX / window.innerWidth)  * 2 - 1;
   mouse.y = -(clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(mouse, camera);
-  const hits = raycaster.intersectObjects(edgeObjects.filter(e => e.visible).map(e => e.hitMesh));
+  // faded links (outside an isolated selection or loop) don't react to hover/click
+  const hits = raycaster.intersectObjects(edgeObjects.filter(e => e.visible && (e.dim ?? 1) === 1).map(e => e.hitMesh));
   if (!hits.length) return null;
   return edgeObjects.find(e => e.hitMesh === hits[0].object) ?? null;
 }
@@ -838,6 +839,7 @@ function refreshDimming() {
       const touches = selected.has(obj.edgeData.source) || selected.has(obj.edgeData.target);
       dim = touches ? 1.0 : 0.06;
     }
+    obj.dim = dim;
     obj.tubeMat.uniforms.uDim.value = dim;
     obj.arrowMat.opacity = 0.85 * dim;
     if (obj.amountAnchor) {
