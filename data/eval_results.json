@@ -1,0 +1,365 @@
+{
+ "date": "2026-12-09",
+ "model": "claude-opus-5-5",
+ "prompt_version": "extract-v2.0",
+ "only_reviewed": true,
+ "n_docs": 57,
+ "n_gold": 86,
+ "n_negative_docs": 24,
+ "tp": 77,
+ "fp": 3,
+ "fn": 9,
+ "precision": 0.9625,
+ "recall": 0.8953488372093024,
+ "f1": 0.927710843373494,
+ "type_accuracy": 1.0,
+ "amount_accuracy": 1.0,
+ "errors": {
+  "missed": 9,
+  "false_positive:financing": 3
+ },
+ "per_doc": [
+  {
+   "doc_id": "ae5a7d7e8f037f08",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "763b7aefd5a82a41",
+   "gold": 3,
+   "pred": 3,
+   "tp": 0
+  },
+  {
+   "doc_id": "f55b3ab1a94a8cd1",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "43da2b06434c7510",
+   "gold": 1,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "5ff012108d4c0d6f",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "660558fa04446d2c",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "3c5be908cc9b8639",
+   "gold": 1,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "5772652e765f2fbe",
+   "gold": 1,
+   "pred": 1,
+   "tp": 1
+  },
+  {
+   "doc_id": "56e2eedd033dda2e",
+   "gold": 11,
+   "pred": 11,
+   "tp": 11
+  },
+  {
+   "doc_id": "b1e49440388b283e",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "4fffac7351ab21d6",
+   "gold": 1,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "77f7702b82bf7d02",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "55a836b23c15f0b3",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "9fdbe25d0bfadf3a",
+   "gold": 1,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "1a330a9c02a022b0",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "3038530d7280cd25",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "0b4f10dc96b914dd",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "85b1cf32768c3bbb",
+   "gold": 1,
+   "pred": 1,
+   "tp": 1
+  },
+  {
+   "doc_id": "1a210586349040bf",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "d9cd8e8e6f2708a2",
+   "gold": 7,
+   "pred": 7,
+   "tp": 7
+  },
+  {
+   "doc_id": "2616d7b78a61e0b5",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "31508cd64d59a827",
+   "gold": 1,
+   "pred": 1,
+   "tp": 1
+  },
+  {
+   "doc_id": "4ab6dde94b720084",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "ecca660288dc63f7",
+   "gold": 3,
+   "pred": 3,
+   "tp": 3
+  },
+  {
+   "doc_id": "e1e7813274766e9f",
+   "gold": 3,
+   "pred": 3,
+   "tp": 3
+  },
+  {
+   "doc_id": "8e463b1bf29d8d0a",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "5ac187c9571a07ce",
+   "gold": 8,
+   "pred": 8,
+   "tp": 8
+  },
+  {
+   "doc_id": "cbfae8030e0da9e9",
+   "gold": 1,
+   "pred": 1,
+   "tp": 1
+  },
+  {
+   "doc_id": "00dbb78bcbd8f965",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "96d67b33726dc33e",
+   "gold": 1,
+   "pred": 1,
+   "tp": 1
+  },
+  {
+   "doc_id": "5e3c277e1b7d754a",
+   "gold": 1,
+   "pred": 1,
+   "tp": 1
+  },
+  {
+   "doc_id": "501780c922603dce",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "29ecb0fc5f0cd55e",
+   "gold": 5,
+   "pred": 5,
+   "tp": 5
+  },
+  {
+   "doc_id": "c5908bbc7d0e8606",
+   "gold": 5,
+   "pred": 4,
+   "tp": 4
+  },
+  {
+   "doc_id": "9f630996accc05f6",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "4742baf78fafab50",
+   "gold": 1,
+   "pred": 1,
+   "tp": 1
+  },
+  {
+   "doc_id": "e4db0a41a235b0bf",
+   "gold": 1,
+   "pred": 1,
+   "tp": 1
+  },
+  {
+   "doc_id": "cc6f98c8773cdb64",
+   "gold": 2,
+   "pred": 2,
+   "tp": 2
+  },
+  {
+   "doc_id": "0f1c82c2f8800e5d",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "bde591d7b309b00c",
+   "gold": 4,
+   "pred": 4,
+   "tp": 4
+  },
+  {
+   "doc_id": "daa85e52ee712f6e",
+   "gold": 1,
+   "pred": 1,
+   "tp": 1
+  },
+  {
+   "doc_id": "2c70a8cefc3c2821",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "855c1c97535828b9",
+   "gold": 1,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "453b321ef12967d0",
+   "gold": 3,
+   "pred": 3,
+   "tp": 3
+  },
+  {
+   "doc_id": "ae198cfcd9b20ae8",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "025162f6bd7f2d29",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "40b58339fb54c155",
+   "gold": 5,
+   "pred": 5,
+   "tp": 5
+  },
+  {
+   "doc_id": "9a6679ecfec13f51",
+   "gold": 3,
+   "pred": 3,
+   "tp": 3
+  },
+  {
+   "doc_id": "7a8d3f69d2c14bcf",
+   "gold": 1,
+   "pred": 1,
+   "tp": 1
+  },
+  {
+   "doc_id": "c6fe38a23c6d5795",
+   "gold": 2,
+   "pred": 2,
+   "tp": 2
+  },
+  {
+   "doc_id": "e3a78f154df85271",
+   "gold": 1,
+   "pred": 1,
+   "tp": 1
+  },
+  {
+   "doc_id": "faadee2e5cc32739",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "dc0ecce72940b8f3",
+   "gold": 1,
+   "pred": 1,
+   "tp": 1
+  },
+  {
+   "doc_id": "c01362e1c1f47d61",
+   "gold": 4,
+   "pred": 4,
+   "tp": 4
+  },
+  {
+   "doc_id": "cd16258850606f7b",
+   "gold": 1,
+   "pred": 1,
+   "tp": 1
+  },
+  {
+   "doc_id": "46c24d823c05067c",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  },
+  {
+   "doc_id": "431c33d08a449602",
+   "gold": 0,
+   "pred": 0,
+   "tp": 0
+  }
+ ]
+}

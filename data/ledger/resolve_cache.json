@@ -6752,8 +6752,8 @@
      "605f86325c0f6749-0",
      "605f86325c0f6749-1"
     ],
-    "name": "OpenAI\u2013Microsoft 2016 Azure partnership",
-    "summary": "In November 2016 OpenAI announced it would work with Microsoft and make Azure its primary cloud platform for deep learning and AI research; no amount was disclosed."
+    "name": "2016 OpenAI\u2013Azure partnership",
+    "summary": "In November 2016 OpenAI announced it would work with Microsoft and make Azure its primary cloud platform for deep learning and large-scale AI experiments."
    },
    {
     "canonical_id": "7a8fed321c4f7f67-0",
@@ -6763,61 +6763,40 @@
      "7a8fed321c4f7f67-2"
     ],
     "name": "Microsoft $1B investment in OpenAI (2019)",
-    "summary": "On 2019-07-22 Microsoft announced a $1 billion investment in OpenAI, alongside a partnership to build an Azure AI supercomputing platform with Microsoft as OpenAI's exclusive cloud provider."
+    "summary": "On July 22, 2019 Microsoft agreed to invest $1 billion in OpenAI, become its exclusive cloud provider, and jointly develop an Azure AI supercomputing platform aimed at AGI."
    },
    {
     "canonical_id": "9a1ecbcb51c925b6-0",
     "member_ids": [
      "9a1ecbcb51c925b6-0"
     ],
-    "name": "OpenAI GPT-3 license to Microsoft",
-    "summary": "On 2020-09-22 OpenAI agreed to license GPT-3 to Microsoft for its own products and services; terms were not disclosed."
+    "name": "GPT-3 license to Microsoft",
+    "summary": "In September 2020 OpenAI agreed to license GPT-3 to Microsoft for its own products and services."
    },
    {
     "canonical_id": "a1ba67b84bae1ea1-0",
     "member_ids": [
-     "62c3736412b2a580-0",
-     "62c3736412b2a580-1",
-     "62c3736412b2a580-2",
      "a1ba67b84bae1ea1-0",
      "a1ba67b84bae1ea1-1",
      "a1ba67b84bae1ea1-2",
+     "62c3736412b2a580-0",
+     "62c3736412b2a580-1",
+     "62c3736412b2a580-2",
      "51287e2d2ac78eda-0",
      "19c3f9a21dee5db9-0",
      "299dd207d9161174-0",
-     "a2d9b7b31f3a9ba1-0",
      "a2d9b7b31f3a9ba1-1",
-     "bb2511a450983a99-0",
      "bb2511a450983a99-1",
-     "7ee6c37f3794ffcc-0",
      "7ee6c37f3794ffcc-1",
-     "9d5833bc11410218-0",
      "12775be2efe28edb-0",
      "9b5891c0dc460c70-0",
-     "afe47d71f9279401-0",
-     "afe47d71f9279401-1",
-     "2a60a174808ef0cb-0",
-     "2a60a174808ef0cb-2",
-     "2109654adbf52b8a-0"
+     "bb2511a450983a99-0",
+     "9d5833bc11410218-0",
+     "a2d9b7b31f3a9ba1-0",
+     "7ee6c37f3794ffcc-0"
     ],
     "name": "Microsoft\u2013OpenAI third-phase multibillion investment (2023)",
-    "summary": "On 2023-01-23 Microsoft announced the third phase of its OpenAI partnership via a multiyear, multibillion-dollar investment with Azure as exclusive cloud provider, later reported in filings as $13 billion of total cumulative funding commitments."
-   },
-   {
-    "canonical_id": "62af91f2aa7fc1a0-0",
-    "member_ids": [
-     "62af91f2aa7fc1a0-0"
-    ],
-    "name": "Microsoft Security Copilot uses OpenAI models",
-    "summary": "In March 2023 Microsoft said Security Copilot would provide ongoing access to the most advanced OpenAI models; no amount disclosed."
-   },
-   {
-    "canonical_id": "0a5c2ded405276a0-0",
-    "member_ids": [
-     "0a5c2ded405276a0-0"
-    ],
-    "name": "OpenAI increased Azure consumption (Jan 2025)",
-    "summary": "In January 2025 OpenAI said it would continue to increase its consumption of Azure to train models and deliver products; no amount disclosed."
+    "summary": "On January 23, 2023 Microsoft announced a multiyear, multibillion-dollar investment in OpenAI as the third phase of their partnership, with Azure remaining OpenAI's exclusive cloud provider; later filings cite total funding commitments of $13 billion."
    },
    {
     "canonical_id": "ab007e0f36ac8ec7-0",
@@ -6825,7 +6804,20 @@
      "ab007e0f36ac8ec7-0"
     ],
     "name": "OpenAI\u2013Microsoft next-phase MOU",
-    "summary": "On 2025-09-11 OpenAI and Microsoft signed a non-binding memorandum of understanding for the next phase of their partnership."
+    "summary": "On September 11, 2025 OpenAI and Microsoft signed a non-binding memorandum of understanding for the next phase of their partnership."
+   },
+   {
+    "canonical_id": "5381f866c6be0d14-0",
+    "member_ids": [
+     "5381f866c6be0d14-0",
+     "796c36305315b589-1",
+     "9947e86b08938013-1",
+     "5381f866c6be0d14-2",
+     "28ca885aa492ce92-0",
+     "7cdae692013cb6e3-1"
+    ],
+    "name": "Microsoft stake after OpenAI recapitalization (Oct 2025)",
+    "summary": "Under a new definitive agreement announced October 28, 2025, Microsoft holds an investment in OpenAI Group PBC valued at approximately $135 billion, roughly 27% on an as-converted diluted basis."
    },
    {
     "canonical_id": "5381f866c6be0d14-1",
@@ -6833,34 +6825,31 @@
      "5381f866c6be0d14-1",
      "796c36305315b589-0",
      "9d5833bc11410218-1",
-     "9947e86b08938013-0",
-     "5381f866c6be0d14-2",
-     "28ca885aa492ce92-0",
-     "7cdae692013cb6e3-1"
+     "9947e86b08938013-0"
     ],
-    "name": "OpenAI incremental $250B Azure commitment (Oct 2025 agreement)",
-    "summary": "Under a new definitive agreement announced 2025-10-28, OpenAI contracted to purchase an incremental $250B of Azure services and Microsoft gave up its right of first refusal as compute provider."
+    "name": "OpenAI incremental $250B Azure commitment",
+    "summary": "On October 28, 2025 OpenAI contracted to purchase an incremental $250 billion of Azure services, while Microsoft gave up its right of first refusal as OpenAI's compute provider."
    },
    {
-    "canonical_id": "5381f866c6be0d14-0",
+    "canonical_id": "fc01e4683ea57503-0",
     "member_ids": [
-     "796c36305315b589-1",
-     "5381f866c6be0d14-0",
-     "9947e86b08938013-1",
-     "7cdae692013cb6e3-0",
-     "fc01e4683ea57503-0",
-     "50ba3176da87c48b-0",
-     "1294788aea6f25c2-0",
      "d2bc3e899c34f99d-0",
-     "16acafe7cf591948-1",
      "e83e747224d46bf1-0",
      "fc089e1d4880370d-0",
      "454ed8f95aa6a6c1-0",
+     "16acafe7cf591948-1",
+     "2109654adbf52b8a-0",
+     "2a60a174808ef0cb-0",
+     "50ba3176da87c48b-0",
+     "fc01e4683ea57503-0",
+     "1294788aea6f25c2-0",
+     "3caacfdc0652ec5f-2",
+     "1920ede27f851beb-0",
      "bdec5f1caf874c20-1",
-     "3caacfdc0652ec5f-2"
+     "7cdae692013cb6e3-0"
     ],
-    "name": "Microsoft ~27% stake in OpenAI Group PBC",
-    "summary": "Following OpenAI's October 2025 recapitalization, Microsoft holds an investment in OpenAI Group PBC valued at approximately $135 billion (roughly 27% as-converted), with subsequent filings reporting gains and losses on it."
+    "name": "Microsoft ongoing equity investment in OpenAI",
+    "summary": "Microsoft filings from 2025\u20132026 reference its ongoing equity-method investment in OpenAI as a major shareholder, including gains such as $7.6 billion in Q2 FY2026 and losses such as $3.1 billion in Q1 FY2026."
    },
    {
     "canonical_id": "2a60a174808ef0cb-1",
@@ -6870,11 +6859,12 @@
      "454ed8f95aa6a6c1-1",
      "2a60a174808ef0cb-1",
      "1294788aea6f25c2-1",
+     "afe47d71f9279401-0",
      "c8026a48193445be-0",
      "46d5bb46c07c2a8d-1"
     ],
-    "name": "Microsoft\u2013OpenAI long-term strategic partnership (general references)",
-    "summary": "Microsoft and OpenAI filings and posts from 2025\u20132026 reference their ongoing long-term strategic partnership originally established in 2019, with no amount disclosed."
+    "name": "Microsoft\u2013OpenAI long-term strategic partnership",
+    "summary": "Microsoft and OpenAI maintain a long-term strategic partnership originally established in 2019, referenced in filings and posts from 2024 to 2026."
    },
    {
     "canonical_id": "bdec5f1caf874c20-0",
@@ -6882,27 +6872,21 @@
      "bdec5f1caf874c20-0",
      "a6851b08ec3149c6-1",
      "c8026a48193445be-1",
-     "04f97d4d9427bb01-4",
+     "04f97d4d9427bb01-4"
+    ],
+    "name": "Amended partnership: Azure as primary cloud (2026)",
+    "summary": "Under an amended partnership announced April 27, 2026, Microsoft remains OpenAI's primary cloud partner, with OpenAI products shipping first on Azure and Microsoft continuing to provide cloud services, including through Stargate."
+   },
+   {
+    "canonical_id": "0a5c2ded405276a0-0",
+    "member_ids": [
+     "0a5c2ded405276a0-0",
+     "afe47d71f9279401-1",
+     "2a60a174808ef0cb-2",
      "29ecb0fc5f0cd55e-2"
     ],
-    "name": "Amended partnership: Azure as OpenAI primary cloud",
-    "summary": "In April 2026 OpenAI announced that Microsoft remains its primary cloud partner with OpenAI products shipping first on Azure, later reiterated with first-party products hosted on Azure and cloud services including through Stargate; no amount disclosed."
-   },
-   {
-    "canonical_id": "e1e5d49dfdf5661f-3",
-    "member_ids": [
-     "e1e5d49dfdf5661f-3"
-    ],
-    "name": "MRC networking protocol collaboration",
-    "summary": "In May 2026 OpenAI partnered with AMD, Broadcom, Intel, Microsoft and NVIDIA to develop the MRC (Multipath Reliable Connection) GPU networking protocol."
-   },
-   {
-    "canonical_id": "46d5bb46c07c2a8d-0",
-    "member_ids": [
-     "46d5bb46c07c2a8d-0"
-    ],
-    "name": "Microsoft 365 access to GPT-5.6 via OpenAI API",
-    "summary": "On 2026-07-09 it was announced that Microsoft will access OpenAI models directly through the API to bring GPT-5.6 to Microsoft 365 customers."
+    "name": "OpenAI Azure cloud consumption",
+    "summary": "OpenAI is a major Azure customer, with Azure powering its workloads and the OpenAI API running on Azure, and OpenAI said in January 2025 it would continue increasing Azure consumption."
    },
    {
     "canonical_id": "19832c7e0924072a-0",
@@ -6910,8 +6894,16 @@
      "cd5ea81adb26a931-0",
      "19832c7e0924072a-0"
     ],
-    "name": "OpenAI use of Azure Cosmos DB for Habitat",
-    "summary": "In November 2026 OpenAI described being one of the largest users of Azure Cosmos DB, which underpins its Habitat storage system."
+    "name": "OpenAI use of Azure Cosmos DB",
+    "summary": "OpenAI uses Azure Cosmos DB for its Habitat storage and became one of the largest users of the service, per a November 2026 post."
+   },
+   {
+    "canonical_id": "e1e5d49dfdf5661f-3",
+    "member_ids": [
+     "e1e5d49dfdf5661f-3"
+    ],
+    "name": "MRC networking protocol collaboration",
+    "summary": "In May 2026 OpenAI partnered with AMD, Broadcom, Intel, Microsoft and NVIDIA to develop the MRC protocol for GPU networking in large training clusters."
    },
    {
     "canonical_id": "e1e5d49dfdf5661f-6",
@@ -6919,7 +6911,7 @@
      "e1e5d49dfdf5661f-6"
     ],
     "name": "OpenAI use of Microsoft Fairwater supercomputers",
-    "summary": "In November 2026 OpenAI said MRC is deployed in Microsoft's Fairwater supercomputers that it uses to train frontier models."
+    "summary": "OpenAI trains frontier models on Microsoft's Fairwater supercomputers, where its MRC protocol is deployed, per a November 2026 post."
    },
    {
     "canonical_id": "d43b6197db3167a7-1",
@@ -6927,10 +6919,26 @@
      "d43b6197db3167a7-1"
     ],
     "name": "Microsoft AI campuses built for OpenAI",
-    "summary": "In December 2026 OpenAI referenced AI campuses that Microsoft, one of its key providers, builds for it; no amount disclosed."
+    "summary": "In December 2026 OpenAI noted that Microsoft, a key provider, builds AI campuses for it that are covered by Microsoft's community-first AI commitments."
+   },
+   {
+    "canonical_id": "46d5bb46c07c2a8d-0",
+    "member_ids": [
+     "46d5bb46c07c2a8d-0"
+    ],
+    "name": "Microsoft 365 access to GPT-5.6 via OpenAI API",
+    "summary": "On July 9, 2026 it was announced that Microsoft will access OpenAI models directly through the API to bring GPT-5.6 to Microsoft 365 customers."
+   },
+   {
+    "canonical_id": "62af91f2aa7fc1a0-0",
+    "member_ids": [
+     "62af91f2aa7fc1a0-0"
+    ],
+    "name": "Microsoft Security Copilot uses OpenAI models",
+    "summary": "In March 2023 Microsoft said Security Copilot would provide ongoing access to the most advanced OpenAI models for security tasks."
    }
   ],
-  "hash": "bb61114ac29a"
+  "hash": "33437dc3b5ad"
  },
  "microsoft|oracle": {
   "deals": [
@@ -7156,117 +7164,13 @@
  "nscale|nvidia": {
   "deals": [
    {
-    "canonical_id": "55e7265b76e2f39c-5",
+    "canonical_id": "1543107e5ab43cc5-2",
     "member_ids": [
-     "55e7265b76e2f39c-5"
+     "1543107e5ab43cc5-2",
+     "c625d4d43a5c667d-2"
     ],
-    "name": "Nscale building with NVIDIA Vera CPUs",
-    "summary": "In November 2026, NVIDIA revealed that Nscale, among other AI natives and cloud providers, is building with NVIDIA Vera CPUs; no amount was disclosed."
-   },
-   {
-    "canonical_id": "6f725cae5f23bb54-1",
-    "member_ids": [
-     "6f725cae5f23bb54-1",
-     "785300d5d21fad97-1"
-    ],
-    "name": "Nscale Vera Rubin NVL72 deployment",
-    "summary": "In November 2026, Nscale brought online its first NVIDIA Vera Rubin NVL72 systems as part of its cloud, launching a global rollout; no amount was disclosed."
-   },
-   {
-    "canonical_id": "d60eee3f04b2bbd9-0",
-    "member_ids": [
-     "d60eee3f04b2bbd9-0"
-    ],
-    "name": "NVIDIA participation in two Nscale funding rounds",
-    "summary": "As of October 2026, Nscale stated that NVIDIA had participated in two Nscale funding rounds, with undisclosed amounts."
-   },
-   {
-    "canonical_id": "d60eee3f04b2bbd9-1",
-    "member_ids": [
-     "d60eee3f04b2bbd9-1"
-    ],
-    "name": "Nscale global GPU infrastructure commitment",
-    "summary": "As of October 2026, Nscale referenced one of the largest global commitments to NVIDIA accelerated computing GPU infrastructure, spanning hundreds of thousands of GPUs; no amount was disclosed."
-   },
-   {
-    "canonical_id": "22a3a9643ca1c0ca-0",
-    "member_ids": [
-     "22a3a9643ca1c0ca-0"
-    ],
-    "name": "Nscale UK 10,000 Blackwell GPU commitment",
-    "summary": "In June 2025, Nscale announced a commitment to build and deploy UK AI infrastructure with 10,000 NVIDIA Blackwell GPUs by 2026."
-   },
-   {
-    "canonical_id": "22a3a9643ca1c0ca-1",
-    "member_ids": [
-     "22a3a9643ca1c0ca-1"
-    ],
-    "name": "Nscale\u2013NVIDIA UK sovereign AI collaboration",
-    "summary": "In June 2025, Nscale announced it would collaborate with NVIDIA to accelerate the UK national AI strategy and support the Sovereign AI Industry Forum."
-   },
-   {
-    "canonical_id": "d842a2fb33250cac-0",
-    "member_ids": [
-     "d842a2fb33250cac-0"
-    ],
-    "name": "Nscale NVIDIA Exemplar Cloud status",
-    "summary": "As of October 2026, Nscale referenced its engineering collaboration with NVIDIA and achievement of NVIDIA Exemplar Cloud status."
-   },
-   {
-    "canonical_id": "9ffc326a3142b50e-0",
-    "member_ids": [
-     "9ffc326a3142b50e-0"
-    ],
-    "name": "Nscale use of NVIDIA Omniverse and DSX Sim",
-    "summary": "As of November 2026, Nscale is using NVIDIA Omniverse libraries and DSX Sim for digital-twin validation of AI infrastructure."
-   },
-   {
-    "canonical_id": "5cc0aac5cdc5d295-8",
-    "member_ids": [
-     "5cc0aac5cdc5d295-8"
-    ],
-    "name": "NVIDIA\u2013Nscale UK AI infrastructure",
-    "summary": "In a November 2025 filing, NVIDIA said it is working with partners including Nscale to build the UK's next generation of AI infrastructure, alongside a \u00a32 billion UK investment."
-   },
-   {
-    "canonical_id": "40383c8fd8762b1e-0",
-    "member_ids": [
-     "40383c8fd8762b1e-0"
-    ],
-    "name": "Nscale Iceland Blackwell Ultra deployment",
-    "summary": "In October 2026, Nscale announced an agreement featuring approximately 4,600 NVIDIA Blackwell Ultra GPUs for deployment at Verne's Icelandic campus in 2026."
-   },
-   {
-    "canonical_id": "c714de7bb67b8d9c-0",
-    "member_ids": [
-     "c714de7bb67b8d9c-0"
-    ],
-    "name": "NVIDIA $1B Nscale pre-IPO convertible notes",
-    "summary": "In September 2026, NVIDIA committed $1 billion to Nscale's pre-IPO convertible note financing, with funding expected in mid-November 2026."
-   },
-   {
-    "canonical_id": "878cefc177ea4ab4-1",
-    "member_ids": [
-     "878cefc177ea4ab4-1"
-    ],
-    "name": "Nscale Vera Rubin flagship deployment partnership",
-    "summary": "In March 2026, Nscale was positioned as global flagship deployment partner for the NVIDIA Vera Rubin architecture and NVIDIA DSX AI Factory."
-   },
-   {
-    "canonical_id": "8f007660d4025acb-0",
-    "member_ids": [
-     "8f007660d4025acb-0"
-    ],
-    "name": "Nscale 100,000+ Vera Rubin GPU deployment",
-    "summary": "In March 2026, Nscale announced it will deploy the NVIDIA Vera Rubin platform in 2027, bringing over 100,000 GPUs to Europe."
-   },
-   {
-    "canonical_id": "ac03d0d315a56b01-1",
-    "member_ids": [
-     "ac03d0d315a56b01-1"
-    ],
-    "name": "Nscale UK 58,640 NVIDIA GPU deployment",
-    "summary": "In September 2025, Nscale announced it will deploy up to 58,640 NVIDIA GPUs in the UK as part of plans to deploy 300,000 NVIDIA GPUs globally."
+    "name": "Nscale $1.1B Series B (NVIDIA participation)",
+    "summary": "NVIDIA participated in Nscale's $1.1B Series B led by Aker ASA, completed in September 2025."
    },
    {
     "canonical_id": "c64329ae07a552cc-2",
@@ -7274,47 +7178,130 @@
      "c64329ae07a552cc-2"
     ],
     "name": "Nscale $433M Pre-Series C SAFE",
-    "summary": "In October 2025, NVIDIA was among the backers of Nscale's $433M Pre-Series C SAFE; NVIDIA's amount was not disclosed."
-   },
-   {
-    "canonical_id": "48bfa2109bde28de-2",
-    "member_ids": [
-     "48bfa2109bde28de-2"
-    ],
-    "name": "Nscale\u2013NVIDIA general collaboration",
-    "summary": "Nscale referenced deepened collaborations with industry leaders including NVIDIA, without a date or amount."
-   },
-   {
-    "canonical_id": "c5394309a83bbe37-1",
-    "member_ids": [
-     "c5394309a83bbe37-1"
-    ],
-    "name": "Nscale NVIDIA GPU capacity for Singtel",
-    "summary": "In October 2026, Nscale referenced that Singtel will use Nscale's AMD and NVIDIA GPU capacity in Europe."
+    "summary": "NVIDIA was among the backers of Nscale's $433M Pre-Series C SAFE, completed around October 2025."
    },
    {
     "canonical_id": "40bbb372c27d47ab-1",
     "member_ids": [
-     "40bbb372c27d47ab-1"
+     "40bbb372c27d47ab-1",
+     "c625d4d43a5c667d-1"
     ],
-    "name": "Nscale $2B Series C",
-    "summary": "In March 2026, NVIDIA was among supporters of Nscale's $2B Series C round; NVIDIA's amount was not disclosed."
+    "name": "Nscale $2B Series C (NVIDIA participation)",
+    "summary": "NVIDIA participated in Nscale's $2B Series C led by Aker ASA and 8090 Industries, announced March 9, 2026."
    },
    {
-    "canonical_id": "1543107e5ab43cc5-2",
+    "canonical_id": "d60eee3f04b2bbd9-0",
     "member_ids": [
-     "1543107e5ab43cc5-2"
+     "d60eee3f04b2bbd9-0",
+     "018d9a5ef48ca436-3"
     ],
-    "name": "Nscale $1.1B Series B",
-    "summary": "In September 2025, NVIDIA participated in Nscale's $1.1B Series B led by Aker ASA; NVIDIA's amount was not disclosed."
+    "name": "NVIDIA investment in Nscale funding rounds (general)",
+    "summary": "General references to NVIDIA's participation in two Nscale funding rounds, with Nscale having raised more than $1B from backers including NVIDIA (referenced late 2026)."
    },
    {
-    "canonical_id": "1543107e5ab43cc5-5",
+    "canonical_id": "c714de7bb67b8d9c-0",
     "member_ids": [
-     "1543107e5ab43cc5-5"
+     "c714de7bb67b8d9c-0"
     ],
-    "name": "Stargate UK",
-    "summary": "Nscale, OpenAI and NVIDIA announced they are establishing Stargate UK, an infrastructure platform to deploy OpenAI technology in the UK, referenced in October 2026."
+    "name": "NVIDIA $1B commitment to Nscale pre-IPO convertible notes",
+    "summary": "NVIDIA committed $1B to Nscale's pre-IPO convertible note financing, announced September 25, 2026, with funding expected mid-November 2026 alongside an initial $2.36B tranche."
+   },
+   {
+    "canonical_id": "4ad2f031073a6d9f-3",
+    "member_ids": [
+     "4ad2f031073a6d9f-3"
+    ],
+    "name": "NVIDIA financial backstop for Nscale deployment",
+    "summary": "NVIDIA is reportedly serving as a financial backstop for Nscale's first deployment, per a December 2026 report."
+   },
+   {
+    "canonical_id": "22a3a9643ca1c0ca-0",
+    "member_ids": [
+     "22a3a9643ca1c0ca-0"
+    ],
+    "name": "Nscale UK 10,000 Blackwell GPU commitment",
+    "summary": "Nscale announced in June 2025 a commitment to build U.K. AI infrastructure with 10,000 NVIDIA Blackwell GPUs by 2026."
+   },
+   {
+    "canonical_id": "22a3a9643ca1c0ca-1",
+    "member_ids": [
+     "22a3a9643ca1c0ca-1"
+    ],
+    "name": "Nscale\u2013NVIDIA UK sovereign AI collaboration",
+    "summary": "Nscale announced in June 2025 a collaboration with NVIDIA to accelerate the UK national AI strategy and support the Sovereign AI Industry Forum."
+   },
+   {
+    "canonical_id": "5cc0aac5cdc5d295-8",
+    "member_ids": [
+     "5cc0aac5cdc5d295-8"
+    ],
+    "name": "NVIDIA\u2013Nscale UK AI infrastructure",
+    "summary": "An NVIDIA filing (November 2025) noted NVIDIA working with partners including Nscale to build the UK's next-generation AI infrastructure, alongside a \u00a32 billion UK investment."
+   },
+   {
+    "canonical_id": "ac03d0d315a56b01-1",
+    "member_ids": [
+     "ac03d0d315a56b01-1"
+    ],
+    "name": "Nscale UK deployment of up to 58,640 NVIDIA GPUs",
+    "summary": "Nscale announced on September 16, 2025 plans to deploy up to 58,640 NVIDIA GPUs in the UK as part of plans for 300,000 NVIDIA GPUs globally."
+   },
+   {
+    "canonical_id": "d60eee3f04b2bbd9-1",
+    "member_ids": [
+     "d60eee3f04b2bbd9-1"
+    ],
+    "name": "Nscale global NVIDIA GPU infrastructure commitment",
+    "summary": "Nscale referenced in October 2026 one of the largest global commitments to NVIDIA GPU infrastructure, spanning hundreds of thousands of GPUs."
+   },
+   {
+    "canonical_id": "1754d2fae6cfc45c-2",
+    "member_ids": [
+     "1754d2fae6cfc45c-2"
+    ],
+    "name": "Nscale ~200,000 NVIDIA chips for Microsoft",
+    "summary": "Nscale agreed to deploy around 200,000 NVIDIA AI chips under an expanded agreement with Microsoft across Europe and the US, as referenced in November 2026."
+   },
+   {
+    "canonical_id": "8f007660d4025acb-0",
+    "member_ids": [
+     "8f007660d4025acb-0"
+    ],
+    "name": "Nscale Vera Rubin 100,000+ GPU deployment in Europe",
+    "summary": "Nscale announced on March 16, 2026 it will deploy the NVIDIA Vera Rubin platform in 2027, bringing 100,000+ GPUs to Europe."
+   },
+   {
+    "canonical_id": "878cefc177ea4ab4-1",
+    "member_ids": [
+     "878cefc177ea4ab4-1"
+    ],
+    "name": "Nscale as NVIDIA Vera Rubin flagship deployment partner",
+    "summary": "On March 16, 2026 Nscale was positioned as global flagship deployment partner for NVIDIA Vera Rubin architecture and NVIDIA DSX AI Factory."
+   },
+   {
+    "canonical_id": "6f725cae5f23bb54-1",
+    "member_ids": [
+     "6f725cae5f23bb54-1",
+     "785300d5d21fad97-1"
+    ],
+    "name": "Nscale first NVIDIA Vera Rubin NVL72 systems online",
+    "summary": "Nscale brought online its first NVIDIA Vera Rubin NVL72 systems in November 2026, launching a global rollout."
+   },
+   {
+    "canonical_id": "03871930c1d935f0-1",
+    "member_ids": [
+     "03871930c1d935f0-1"
+    ],
+    "name": "Nscale Vera Rubin deployment at Monarch campus",
+    "summary": "Under an LOI with Microsoft, Nscale is to set up a 1.35GW GPU deployment at the Monarch Compute Campus, reported December 2026."
+   },
+   {
+    "canonical_id": "55e7265b76e2f39c-5",
+    "member_ids": [
+     "55e7265b76e2f39c-5"
+    ],
+    "name": "Nscale building with NVIDIA Vera CPUs",
+    "summary": "NVIDIA disclosed in November 2026 that Nscale is among companies building with NVIDIA Vera CPUs."
    },
    {
     "canonical_id": "e34137ad606053e0-0",
@@ -7322,18 +7309,66 @@
      "e34137ad606053e0-0"
     ],
     "name": "NVIDIA\u2013Nscale Vera CPU collaboration",
-    "summary": "In September 2026, NVIDIA and Nscale announced they are working together to bring NVIDIA Vera to Nscale's full-stack AI cloud platform."
+    "summary": "NVIDIA and Nscale announced on September 30, 2026 they are working together to bring NVIDIA Vera to Nscale's AI cloud platform."
+   },
+   {
+    "canonical_id": "9ffc326a3142b50e-0",
+    "member_ids": [
+     "9ffc326a3142b50e-0"
+    ],
+    "name": "Nscale use of NVIDIA Omniverse and DSX Sim",
+    "summary": "Nscale uses NVIDIA Omniverse libraries and DSX Sim for digital-twin validation of AI infrastructure, referenced November 2026."
+   },
+   {
+    "canonical_id": "40383c8fd8762b1e-0",
+    "member_ids": [
+     "40383c8fd8762b1e-0"
+    ],
+    "name": "Nscale Iceland Blackwell Ultra deployment",
+    "summary": "Nscale announced an agreement featuring about 4,600 NVIDIA Blackwell Ultra GPUs for deployment at Verne's Icelandic campus in 2026."
+   },
+   {
+    "canonical_id": "c5394309a83bbe37-1",
+    "member_ids": [
+     "c5394309a83bbe37-1"
+    ],
+    "name": "Nscale NVIDIA GPU capacity for Singtel",
+    "summary": "Singtel will leverage Nscale's NVIDIA GPU capacity in Europe, referenced October 2026."
    },
    {
     "canonical_id": "89120da003365e47-0",
     "member_ids": [
      "89120da003365e47-0"
     ],
-    "name": "Nscale NVIDIA-powered BT sovereign AI data centres",
-    "summary": "In October 2026, Nscale referenced a BT collaboration using Nscale's NVIDIA-powered AI data centres for UK sovereign compute."
+    "name": "Nscale NVIDIA-powered data centres for BT",
+    "summary": "Nscale's NVIDIA-powered AI data centres support a BT sovereign compute collaboration in the UK, referenced October 2026."
+   },
+   {
+    "canonical_id": "d842a2fb33250cac-0",
+    "member_ids": [
+     "d842a2fb33250cac-0"
+    ],
+    "name": "Nscale NVIDIA Exemplar Cloud status",
+    "summary": "Nscale achieved NVIDIA Exemplar Cloud status reflecting deep engineering collaboration, referenced October 2026."
+   },
+   {
+    "canonical_id": "48bfa2109bde28de-2",
+    "member_ids": [
+     "48bfa2109bde28de-2"
+    ],
+    "name": "Nscale\u2013NVIDIA collaboration (general)",
+    "summary": "Nscale referenced deepened collaborations with industry leaders including NVIDIA."
+   },
+   {
+    "canonical_id": "1543107e5ab43cc5-5",
+    "member_ids": [
+     "1543107e5ab43cc5-5"
+    ],
+    "name": "Stargate UK",
+    "summary": "Nscale, OpenAI and NVIDIA announced they are establishing Stargate UK, an infrastructure platform to deploy OpenAI technology in the UK."
    }
   ],
-  "hash": "c340227e67c0"
+  "hash": "4b882c59815f"
  },
  "nscale|openai": {
   "deals": [
@@ -7395,13 +7430,13 @@
  "nvidia|openai": {
   "deals": [
    {
-    "canonical_id": "4d70e24edc800d10-1",
+    "canonical_id": "55e7265b76e2f39c-2",
     "member_ids": [
      "55e7265b76e2f39c-2",
      "4d70e24edc800d10-1"
     ],
-    "name": "OpenAI deployment of NVIDIA Vera CPUs",
-    "summary": "In November 2026 filings, NVIDIA said OpenAI is building with and has deployed in production NVIDIA's Arm-based Vera CPU platform; terms were not disclosed."
+    "name": "OpenAI use of NVIDIA Vera CPUs",
+    "summary": "OpenAI is building with and has deployed NVIDIA's Arm-based Vera CPUs in production, as NVIDIA reported in November 2026; no amount was disclosed."
    },
    {
     "canonical_id": "0a905bb25cd480f8-0",
@@ -7410,7 +7445,7 @@
      "912985399082470d-1"
     ],
     "name": "NVIDIA adoption of OpenAI Codex",
-    "summary": "OpenAI reported in December 2026 that NVIDIA has adopted Codex for its workforce, with engineers using it as their default tool for complex engineering work; terms were not disclosed."
+    "summary": "NVIDIA has adopted OpenAI's Codex for its workforce, and its engineers use it as their default tool for complex engineering work, as OpenAI referenced in December 2026; no amount was disclosed."
    },
    {
     "canonical_id": "0a905bb25cd480f8-1",
@@ -7418,15 +7453,15 @@
      "0a905bb25cd480f8-1"
     ],
     "name": "OpenAI Codex on NVIDIA GB200/GB300",
-    "summary": "OpenAI stated in December 2026 that Codex, built on GPT-5.5, runs in production on NVIDIA GB200 and GB300 infrastructure; terms were not disclosed."
+    "summary": "OpenAI runs Codex in production on NVIDIA GB200 and GB300 infrastructure, as referenced in December 2026; no amount was disclosed."
    },
    {
     "canonical_id": "e1e5d49dfdf5661f-7",
     "member_ids": [
      "e1e5d49dfdf5661f-7"
     ],
-    "name": "OpenAI use of NVIDIA GB200 supercomputers",
-    "summary": "OpenAI referenced in November 2026 that it trains frontier models on its largest NVIDIA GB200 supercomputers, including the OCI site in Abilene, Texas and Microsoft's Fairwater; terms were not disclosed."
+    "name": "OpenAI GB200 training supercomputers",
+    "summary": "OpenAI uses NVIDIA GB200 supercomputers to train frontier models, including at its OCI site in Abilene, Texas, and in Microsoft's Fairwater supercomputers, as referenced in November 2026."
    },
    {
     "canonical_id": "0a5c2ded405276a0-1",
@@ -7434,7 +7469,7 @@
      "0a5c2ded405276a0-1"
     ],
     "name": "Stargate collaboration",
-    "summary": "On January 21, 2025, OpenAI announced that Oracle, NVIDIA and OpenAI will closely collaborate to build and operate the Stargate computing system; terms were not disclosed."
+    "summary": "On January 21, 2025, OpenAI announced that Oracle, NVIDIA and OpenAI would collaborate closely to build and operate the Stargate computing system; no amount was disclosed."
    },
    {
     "canonical_id": "c42e4ff389b95dd1-1",
@@ -7442,7 +7477,7 @@
      "c42e4ff389b95dd1-1"
     ],
     "name": "Stargate UK",
-    "summary": "On September 16, 2025, OpenAI announced Stargate UK, an AI infrastructure partnership with NVIDIA and Nscale to strengthen UK sovereign compute; terms were not disclosed."
+    "summary": "On September 16, 2025, OpenAI announced Stargate UK, an AI infrastructure partnership with NVIDIA and Nscale to strengthen the UK's sovereign compute capabilities."
    },
    {
     "canonical_id": "e1e5d49dfdf5661f-4",
@@ -7450,46 +7485,57 @@
      "e1e5d49dfdf5661f-4"
     ],
     "name": "MRC networking protocol collaboration",
-    "summary": "In May 2026, OpenAI announced it partnered with AMD, Broadcom, Intel, Microsoft and NVIDIA to develop the Multipath Reliable Connection (MRC) GPU networking protocol; terms were not disclosed."
+    "summary": "OpenAI partnered with AMD, Broadcom, Intel, Microsoft and NVIDIA to develop the Multipath Reliable Connection (MRC) GPU networking protocol, as announced on May 5, 2026."
+   },
+   {
+    "canonical_id": "b33ba03bcd0a3812-1",
+    "member_ids": [
+     "f336bbf37bfb759c-0",
+     "b33ba03bcd0a3812-1"
+    ],
+    "name": "Stargate UAE",
+    "summary": "In May 2025, OpenAI and partners including NVIDIA, G42, Oracle, Cisco and SoftBank announced Stargate UAE, an AI infrastructure cluster in Abu Dhabi; no amount was disclosed."
    },
    {
     "canonical_id": "78cf6ec3fae75d65-0",
     "member_ids": [
      "78cf6ec3fae75d65-0",
      "e572b72922fd7d45-0",
+     "1bcb01782baf87ac-2",
      "58ee6b67e369e383-2"
     ],
     "name": "NVIDIA up to $100B investment in OpenAI",
-    "summary": "On September 22, 2025, NVIDIA signed a letter of intent to invest up to $100 billion in OpenAI as new NVIDIA systems are deployed."
+    "summary": "On September 22, 2025, NVIDIA announced a letter of intent to invest up to $100 billion in OpenAI as new NVIDIA systems are deployed."
    },
    {
     "canonical_id": "3caacfdc0652ec5f-4",
     "member_ids": [
      "3caacfdc0652ec5f-4"
     ],
-    "name": "NVIDIA as OpenAI investor",
-    "summary": "A February 2026 SEC filing referenced NVIDIA Corporation as an investor in OpenAI; the amount was not disclosed."
+    "name": "NVIDIA as OpenAI investor (filing reference)",
+    "summary": "A February 2026 SEC filing references NVIDIA Corporation as an investor in OpenAI, with no amount disclosed."
    },
    {
     "canonical_id": "78cf6ec3fae75d65-1",
     "member_ids": [
      "78cf6ec3fae75d65-1",
-     "5cc0aac5cdc5d295-0"
+     "5cc0aac5cdc5d295-0",
+     "1bcb01782baf87ac-3"
     ],
-    "name": "OpenAI\u2013NVIDIA 10 GW systems deployment",
+    "name": "OpenAI 10 GW NVIDIA systems deployment",
     "summary": "On September 22, 2025, NVIDIA and OpenAI announced a letter of intent to deploy at least 10 gigawatts of NVIDIA systems for OpenAI's next-generation AI infrastructure."
    },
    {
     "canonical_id": "011bd37abc2f84a2-0",
     "member_ids": [
      "011bd37abc2f84a2-0",
+     "335c320fbf41b761-0",
      "81e32d74b6ee19cf-0",
      "1baf34d5070f8973-0",
-     "335c320fbf41b761-0",
      "0e00f60145d8393e-0"
     ],
-    "name": "NVIDIA lease guarantees for OpenAI at PORTS-Pike campus",
-    "summary": "On August 17, 2026, NVIDIA announced guarantees capped at $105 billion for OpenAI's 20-year leases at SB Energy's PORTS-Pike (Portsmouth) campus in Ohio, which will host NVIDIA compute with OpenAI as the customer."
+    "name": "NVIDIA PORTS-Pike lease guarantees for OpenAI",
+    "summary": "On August 17, 2026, NVIDIA announced guarantees, capped at $105 billion, of OpenAI's 20-year leases at SB Energy's PORTS-Pike campus in Ohio, which will host NVIDIA compute with OpenAI as the customer."
    },
    {
     "canonical_id": "011bd37abc2f84a2-1",
@@ -7497,34 +7543,18 @@
      "011bd37abc2f84a2-1"
     ],
     "name": "OpenAI 4.25 GW DSX deployment at Portsmouth Site",
-    "summary": "On August 17, 2026, it was announced that OpenAI, as tenant, will use about 4.25 GW of IT load capacity at the Portsmouth Site to deploy NVIDIA's full-stack DSX AI factory platform."
-   },
-   {
-    "canonical_id": "f336bbf37bfb759c-0",
-    "member_ids": [
-     "f336bbf37bfb759c-0"
-    ],
-    "name": "Stargate UAE (NVIDIA filing)",
-    "summary": "NVIDIA reported in May 2025 the unveiling of Stargate UAE, an AI infrastructure cluster in Abu Dhabi with partners G42, OpenAI, Oracle, SoftBank Group and Cisco; terms were not disclosed."
-   },
-   {
-    "canonical_id": "b33ba03bcd0a3812-1",
-    "member_ids": [
-     "b33ba03bcd0a3812-1"
-    ],
-    "name": "Stargate UAE (OpenAI announcement)",
-    "summary": "On May 22, 2025, OpenAI announced the Stargate UAE agreement with partners G42, Oracle, NVIDIA, Cisco and SoftBank; terms were not disclosed."
+    "summary": "On August 17, 2026, it was announced that OpenAI, as tenant, will use about 4.25 gigawatts of IT load at the Portsmouth Site to deploy NVIDIA's full-stack DSX AI factory platform."
    },
    {
     "canonical_id": "ee583b1238ced650-0",
     "member_ids": [
      "ee583b1238ced650-0"
     ],
-    "name": "OpenAI open-weight models on NVIDIA RTX",
-    "summary": "In August 2025, NVIDIA partnered with OpenAI on launching its open-weight models optimized for RTX GPUs for local inference; terms were not disclosed."
+    "name": "OpenAI open-weight models on RTX GPUs",
+    "summary": "In August 2025, NVIDIA reported that it partnered with OpenAI on the launch of OpenAI's open-weight models optimized for local inference on RTX GPUs."
    }
   ],
-  "hash": "aded80cd7789"
+  "hash": "fcdb698aa800"
  },
  "nvidia|oracle": {
   "deals": [
@@ -7632,24 +7662,24 @@
  "nvidia|samsung": {
   "deals": [
    {
-    "canonical_id": "43edea9475782f7f-1",
+    "canonical_id": "0b4ac4560dd9c702-2",
     "member_ids": [
      "0b4ac4560dd9c702-2",
-     "262eb2407b8f24e2-1",
+     "43edea9475782f7f-1",
      "8442e03e253cfbae-1",
-     "43edea9475782f7f-1"
+     "262eb2407b8f24e2-1"
     ],
     "name": "Nvidia\u2013Samsung wafer foundry supply",
-    "summary": "Nvidia uses Samsung Electronics as a foundry to produce its semiconductor wafers, as referenced in Nvidia SEC filings from 2023 through 2026; the amount is not disclosed."
+    "summary": "Nvidia uses Samsung Electronics, alongside TSMC, as a foundry to produce its semiconductor wafers, as referenced in SEC filings from February 2023 through February 2026, with no amount disclosed."
    },
    {
     "canonical_id": "43edea9475782f7f-4",
     "member_ids": [
-     "262eb2407b8f24e2-4",
-     "43edea9475782f7f-4"
+     "43edea9475782f7f-4",
+     "262eb2407b8f24e2-4"
     ],
     "name": "Nvidia\u2013Samsung memory supply",
-    "summary": "Nvidia purchases memory from Samsung, alongside SK Hynix and Micron, as referenced in Nvidia SEC filings from 2024 and 2026; the amount is not disclosed."
+    "summary": "Nvidia purchases memory from Samsung, alongside Micron and SK Hynix, as referenced in SEC filings dated February 2024 and February 2026, with no amount disclosed."
    },
    {
     "canonical_id": "0f1351ca42d5c247-1",
@@ -7657,10 +7687,34 @@
      "0f1351ca42d5c247-1"
     ],
     "name": "Samsung HBM4 supply to Nvidia",
-    "summary": "In January 2026, sources said Nvidia had completed quality tests of Samsung's sixth-generation HBM4, with official supply slated to begin the following month; the amount is not disclosed."
+    "summary": "In January 2026, sources reported that Nvidia completed quality tests of Samsung's sixth-generation HBM4 memory, with official supply slated to begin the following month; no amount was disclosed."
+   },
+   {
+    "canonical_id": "ccf0bd70ca5bf9ee-0",
+    "member_ids": [
+     "ccf0bd70ca5bf9ee-0"
+    ],
+    "name": "Samsung HBM3E 12-Hi supply to Nvidia",
+    "summary": "In August 2025, Samsung was reported to supply 30,000 to 50,000 units of HBM3E 12-Hi memory to Nvidia for liquid-cooled AI servers including Blackwell Ultra GPUs; no dollar amount was disclosed."
+   },
+   {
+    "canonical_id": "16862d1a806240ef-0",
+    "member_ids": [
+     "16862d1a806240ef-0"
+    ],
+    "name": "Samsung AI factory with 50,000 Nvidia Blackwell GPUs",
+    "summary": "In October 2025, Samsung announced it is building an AI factory using 50,000 Nvidia Blackwell server GPUs and other Nvidia technologies to make its own chips; no amount was disclosed."
+   },
+   {
+    "canonical_id": "16862d1a806240ef-1",
+    "member_ids": [
+     "16862d1a806240ef-1"
+    ],
+    "name": "Nvidia\u2013Samsung AI chipmaking lithography collaboration",
+    "summary": "In October 2025, Nvidia announced it will help Samsung adapt its chipmaking lithography platform to run on Nvidia GPUs, reportedly yielding 20 times greater performance; no amount was disclosed."
    }
   ],
-  "hash": "0caeda230156"
+  "hash": "bf717becb27f"
  },
  "nvidia|sk hynix": {
   "deals": [
@@ -7843,23 +7897,55 @@
  "nvidia|xai": {
   "deals": [
    {
+    "canonical_id": "92ecb09fe2e33a28-0",
+    "member_ids": [
+     "92ecb09fe2e33a28-0"
+    ],
+    "name": "xAI Colossus on 100,000 NVIDIA Hopper GPUs",
+    "summary": "As referenced in a November 20, 2024 filing, NVIDIA accelerated xAI's Colossus supercomputer cluster using 100,000 NVIDIA Hopper GPUs with the Spectrum-X Ethernet networking platform; the amount was not disclosed."
+   },
+   {
+    "canonical_id": "493bf5935edae08d-3",
+    "member_ids": [
+     "493bf5935edae08d-3"
+    ],
+    "name": "Colossus expansion to 200,000 Hopper GPUs",
+    "summary": "On December 23, 2024, xAI said it would double Colossus to a combined total of 200,000 NVIDIA Hopper GPUs; the amount was not disclosed."
+   },
+   {
+    "canonical_id": "493bf5935edae08d-1",
+    "member_ids": [
+     "493bf5935edae08d-1"
+    ],
+    "name": "NVIDIA participation in xAI $6B Series C",
+    "summary": "NVIDIA participated as a strategic investor in xAI's $6B Series C, announced as completed on December 23, 2024; NVIDIA's own contribution was not disclosed."
+   },
+   {
+    "canonical_id": "1920ede27f851beb-3",
+    "member_ids": [
+     "1920ede27f851beb-3"
+    ],
+    "name": "xAI ongoing NVIDIA chip purchases",
+    "summary": "As reported around July 1, 2025, Musk said xAI would continue buying chips from Nvidia and AMD while planning a 1 million GPU facility outside Memphis; the amount was not disclosed."
+   },
+   {
     "canonical_id": "5cc0aac5cdc5d295-6",
     "member_ids": [
      "5cc0aac5cdc5d295-6"
     ],
     "name": "NVIDIA\u2013xAI America AI infrastructure partnership",
-    "summary": "NVIDIA referenced in a 2025-11-19 SEC filing a partnership with xAI, among other industry leaders, to build America's AI infrastructure with hundreds of thousands of NVIDIA GPUs; no amount was disclosed."
+    "summary": "As referenced in a November 19, 2025 filing, NVIDIA partnered with xAI, among others, to build America's AI infrastructure with hundreds of thousands of NVIDIA GPUs; the terms were not disclosed."
    },
    {
-    "canonical_id": "92ecb09fe2e33a28-0",
+    "canonical_id": "6605bff5a0150a28-1",
     "member_ids": [
-     "92ecb09fe2e33a28-0"
+     "6605bff5a0150a28-1"
     ],
-    "name": "xAI Colossus on NVIDIA Hopper GPUs",
-    "summary": "A 2024-11-20 SEC filing states that xAI's Colossus supercomputer cluster was built as an NVIDIA customer, using 100,000 NVIDIA Hopper GPUs with NVIDIA Spectrum-X Ethernet networking; no amount was disclosed."
+    "name": "NVIDIA participation in xAI $20B Series E",
+    "summary": "NVIDIA was a strategic investor in xAI's $20B Series E, announced as completed on January 6, 2026; NVIDIA's own contribution was not disclosed."
    }
   ],
-  "hash": "418322a39b89"
+  "hash": "9a847b0e0250"
  },
  "openai|oracle": {
   "deals": [
@@ -7870,18 +7956,19 @@
      "31005ea2ff402919-4"
     ],
     "name": "Stargate launch collaboration",
-    "summary": "In January 2025 OpenAI launched Stargate, with Oracle (alongside NVIDIA, SoftBank and MGX) collaborating to build and operate the computing system; no amount was disclosed."
+    "summary": "In January 2025 OpenAI launched Stargate with partners including Oracle, SoftBank, NVIDIA and MGX, with Oracle collaborating to build and operate the computing system; no amount was disclosed."
    },
    {
     "canonical_id": "04f97d4d9427bb01-0",
     "member_ids": [
      "04f97d4d9427bb01-0",
      "c2f6478af5a3264b-0",
-     "e6be772ebc0265da-0",
-     "ace66a04252e12ba-2"
+     "b024a016c2c1a1eb-1",
+     "ace66a04252e12ba-2",
+     "e6be772ebc0265da-0"
     ],
     "name": "OpenAI\u2013Oracle 4.5 GW Stargate agreement",
-    "summary": "In July 2025 OpenAI and Oracle agreed to develop up to 4.5 GW of additional Stargate data center capacity in the U.S., later described as a partnership exceeding $300 billion over five years."
+    "summary": "In July 2025 OpenAI and Oracle agreed to develop up to 4.5 GW of additional US Stargate data center capacity, a partnership later described as exceeding $300 billion over five years, including a Michigan campus announced in October 2025."
    },
    {
     "canonical_id": "c602d53b0b0679e9-0",
@@ -7889,8 +7976,8 @@
      "c602d53b0b0679e9-0",
      "d43b6197db3167a7-0"
     ],
-    "name": "Stargate Michigan data center",
-    "summary": "OpenAI and partners including Oracle and Related Digital broke ground on the Stargate Michigan (The Barn) data center in June 2026, with power supplied in coordination with DTE Energy; no amount disclosed."
+    "name": "Stargate Michigan campus",
+    "summary": "OpenAI and partners including Oracle and Related Digital broke ground on the Stargate Michigan data center in June 2026, with power supplied via DTE Energy; no amount was disclosed."
    },
    {
     "canonical_id": "0f4b133b8bfc4351-0",
@@ -7908,15 +7995,15 @@
      "f527798efe88f10a-0"
     ],
     "name": "OpenAI models on OCI marketplace",
-    "summary": "In June 2026 OpenAI and Oracle partnered to make OpenAI frontier models and Codex easier to access for OCI customers; no amount disclosed."
+    "summary": "In June 2026 OpenAI and Oracle partnered to make OpenAI frontier models and Codex easier to access for OCI customers; no amount was disclosed."
    },
    {
     "canonical_id": "b33ba03bcd0a3812-0",
     "member_ids": [
      "b33ba03bcd0a3812-0"
     ],
-    "name": "Stargate UAE partnership",
-    "summary": "In May 2025 OpenAI announced Stargate UAE with partners including G42, Oracle, NVIDIA, Cisco and SoftBank; no amount disclosed."
+    "name": "Stargate UAE",
+    "summary": "In May 2025 OpenAI announced Stargate UAE with partners including G42, Oracle, NVIDIA, Cisco and SoftBank; no amount was disclosed."
    },
    {
     "canonical_id": "06d675c4eb1ed046-0",
@@ -7924,7 +8011,7 @@
      "06d675c4eb1ed046-0"
     ],
     "name": "OpenAI selects OCI to extend Azure",
-    "summary": "In June 2024 Oracle announced OpenAI chose OCI to extend the Microsoft Azure AI platform; no amount disclosed."
+    "summary": "In June 2024 OpenAI selected Oracle Cloud Infrastructure to extend the Microsoft Azure AI platform; no amount was disclosed."
    },
    {
     "canonical_id": "40b58339fb54c155-0",
@@ -7933,7 +8020,7 @@
      "29ecb0fc5f0cd55e-3"
     ],
     "name": "OpenAI\u2013Oracle cloud agreement",
-    "summary": "Oracle disclosed in a March 2025 SEC filing that it had signed a cloud agreement with OpenAI, later referenced as one of OpenAI's commercial deals; no amount disclosed."
+    "summary": "Oracle disclosed in March 2025 that it had signed a cloud agreement with OpenAI, later referenced as one of OpenAI's commercial infrastructure deals; no amount was disclosed."
    },
    {
     "canonical_id": "5837bd0cc25ae6c8-0",
@@ -7941,18 +8028,18 @@
      "5837bd0cc25ae6c8-0"
     ],
     "name": "Oracle apps in ChatGPT partnership",
-    "summary": "In October 2026 OpenAI and Oracle expanded their partnership to bring Oracle applications and data into ChatGPT and power Oracle products with OpenAI models; no amount disclosed."
+    "summary": "In October 2026 OpenAI and Oracle expanded their partnership to bring Oracle applications and data into ChatGPT and power Oracle products with OpenAI models; no amount was disclosed."
    },
    {
     "canonical_id": "5837bd0cc25ae6c8-1",
     "member_ids": [
      "5837bd0cc25ae6c8-1"
     ],
-    "name": "Oracle uses OpenAI API, ChatGPT Work and Codex",
-    "summary": "As of October 2026 Oracle is a commercial customer of OpenAI across the OpenAI API, ChatGPT Work and Codex; no amount disclosed."
+    "name": "Oracle as OpenAI customer",
+    "summary": "As of October 2026 Oracle has a commercial relationship as a customer of OpenAI's API, ChatGPT Work and Codex; no amount was disclosed."
    }
   ],
-  "hash": "81d724411ad2"
+  "hash": "5c99d2d9dc80"
  },
  "openai|samsung": {
   "deals": [
@@ -7962,44 +8049,48 @@
      "44b4751869da4793-0"
     ],
     "name": "Samsung ChatGPT Enterprise and Codex deployment",
-    "summary": "Samsung Electronics announced on 2026-06-21 that it is deploying OpenAI's ChatGPT Enterprise and Codex to its employees worldwide, with no amount disclosed."
+    "summary": "Samsung Electronics announced on 2026-06-21 that it is deploying OpenAI's ChatGPT Enterprise and Codex to its employees worldwide; terms were not disclosed."
    },
    {
     "canonical_id": "31005ea2ff402919-0",
     "member_ids": [
      "31005ea2ff402919-0",
      "ace66a04252e12ba-0",
+     "1c1a905ba29b05b9-0",
      "44b4751869da4793-1"
     ],
-    "name": "Samsung\u2013OpenAI Stargate memory chip LOI",
-    "summary": "On 2025-10-01 Samsung signed a letter of intent to supply OpenAI with high-bandwidth DRAM and other memory chips for Stargate, with Samsung and SK Hynix together targeting around 900,000 DRAM wafer starts a month; no amount was disclosed."
+    "name": "Samsung Stargate memory chip supply LOI",
+    "summary": "In October 2025 Samsung Electronics signed a letter of intent to supply OpenAI with memory chips, including high-bandwidth and low-power DRAM, for Stargate (part of a roughly 900,000 DRAM wafer starts per month target with SK Hynix); the amount was not disclosed."
    },
    {
     "canonical_id": "74a96b4d108fe9ce-0",
     "member_ids": [
      "74a96b4d108fe9ce-0",
-     "31005ea2ff402919-2"
+     "31005ea2ff402919-2",
+     "1c1a905ba29b05b9-2",
+     "ea45b91ca63dd230-0"
     ],
-    "name": "Samsung\u2013OpenAI Stargate strategic partnership",
-    "summary": "On 2025-10-01 Samsung and OpenAI announced a strategic partnership under OpenAI's Stargate initiative, including collaboration on the design, development and operation of Stargate data centers and services for businesses integrating OpenAI models; no amount was disclosed."
+    "name": "Samsung\u2013OpenAI Stargate AI infrastructure partnership",
+    "summary": "On 2025-10-01 Samsung and OpenAI announced a strategic partnership LOI under OpenAI's Stargate initiative, signed by Lee Jae-yong and Sam Altman and covering semiconductors, data centers, cloud and marine engineering across Samsung Electronics, SDS, C&T and Heavy Industries; terms were not disclosed."
    }
   ],
-  "hash": "b3a09d9353e3"
+  "hash": "112a3e7c75ef"
  },
  "openai|sk hynix": {
   "deals": [
    {
-    "canonical_id": "74a96b4d108fe9ce-1",
+    "canonical_id": "1c1a905ba29b05b9-1",
     "member_ids": [
      "31005ea2ff402919-1",
      "74a96b4d108fe9ce-1",
-     "ace66a04252e12ba-1"
+     "ace66a04252e12ba-1",
+     "1c1a905ba29b05b9-1"
     ],
-    "name": "OpenAI\u2013SK hynix Stargate memory chip LOI",
-    "summary": "Around October 1, 2025, SK hynix (alongside Samsung) signed a letter of intent with OpenAI to supply advanced memory chips for Stargate, targeting about 900,000 DRAM wafer starts per month; no financial terms were disclosed."
+    "name": "OpenAI\u2013SK hynix Stargate memory LOI",
+    "summary": "On October 1, 2025, SK hynix signed a letter of intent with OpenAI to supply HBM and other memory chips for the Stargate project, with Samsung and SK hynix targeting 900,000 DRAM wafer starts per month; the amount was not disclosed."
    }
   ],
-  "hash": "8c64ddbc262c"
+  "hash": "de13c8939bef"
  },
  "openai|softbank": {
   "deals": [
@@ -8010,8 +8101,8 @@
      "29ecb0fc5f0cd55e-4",
      "04f97d4d9427bb01-2"
     ],
-    "name": "Stargate project partnership (OpenAI-side references)",
-    "summary": "OpenAI launched Stargate in January in partnership with SoftBank, Oracle and MGX, later described as a joint venture with SoftBank; no amount disclosed."
+    "name": "Stargate partnership (OpenAI\u2013SoftBank)",
+    "summary": "OpenAI launched Stargate in January in partnership with SoftBank, Oracle and MGX, described as a joint venture with SoftBank; no amount disclosed."
    },
    {
     "canonical_id": "940a76cd4415e056-1",
@@ -8027,16 +8118,8 @@
     "member_ids": [
      "c2f6478af5a3264b-1"
     ],
-    "name": "SoftBank\u2013OpenAI Stargate sites (Lordstown, Milam County)",
-    "summary": "On 2025-09-23 SoftBank and OpenAI announced Stargate sites in Lordstown and Milam County, developed through a partnership that can scale to multiple gigawatts of AI infrastructure."
-   },
-   {
-    "canonical_id": "b33ba03bcd0a3812-3",
-    "member_ids": [
-     "b33ba03bcd0a3812-3"
-    ],
-    "name": "Stargate UAE partnership",
-    "summary": "On 2025-05-22 OpenAI announced Stargate UAE with partners including G42, Oracle, NVIDIA, Cisco and SoftBank; no amount disclosed."
+    "name": "Stargate sites Lordstown and Milam County",
+    "summary": "On 2025-09-23 SoftBank and OpenAI announced Stargate sites in Lordstown and Milam County to be developed through a partnership scalable to multiple gigawatts."
    },
    {
     "canonical_id": "4d9fa55a8439970b-0",
@@ -8044,15 +8127,15 @@
      "4d9fa55a8439970b-0"
     ],
     "name": "OpenAI\u2013SoftBank\u2013SB Energy data center build partnership",
-    "summary": "On 2026-01-09 OpenAI, SoftBank Group and SB Energy formed a non-exclusive preferred partnership to develop a new model for data center builds; no amount disclosed."
+    "summary": "On 2026-01-09 OpenAI, SoftBank Group and SB Energy formed a non-exclusive preferred partnership to develop a new model for AI data center builds; no amount disclosed."
    },
    {
-    "canonical_id": "c96b82f2d74a9271-0",
+    "canonical_id": "b33ba03bcd0a3812-3",
     "member_ids": [
-     "c96b82f2d74a9271-0"
+     "b33ba03bcd0a3812-3"
     ],
-    "name": "OpenAI $40B funding round with SoftBank",
-    "summary": "On 2025-03-31 OpenAI announced a $40B funding round in partnership with SoftBank Group; SoftBank's specific amount not disclosed."
+    "name": "Stargate UAE partnership",
+    "summary": "On 2025-05-22 OpenAI announced the Stargate UAE agreement with partners including G42, Oracle, NVIDIA, Cisco and SoftBank."
    },
    {
     "canonical_id": "eee2e9e7f1c4129a-0",
@@ -8062,7 +8145,7 @@
      "3caacfdc0652ec5f-3"
     ],
     "name": "SoftBank $30B follow-on investment in OpenAI",
-    "summary": "On 2026-02-27 SoftBank Group entered a definitive agreement with OpenAI Group PBC to make follow-on investments of $30.0B via SoftBank Vision Fund 2."
+    "summary": "On February 27, 2026 SoftBank Group entered a definitive agreement with OpenAI Group PBC to make follow-on investments of $30.0 billion via SoftBank Vision Fund 2."
    },
    {
     "canonical_id": "c93724f4a2affae4-0",
@@ -8071,10 +8154,19 @@
      "faad44abe9bffb42-1"
     ],
     "name": "SoftBank follow-on investment first tranche",
-    "summary": "On 2026-04-01 SoftBank Group executed the first tranche of its follow-on investment in OpenAI, totaling $10.0B."
+    "summary": "On April 1, 2026 SoftBank Group executed the $10.0 billion first tranche of its follow-on investment in OpenAI."
+   },
+   {
+    "canonical_id": "c96b82f2d74a9271-0",
+    "member_ids": [
+     "c96b82f2d74a9271-0",
+     "1920ede27f851beb-1"
+    ],
+    "name": "OpenAI $40B funding round with SoftBank",
+    "summary": "On 2025-03-31 OpenAI announced a funding round in partnership with SoftBank Group, which was later cited as one of OpenAI's big investors."
    }
   ],
-  "hash": "7d3d3a07f2c5"
+  "hash": "780ddae4a745"
  },
  "oracle|softbank": {
   "deals": [

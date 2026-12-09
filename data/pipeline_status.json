@@ -1,11 +1,13 @@
 {
- "last_run": "2026-12-09T04:51:19Z",
+ "last_run": "2026-12-09T06:05:45Z",
  "last_mode": "maintenance",
  "last_budget": {
-  "run_id": "20261209T045108",
-  "cap_usd": 0.0,
-  "spent_usd": 0.0,
-  "by_stage": {}
+  "run_id": "20261209T060256",
+  "cap_usd": 1.0,
+  "spent_usd": 0.5616,
+  "by_stage": {
+   "resolve": 0.5616
+  }
  },
  "corpus_documents": 2473,
  "corpus_by_source": {
@@ -18,13 +20,26 @@
   "mode": "maintenance",
   "since": "2026-11-25",
   "stages": [
+   "build",
    "analytics"
   ],
+  "build": {
+   "extracted_rows": 2220,
+   "verified_rows": 2217,
+   "quote_exact": 2220,
+   "quote_fuzzy": 0,
+   "quote_missing": 0,
+   "amount_removed": 18,
+   "amount_grounded": 389,
+   "deals": 839,
+   "financing_deals": 248,
+   "deals_with_amount": 109
+  },
   "analytics": {
    "loops": 40,
-   "event_study_n": 221
+   "event_study_n": 218
   }
  },
- "last_data_refresh": "2026-12-09T03:53:44Z",
- "total_llm_usd": 36.55
+ "last_data_refresh": "2026-12-09T06:05:45Z",
+ "total_llm_usd": 37.11
 }

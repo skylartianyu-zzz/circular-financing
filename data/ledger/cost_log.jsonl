@@ -3989,3 +3989,12 @@
 {"run_id": "20261209T044005", "stage": "shadow", "model": "claude-opus-5-5", "batch": true, "id": "344c9815461e19fa", "usd": 0.00756, "in": 453, "out": 641, "cache_read": 2437, "cache_write": 0}
 {"run_id": "20261209T044005", "stage": "shadow", "model": "claude-opus-5-5", "batch": true, "id": "22fb51332b60ea36", "usd": 0.002264, "in": 530, "out": 96, "cache_read": 2437, "cache_write": 0}
 {"run_id": "20261209T044005", "stage": "shadow", "model": "claude-opus-5-5", "batch": true, "id": "805fce9d00f3f1ec", "usd": 0.012794, "in": 2900, "out": 675, "cache_read": 2437, "cache_write": 0}
+{"run_id": "20261209T060256", "stage": "resolve", "model": "claude-opus-5-5", "batch": false, "id": "openai|sk hynix", "usd": 0.010736, "in": 1609, "out": 215, "cache_read": 0, "cache_write": 0}
+{"run_id": "20261209T060256", "stage": "resolve", "model": "claude-opus-5-5", "batch": false, "id": "openai|samsung", "usd": 0.027808, "in": 2662, "out": 858, "cache_read": 0, "cache_write": 0}
+{"run_id": "20261209T060256", "stage": "resolve", "model": "claude-opus-5-5", "batch": false, "id": "nvidia|xai", "usd": 0.027, "in": 1890, "out": 972, "cache_read": 0, "cache_write": 0}
+{"run_id": "20261209T060256", "stage": "resolve", "model": "claude-opus-5-5", "batch": false, "id": "nvidia|samsung", "usd": 0.034788, "in": 2732, "out": 1193, "cache_read": 0, "cache_write": 0}
+{"run_id": "20261209T060256", "stage": "resolve", "model": "claude-opus-5-5", "batch": false, "id": "openai|softbank", "usd": 0.047552, "in": 3688, "out": 1640, "cache_read": 0, "cache_write": 0}
+{"run_id": "20261209T060256", "stage": "resolve", "model": "claude-opus-5-5", "batch": false, "id": "openai|oracle", "usd": 0.0604, "in": 4460, "out": 2128, "cache_read": 0, "cache_write": 0}
+{"run_id": "20261209T060256", "stage": "resolve", "model": "claude-opus-5-5", "batch": false, "id": "nvidia|openai", "usd": 0.08536, "in": 6245, "out": 3019, "cache_read": 0, "cache_write": 0}
+{"run_id": "20261209T060256", "stage": "resolve", "model": "claude-opus-5-5", "batch": false, "id": "nscale|nvidia", "usd": 0.113472, "in": 6783, "out": 4317, "cache_read": 0, "cache_write": 0}
+{"run_id": "20261209T060256", "stage": "resolve", "model": "claude-opus-5-5", "batch": false, "id": "microsoft|openai", "usd": 0.154436, "in": 14064, "out": 4909, "cache_read": 0, "cache_write": 0}

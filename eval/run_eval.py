@@ -76,7 +76,7 @@ def score(gold: list[dict], preds: dict[str, list[dict]], only_reviewed: bool) -
     docs = [g for g in gold if g.get("label_status") == "reviewed"] if only_reviewed else gold
     for g in docs:
         raw = preds.get(g["doc_id"], [])
-        pv = [verify(r, g["text"]) for r in raw]
+        pv = [verify(r, g["text"], owner=g.get("owner") or None) for r in raw]
         pv = [r for r in pv if r["verified"] and (r.get("confidence") or 0) >= 0.5]
         gold_rows = list(g["relationships"])
         used = set()

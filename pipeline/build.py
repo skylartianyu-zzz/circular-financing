@@ -49,8 +49,8 @@ def verify_all(corpus: Corpus) -> list[dict]:
             if r["rel_id"] in previous:
                 out.append(previous[r["rel_id"]])
             continue
-        v = verify(r, texts[did])
         meta = corpus.index.get(did, {})
+        v = verify(r, texts[did], owner=meta.get("company") or None)
         v["doc"] = {k: meta.get(k) for k in ("url", "title", "publisher", "published", "source", "form")}
         out.append(v)
     VERIFIED_OUT.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")

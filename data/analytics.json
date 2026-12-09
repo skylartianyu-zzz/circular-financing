@@ -1,53 +1,92 @@
 {
  "generated": "2026-12-09",
- "n_deals": 852,
+ "n_deals": 839,
  "n_financing": 248,
- "disclosed_financing_usd": 1727607600000.0,
+ "disclosed_financing_usd": 1844897600000.0,
  "centrality": {
-  "coreweave": 0.0903,
+  "openai": 0.0841,
   "iren": 0.0765,
-  "dell": 0.0683,
-  "applied digital": 0.0584,
-  "openai": 0.058,
-  "core scientific": 0.0482,
-  "amazon": 0.0398,
-  "anthropic": 0.0393,
-  "microsoft": 0.0345,
-  "nscale": 0.0329,
-  "oracle": 0.0323,
-  "fluidstack": 0.0281,
-  "samsung": 0.022,
-  "nvidia": 0.0204,
-  "nebius": 0.0203,
-  "crusoe": 0.0166,
-  "intel": 0.0155,
-  "digital realty": 0.0128,
-  "cerebras": 0.0125,
-  "arm": 0.0125,
-  "meta": 0.0123,
-  "marvell": 0.012,
-  "lumentum": 0.012,
-  "lambda labs": 0.0119,
-  "broadcom": 0.0119,
-  "google": 0.0118,
-  "tsmc": 0.0118,
-  "constellation energy": 0.0118,
-  "amd": 0.0118,
-  "blue owl": 0.0118,
-  "mistral": 0.0118,
-  "hpe": 0.0118,
-  "sk hynix": 0.0118,
-  "softbank": 0.0118,
-  "blackstone": 0.0118,
-  "mgx": 0.0118,
-  "xai": 0.0118,
-  "cisco": 0.0118,
-  "supermicro": 0.0118,
-  "asml": 0.0118,
-  "carlyle": 0.0118,
-  "equinix": 0.0118
+  "dell": 0.0689,
+  "core scientific": 0.0642,
+  "coreweave": 0.054,
+  "amazon": 0.0461,
+  "microsoft": 0.0432,
+  "anthropic": 0.0423,
+  "oracle": 0.0422,
+  "fluidstack": 0.0298,
+  "nscale": 0.0247,
+  "samsung": 0.0231,
+  "nvidia": 0.021,
+  "nebius": 0.0186,
+  "crusoe": 0.0174,
+  "intel": 0.0163,
+  "digital realty": 0.0135,
+  "cerebras": 0.0134,
+  "arm": 0.0131,
+  "meta": 0.013,
+  "applied digital": 0.0127,
+  "marvell": 0.0126,
+  "lumentum": 0.0126,
+  "lambda labs": 0.0126,
+  "broadcom": 0.0126,
+  "google": 0.0124,
+  "tsmc": 0.0124,
+  "constellation energy": 0.0124,
+  "amd": 0.0124,
+  "blue owl": 0.0124,
+  "mistral": 0.0124,
+  "hpe": 0.0124,
+  "sk hynix": 0.0124,
+  "softbank": 0.0124,
+  "blackstone": 0.0124,
+  "mgx": 0.0124,
+  "xai": 0.0124,
+  "cisco": 0.0124,
+  "supermicro": 0.0124,
+  "asml": 0.0124,
+  "carlyle": 0.0124,
+  "equinix": 0.0124
  },
  "loops": [
+  {
+   "nodes": [
+    "microsoft",
+    "openai"
+   ],
+   "length": 2,
+   "hops": [
+    {
+     "from": "microsoft",
+     "to": "openai",
+     "usd": 136000000000.0,
+     "n_deals": 4,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_b5b8bc57f6",
+      "d_70cc50e67a",
+      "d_4da6eb386e",
+      "d_eb19373705"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "microsoft",
+     "usd": 250000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f5837e5b6d"
+     ]
+    }
+   ],
+   "fully_disclosed": true,
+   "bottleneck_usd": 136000000000.0,
+   "disclosed_usd": 386000000000.0
+  },
   {
    "nodes": [
     "amazon",
@@ -130,6 +169,82 @@
    "fully_disclosed": true,
    "bottleneck_usd": 47000000000.0,
    "disclosed_usd": 147000000000.0
+  },
+  {
+   "nodes": [
+    "amazon",
+    "anthropic",
+    "microsoft",
+    "openai"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "amazon",
+     "to": "anthropic",
+     "usd": 47000000000.0,
+     "n_deals": 10,
+     "types": [
+      "debt_financing",
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_9036c472f2",
+      "d_dc0d4fedf4",
+      "d_acb06e1c35",
+      "d_3c84232b5c",
+      "d_a4482b65bb",
+      "d_c2c2e40f8d",
+      "d_b39a8369e2",
+      "d_69d9917acf",
+      "d_be02a392fc",
+      "d_0b0c552bfa"
+     ]
+    },
+    {
+     "from": "anthropic",
+     "to": "microsoft",
+     "usd": 30000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f65c0ae935"
+     ]
+    },
+    {
+     "from": "microsoft",
+     "to": "openai",
+     "usd": 136000000000.0,
+     "n_deals": 4,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_b5b8bc57f6",
+      "d_70cc50e67a",
+      "d_4da6eb386e",
+      "d_eb19373705"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "amazon",
+     "usd": 138000000000.0,
+     "n_deals": 2,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_b5b5e6aa2b",
+      "d_5865740c46"
+     ]
+    }
+   ],
+   "fully_disclosed": true,
+   "bottleneck_usd": 30000000000.0,
+   "disclosed_usd": 351000000000.0
   },
   {
    "nodes": [
@@ -262,7 +377,7 @@
      "from": "nvidia",
      "to": "openai",
      "usd": 205000000000.0,
-     "n_deals": 4,
+     "n_deals": 3,
      "types": [
       "equity_investment",
       "vendor_financing"
@@ -270,7 +385,6 @@
      "deal_ids": [
       "d_36d1b5b794",
       "d_0ebdd671d7",
-      "d_df48d14ff5",
       "d_b0bc14aea0"
      ]
     },
@@ -421,123 +535,6 @@
   },
   {
    "nodes": [
-    "microsoft",
-    "openai"
-   ],
-   "length": 2,
-   "hops": [
-    {
-     "from": "microsoft",
-     "to": "openai",
-     "usd": 1000000000.0,
-     "n_deals": 5,
-     "types": [
-      "equity_investment"
-     ],
-     "deal_ids": [
-      "d_1eac20007a",
-      "d_647a11807d",
-      "d_124d9ab1e7",
-      "d_4da6eb386e",
-      "d_eb19373705"
-     ]
-    },
-    {
-     "from": "openai",
-     "to": "microsoft",
-     "usd": 250000000000.0,
-     "n_deals": 1,
-     "types": [
-      "compute_commitment"
-     ],
-     "deal_ids": [
-      "d_f5837e5b6d"
-     ]
-    }
-   ],
-   "fully_disclosed": true,
-   "bottleneck_usd": 1000000000.0,
-   "disclosed_usd": 251000000000.0
-  },
-  {
-   "nodes": [
-    "amazon",
-    "anthropic",
-    "microsoft",
-    "openai"
-   ],
-   "length": 4,
-   "hops": [
-    {
-     "from": "amazon",
-     "to": "anthropic",
-     "usd": 47000000000.0,
-     "n_deals": 10,
-     "types": [
-      "debt_financing",
-      "equity_investment"
-     ],
-     "deal_ids": [
-      "d_9036c472f2",
-      "d_dc0d4fedf4",
-      "d_acb06e1c35",
-      "d_3c84232b5c",
-      "d_a4482b65bb",
-      "d_c2c2e40f8d",
-      "d_b39a8369e2",
-      "d_69d9917acf",
-      "d_be02a392fc",
-      "d_0b0c552bfa"
-     ]
-    },
-    {
-     "from": "anthropic",
-     "to": "microsoft",
-     "usd": 30000000000.0,
-     "n_deals": 1,
-     "types": [
-      "compute_commitment"
-     ],
-     "deal_ids": [
-      "d_f65c0ae935"
-     ]
-    },
-    {
-     "from": "microsoft",
-     "to": "openai",
-     "usd": 1000000000.0,
-     "n_deals": 5,
-     "types": [
-      "equity_investment"
-     ],
-     "deal_ids": [
-      "d_1eac20007a",
-      "d_647a11807d",
-      "d_124d9ab1e7",
-      "d_4da6eb386e",
-      "d_eb19373705"
-     ]
-    },
-    {
-     "from": "openai",
-     "to": "amazon",
-     "usd": 138000000000.0,
-     "n_deals": 2,
-     "types": [
-      "compute_commitment"
-     ],
-     "deal_ids": [
-      "d_b5b5e6aa2b",
-      "d_5865740c46"
-     ]
-    }
-   ],
-   "fully_disclosed": true,
-   "bottleneck_usd": 1000000000.0,
-   "disclosed_usd": 216000000000.0
-  },
-  {
-   "nodes": [
     "coreweave",
     "openai",
     "microsoft"
@@ -680,11 +677,12 @@
      "from": "applied digital",
      "to": "coreweave",
      "usd": 85700000.0,
-     "n_deals": 2,
+     "n_deals": 3,
      "types": [
       "equity_grant"
      ],
      "deal_ids": [
+      "d_77ac30f8eb",
       "d_f7a9e1b579",
       "d_85097facb9"
      ]
@@ -692,21 +690,22 @@
     {
      "from": "coreweave",
      "to": "applied digital",
-     "usd": 17760000000.0,
-     "n_deals": 3,
+     "usd": 50000000.0,
+     "n_deals": 4,
      "types": [
       "infrastructure_lease"
      ],
      "deal_ids": [
-      "d_55ad21ec30",
-      "d_2dba35c4ac",
+      "d_215ab83069",
+      "d_e96e2a7e9a",
+      "d_0cbfd79e49",
       "d_d20841606d"
      ]
     }
    ],
    "fully_disclosed": true,
-   "bottleneck_usd": 85700000.0,
-   "disclosed_usd": 17845700000.0
+   "bottleneck_usd": 50000000.0,
+   "disclosed_usd": 135700000.0
   },
   {
    "nodes": [
@@ -739,11 +738,12 @@
      "from": "nscale",
      "to": "nvidia",
      "usd": 0.0,
-     "n_deals": 4,
+     "n_deals": 5,
      "types": [
       "hardware_commitment"
      ],
      "deal_ids": [
+      "d_4ff213e44f",
       "d_b2bb152790",
       "d_1df9cb5acf",
       "d_b06d052c5d",
@@ -754,7 +754,7 @@
      "from": "nvidia",
      "to": "openai",
      "usd": 205000000000.0,
-     "n_deals": 4,
+     "n_deals": 3,
      "types": [
       "equity_investment",
       "vendor_financing"
@@ -762,7 +762,6 @@
      "deal_ids": [
       "d_36d1b5b794",
       "d_0ebdd671d7",
-      "d_df48d14ff5",
       "d_b0bc14aea0"
      ]
     },
@@ -821,7 +820,7 @@
      "from": "nvidia",
      "to": "openai",
      "usd": 205000000000.0,
-     "n_deals": 4,
+     "n_deals": 3,
      "types": [
       "equity_investment",
       "vendor_financing"
@@ -829,7 +828,6 @@
      "deal_ids": [
       "d_36d1b5b794",
       "d_0ebdd671d7",
-      "d_df48d14ff5",
       "d_b0bc14aea0"
      ]
     },
@@ -875,7 +873,7 @@
      "from": "nvidia",
      "to": "openai",
      "usd": 205000000000.0,
-     "n_deals": 4,
+     "n_deals": 3,
      "types": [
       "equity_investment",
       "vendor_financing"
@@ -883,7 +881,6 @@
      "deal_ids": [
       "d_36d1b5b794",
       "d_0ebdd671d7",
-      "d_df48d14ff5",
       "d_b0bc14aea0"
      ]
     },
@@ -953,7 +950,7 @@
      "from": "nvidia",
      "to": "openai",
      "usd": 205000000000.0,
-     "n_deals": 4,
+     "n_deals": 3,
      "types": [
       "equity_investment",
       "vendor_financing"
@@ -961,7 +958,6 @@
      "deal_ids": [
       "d_36d1b5b794",
       "d_0ebdd671d7",
-      "d_df48d14ff5",
       "d_b0bc14aea0"
      ]
     },
@@ -1029,7 +1025,7 @@
      "from": "nvidia",
      "to": "openai",
      "usd": 205000000000.0,
-     "n_deals": 4,
+     "n_deals": 3,
      "types": [
       "equity_investment",
       "vendor_financing"
@@ -1037,7 +1033,6 @@
      "deal_ids": [
       "d_36d1b5b794",
       "d_0ebdd671d7",
-      "d_df48d14ff5",
       "d_b0bc14aea0"
      ]
     },
@@ -1084,7 +1079,7 @@
      "from": "nvidia",
      "to": "openai",
      "usd": 205000000000.0,
-     "n_deals": 4,
+     "n_deals": 3,
      "types": [
       "equity_investment",
       "vendor_financing"
@@ -1092,7 +1087,6 @@
      "deal_ids": [
       "d_36d1b5b794",
       "d_0ebdd671d7",
-      "d_df48d14ff5",
       "d_b0bc14aea0"
      ]
     },
@@ -1127,11 +1121,12 @@
      "from": "applied digital",
      "to": "coreweave",
      "usd": 85700000.0,
-     "n_deals": 2,
+     "n_deals": 3,
      "types": [
       "equity_grant"
      ],
      "deal_ids": [
+      "d_77ac30f8eb",
       "d_f7a9e1b579",
       "d_85097facb9"
      ]
@@ -1153,12 +1148,11 @@
      "from": "openai",
      "to": "oracle",
      "usd": 300000000000.0,
-     "n_deals": 2,
+     "n_deals": 1,
      "types": [
       "compute_commitment"
      ],
      "deal_ids": [
-      "d_eb2ce4c9fd",
       "d_321d6bc1f0"
      ]
     },
@@ -1205,12 +1199,11 @@
      "from": "openai",
      "to": "oracle",
      "usd": 300000000000.0,
-     "n_deals": 2,
+     "n_deals": 1,
      "types": [
       "compute_commitment"
      ],
      "deal_ids": [
-      "d_eb2ce4c9fd",
       "d_321d6bc1f0"
      ]
     },
@@ -1420,6 +1413,71 @@
   },
   {
    "nodes": [
+    "amd",
+    "anthropic",
+    "nvidia",
+    "openai"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "amd",
+     "to": "anthropic",
+     "usd": 5000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_c364cf3686"
+     ]
+    },
+    {
+     "from": "anthropic",
+     "to": "nvidia",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_cf22692a49"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "openai",
+     "usd": 205000000000.0,
+     "n_deals": 3,
+     "types": [
+      "equity_investment",
+      "vendor_financing"
+     ],
+     "deal_ids": [
+      "d_36d1b5b794",
+      "d_0ebdd671d7",
+      "d_b0bc14aea0"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "amd",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_eb1fc581fa"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 210000000000.0
+  },
+  {
+   "nodes": [
     "anthropic",
     "broadcom",
     "samsung",
@@ -1482,42 +1540,16 @@
   },
   {
    "nodes": [
-    "amd",
-    "anthropic",
     "nvidia",
     "openai"
    ],
-   "length": 4,
+   "length": 2,
    "hops": [
-    {
-     "from": "amd",
-     "to": "anthropic",
-     "usd": 5000000000.0,
-     "n_deals": 1,
-     "types": [
-      "equity_investment"
-     ],
-     "deal_ids": [
-      "d_c364cf3686"
-     ]
-    },
-    {
-     "from": "anthropic",
-     "to": "nvidia",
-     "usd": 0.0,
-     "n_deals": 1,
-     "types": [
-      "hardware_commitment"
-     ],
-     "deal_ids": [
-      "d_cf22692a49"
-     ]
-    },
     {
      "from": "nvidia",
      "to": "openai",
      "usd": 205000000000.0,
-     "n_deals": 4,
+     "n_deals": 3,
      "types": [
       "equity_investment",
       "vendor_financing"
@@ -1525,76 +1557,20 @@
      "deal_ids": [
       "d_36d1b5b794",
       "d_0ebdd671d7",
-      "d_df48d14ff5",
       "d_b0bc14aea0"
      ]
     },
     {
      "from": "openai",
-     "to": "amd",
-     "usd": 0.0,
-     "n_deals": 1,
-     "types": [
-      "hardware_commitment"
-     ],
-     "deal_ids": [
-      "d_eb1fc581fa"
-     ]
-    }
-   ],
-   "fully_disclosed": false,
-   "bottleneck_usd": null,
-   "disclosed_usd": 210000000000.0
-  },
-  {
-   "nodes": [
-    "nscale",
-    "nvidia",
-    "openai"
-   ],
-   "length": 3,
-   "hops": [
-    {
-     "from": "nscale",
      "to": "nvidia",
      "usd": 0.0,
-     "n_deals": 4,
+     "n_deals": 2,
      "types": [
       "hardware_commitment"
      ],
      "deal_ids": [
-      "d_b2bb152790",
-      "d_1df9cb5acf",
-      "d_b06d052c5d",
-      "d_9d5816c5ae"
-     ]
-    },
-    {
-     "from": "nvidia",
-     "to": "openai",
-     "usd": 205000000000.0,
-     "n_deals": 4,
-     "types": [
-      "equity_investment",
-      "vendor_financing"
-     ],
-     "deal_ids": [
-      "d_36d1b5b794",
-      "d_0ebdd671d7",
-      "d_df48d14ff5",
-      "d_b0bc14aea0"
-     ]
-    },
-    {
-     "from": "openai",
-     "to": "nscale",
-     "usd": 0.0,
-     "n_deals": 1,
-     "types": [
-      "compute_commitment"
-     ],
-     "deal_ids": [
-      "d_85fe6573a8"
+      "d_ca4d20f9ee",
+      "d_87e817d7b1"
      ]
     }
    ],
@@ -1614,7 +1590,7 @@
      "from": "nvidia",
      "to": "openai",
      "usd": 205000000000.0,
-     "n_deals": 4,
+     "n_deals": 3,
      "types": [
       "equity_investment",
       "vendor_financing"
@@ -1622,7 +1598,6 @@
      "deal_ids": [
       "d_36d1b5b794",
       "d_0ebdd671d7",
-      "d_df48d14ff5",
       "d_b0bc14aea0"
      ]
     },
@@ -1657,16 +1632,33 @@
   },
   {
    "nodes": [
+    "nscale",
     "nvidia",
     "openai"
    ],
-   "length": 2,
+   "length": 3,
    "hops": [
+    {
+     "from": "nscale",
+     "to": "nvidia",
+     "usd": 0.0,
+     "n_deals": 5,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_4ff213e44f",
+      "d_b2bb152790",
+      "d_1df9cb5acf",
+      "d_b06d052c5d",
+      "d_9d5816c5ae"
+     ]
+    },
     {
      "from": "nvidia",
      "to": "openai",
      "usd": 205000000000.0,
-     "n_deals": 4,
+     "n_deals": 3,
      "types": [
       "equity_investment",
       "vendor_financing"
@@ -1674,21 +1666,19 @@
      "deal_ids": [
       "d_36d1b5b794",
       "d_0ebdd671d7",
-      "d_df48d14ff5",
       "d_b0bc14aea0"
      ]
     },
     {
      "from": "openai",
-     "to": "nvidia",
+     "to": "nscale",
      "usd": 0.0,
-     "n_deals": 2,
+     "n_deals": 1,
      "types": [
-      "hardware_commitment"
+      "compute_commitment"
      ],
      "deal_ids": [
-      "d_ca4d20f9ee",
-      "d_87e817d7b1"
+      "d_85fe6573a8"
      ]
     }
    ],
@@ -1842,6 +1832,137 @@
    "fully_disclosed": false,
    "bottleneck_usd": null,
    "disclosed_usd": 185000000000.0
+  },
+  {
+   "nodes": [
+    "anthropic",
+    "microsoft",
+    "openai",
+    "nvidia"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "anthropic",
+     "to": "microsoft",
+     "usd": 30000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f65c0ae935"
+     ]
+    },
+    {
+     "from": "microsoft",
+     "to": "openai",
+     "usd": 136000000000.0,
+     "n_deals": 4,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_b5b8bc57f6",
+      "d_70cc50e67a",
+      "d_4da6eb386e",
+      "d_eb19373705"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "nvidia",
+     "usd": 0.0,
+     "n_deals": 2,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_ca4d20f9ee",
+      "d_87e817d7b1"
+     ]
+    },
+    {
+     "from": "nvidia",
+     "to": "anthropic",
+     "usd": 10000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_7d599a2227"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 176000000000.0
+  },
+  {
+   "nodes": [
+    "amd",
+    "anthropic",
+    "microsoft",
+    "openai"
+   ],
+   "length": 4,
+   "hops": [
+    {
+     "from": "amd",
+     "to": "anthropic",
+     "usd": 5000000000.0,
+     "n_deals": 1,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_c364cf3686"
+     ]
+    },
+    {
+     "from": "anthropic",
+     "to": "microsoft",
+     "usd": 30000000000.0,
+     "n_deals": 1,
+     "types": [
+      "compute_commitment"
+     ],
+     "deal_ids": [
+      "d_f65c0ae935"
+     ]
+    },
+    {
+     "from": "microsoft",
+     "to": "openai",
+     "usd": 136000000000.0,
+     "n_deals": 4,
+     "types": [
+      "equity_investment"
+     ],
+     "deal_ids": [
+      "d_b5b8bc57f6",
+      "d_70cc50e67a",
+      "d_4da6eb386e",
+      "d_eb19373705"
+     ]
+    },
+    {
+     "from": "openai",
+     "to": "amd",
+     "usd": 0.0,
+     "n_deals": 1,
+     "types": [
+      "hardware_commitment"
+     ],
+     "deal_ids": [
+      "d_eb1fc581fa"
+     ]
+    }
+   ],
+   "fully_disclosed": false,
+   "bottleneck_usd": null,
+   "disclosed_usd": 171000000000.0
   },
   {
    "nodes": [
@@ -2130,11 +2251,12 @@
      "from": "nscale",
      "to": "nvidia",
      "usd": 0.0,
-     "n_deals": 4,
+     "n_deals": 5,
      "types": [
       "hardware_commitment"
      ],
      "deal_ids": [
+      "d_4ff213e44f",
       "d_b2bb152790",
       "d_1df9cb5acf",
       "d_b06d052c5d",
@@ -2290,131 +2412,6 @@
    "fully_disclosed": false,
    "bottleneck_usd": null,
    "disclosed_usd": 62666900000.0
-  },
-  {
-   "nodes": [
-    "anthropic",
-    "microsoft",
-    "nebius",
-    "nvidia"
-   ],
-   "length": 4,
-   "hops": [
-    {
-     "from": "anthropic",
-     "to": "microsoft",
-     "usd": 30000000000.0,
-     "n_deals": 1,
-     "types": [
-      "compute_commitment"
-     ],
-     "deal_ids": [
-      "d_f65c0ae935"
-     ]
-    },
-    {
-     "from": "microsoft",
-     "to": "nebius",
-     "usd": 17400000000.0,
-     "n_deals": 2,
-     "types": [
-      "compute_commitment"
-     ],
-     "deal_ids": [
-      "d_4128975f07",
-      "d_e04e7fd373"
-     ]
-    },
-    {
-     "from": "nebius",
-     "to": "nvidia",
-     "usd": 0.0,
-     "n_deals": 1,
-     "types": [
-      "hardware_commitment"
-     ],
-     "deal_ids": [
-      "d_13adc2d826"
-     ]
-    },
-    {
-     "from": "nvidia",
-     "to": "anthropic",
-     "usd": 10000000000.0,
-     "n_deals": 1,
-     "types": [
-      "equity_investment"
-     ],
-     "deal_ids": [
-      "d_7d599a2227"
-     ]
-    }
-   ],
-   "fully_disclosed": false,
-   "bottleneck_usd": null,
-   "disclosed_usd": 57400000000.0
-  },
-  {
-   "nodes": [
-    "amd",
-    "anthropic",
-    "fluidstack",
-    "iren"
-   ],
-   "length": 4,
-   "hops": [
-    {
-     "from": "amd",
-     "to": "anthropic",
-     "usd": 5000000000.0,
-     "n_deals": 1,
-     "types": [
-      "equity_investment"
-     ],
-     "deal_ids": [
-      "d_c364cf3686"
-     ]
-    },
-    {
-     "from": "anthropic",
-     "to": "fluidstack",
-     "usd": 50000000000.0,
-     "n_deals": 1,
-     "types": [
-      "infrastructure_lease"
-     ],
-     "deal_ids": [
-      "d_3bd9203c8c"
-     ]
-    },
-    {
-     "from": "fluidstack",
-     "to": "iren",
-     "usd": 0.0,
-     "n_deals": 1,
-     "types": [
-      "compute_commitment"
-     ],
-     "deal_ids": [
-      "d_dfc2e9f927"
-     ]
-    },
-    {
-     "from": "iren",
-     "to": "amd",
-     "usd": 0.0,
-     "n_deals": 1,
-     "types": [
-      "hardware_commitment"
-     ],
-     "deal_ids": [
-      "d_5d8f82984b"
-     ]
-    }
-   ],
-   "fully_disclosed": false,
-   "bottleneck_usd": null,
-   "disclosed_usd": 55000000000.0
   }
  ],
  "round_trip": [
@@ -2423,7 +2420,7 @@
    "commitments_in_usd": 280000000000.0,
    "from_financed_customers_usd": 280000000000.0,
    "share_from_financed": 1.0,
-   "financing_out_to_those_customers_usd": 6000000000.0,
+   "financing_out_to_those_customers_usd": 141000000000.0,
    "customers": [
     "anthropic",
     "openai"
@@ -2438,16 +2435,6 @@
    "customers": [
     "anthropic",
     "openai"
-   ]
-  },
-  {
-   "supplier": "applied digital",
-   "commitments_in_usd": 17760000000.0,
-   "from_financed_customers_usd": 17760000000.0,
-   "share_from_financed": 1.0,
-   "financing_out_to_those_customers_usd": 85700000.0,
-   "customers": [
-    "coreweave"
    ]
   },
   {
@@ -2502,6 +2489,16 @@
     "nebius",
     "nscale",
     "openai"
+   ]
+  },
+  {
+   "supplier": "applied digital",
+   "commitments_in_usd": 50000000.0,
+   "from_financed_customers_usd": 50000000.0,
+   "share_from_financed": 1.0,
+   "financing_out_to_those_customers_usd": 85700000.0,
+   "customers": [
+    "coreweave"
    ]
   },
   {
@@ -2649,17 +2646,6 @@
    "top_counterparty_vs_rpo": null
   },
   {
-   "company": "applied digital",
-   "disclosed_commitments_usd": 17760000000.0,
-   "n_counterparties": 1,
-   "hhi": 1.0,
-   "top_counterparty": "coreweave",
-   "top_share": 1.0,
-   "latest_rpo_usd": null,
-   "rpo_period_end": null,
-   "top_counterparty_vs_rpo": null
-  },
-  {
    "company": "dell",
    "disclosed_commitments_usd": 17632000000.0,
    "n_counterparties": 1,
@@ -2724,6 +2710,17 @@
    "latest_rpo_usd": 179200000000,
    "rpo_period_end": "2026-08-02",
    "top_counterparty_vs_rpo": 0.003
+  },
+  {
+   "company": "applied digital",
+   "disclosed_commitments_usd": 50000000.0,
+   "n_counterparties": 1,
+   "hhi": 1.0,
+   "top_counterparty": "coreweave",
+   "top_share": 1.0,
+   "latest_rpo_usd": null,
+   "rpo_period_end": null,
+   "top_counterparty_vs_rpo": null
   }
  ],
  "timeline": {
@@ -2818,7 +2815,7 @@
    },
    "2025Q2": {
     "hardware_commitment": 0.0,
-    "infrastructure_lease": 7000000000.0,
+    "infrastructure_lease": 50000000.0,
     "equity_investment": 2700000000.0,
     "equity_grant": 85700000.0,
     "compute_commitment": 4000000000.0
@@ -2829,13 +2826,13 @@
     "compute_commitment": 337900000000.0,
     "equity_grant": 0.0,
     "vendor_financing": 1800000000.0,
-    "infrastructure_lease": 10710000000.0,
+    "infrastructure_lease": 0.0,
     "acquisition": 9000000000.0
    },
    "2025Q4": {
     "compute_commitment": 344700000000.0,
-    "equity_investment": 15000000000.0,
     "hardware_commitment": 5800000000.0,
+    "equity_investment": 150000000000.0,
     "infrastructure_lease": 50000000000.0,
     "equity_grant": 0.0,
     "vendor_financing": 1499800000.0,
@@ -2845,13 +2842,14 @@
     "debt_financing": 1400000000.0,
     "equity_investment": 88000000000.0,
     "compute_commitment": 133000000000.0,
-    "infrastructure_lease": 50000000.0,
+    "infrastructure_lease": 0.0,
     "hardware_commitment": 13500000000.0,
     "acquisition": 0.0,
     "equity_grant": 0.0
    },
    "2026Q2": {
     "acquisition": 3500000000.0,
+    "infrastructure_lease": 0.0,
     "hardware_commitment": 1600000000.0,
     "equity_investment": 37100000000.0,
     "compute_commitment": 147200000000.0,
@@ -2867,12 +2865,13 @@
     "compute_commitment": 0.0
    },
    "2026Q4": {
-    "equity_investment": 2350000000.0,
     "infrastructure_lease": 0.0,
     "vendor_financing": 1400000000.0,
     "compute_commitment": 7700000000.0,
     "hardware_commitment": 168000000.0,
-    "acquisition": 115000000000.0
+    "equity_investment": 2350000000.0,
+    "acquisition": 115000000000.0,
+    "equity_grant": 0.0
    }
   },
   "count_by_type": {
@@ -2936,7 +2935,7 @@
     "vendor_financing": 1
    },
    "2025Q1": {
-    "equity_investment": 8,
+    "equity_investment": 7,
     "hardware_commitment": 3,
     "compute_commitment": 2,
     "equity_grant": 1,
@@ -2951,17 +2950,17 @@
    },
    "2025Q3": {
     "hardware_commitment": 6,
-    "equity_investment": 11,
+    "equity_investment": 12,
     "compute_commitment": 7,
     "equity_grant": 1,
     "vendor_financing": 1,
-    "infrastructure_lease": 2,
+    "infrastructure_lease": 1,
     "acquisition": 2
    },
    "2025Q4": {
-    "compute_commitment": 12,
-    "equity_investment": 10,
+    "compute_commitment": 11,
     "hardware_commitment": 8,
+    "equity_investment": 10,
     "infrastructure_lease": 3,
     "equity_grant": 2,
     "vendor_financing": 2,
@@ -2971,13 +2970,14 @@
     "debt_financing": 3,
     "equity_investment": 15,
     "compute_commitment": 5,
-    "infrastructure_lease": 3,
+    "infrastructure_lease": 2,
     "hardware_commitment": 8,
     "acquisition": 1,
     "equity_grant": 1
    },
    "2026Q2": {
     "acquisition": 1,
+    "infrastructure_lease": 1,
     "hardware_commitment": 3,
     "equity_investment": 5,
     "compute_commitment": 8,
@@ -2989,21 +2989,22 @@
     "equity_investment": 4,
     "equity_grant": 4,
     "vendor_financing": 2,
-    "infrastructure_lease": 1,
+    "infrastructure_lease": 2,
     "compute_commitment": 1
    },
    "2026Q4": {
-    "equity_investment": 7,
-    "infrastructure_lease": 5,
+    "infrastructure_lease": 6,
     "vendor_financing": 3,
     "compute_commitment": 5,
-    "hardware_commitment": 2,
-    "acquisition": 1
+    "hardware_commitment": 3,
+    "equity_investment": 5,
+    "acquisition": 1,
+    "equity_grant": 1
    }
   }
  },
  "event_study": {
-  "n_events": 221,
+  "n_events": 218,
   "benchmark": "QQQ",
   "estimation_window": [
    -250,
@@ -3014,193 +3015,193 @@
    "provider": {
     "car_-1_1": {
      "n": 133,
-     "mean": -0.003518619324729394,
-     "median": -0.007126416394339027,
-     "t": -0.6875594167795441,
-     "pct_positive": 0.44360902255639095
+     "mean": -0.0030164889893091263,
+     "median": -0.0051108470930250945,
+     "t": -0.5904126258233031,
+     "pct_positive": 0.45112781954887216
     },
     "car_0_5": {
      "n": 133,
-     "mean": 0.0027226573722435718,
-     "median": 0.00022307224725251484,
-     "t": 0.32557253699211997,
-     "pct_positive": 0.5037593984962406
+     "mean": 0.002591923167640307,
+     "median": -0.00020152124633744943,
+     "t": 0.30989045230501555,
+     "pct_positive": 0.49624060150375937
     }
    },
    "provider:acquisition": {
     "car_-1_1": {
      "n": 5,
-     "mean": -0.03461114891030696,
-     "median": -0.019311170792641386,
-     "t": -1.1243370109475193,
+     "mean": -0.03461118297148004,
+     "median": -0.019311235053583616,
+     "t": -1.124339106078528,
      "pct_positive": 0.2
     },
     "car_0_5": {
      "n": 5,
-     "mean": -0.03463527177914259,
-     "median": -0.02235065342789628,
-     "t": -0.6612985385201742,
+     "mean": -0.03463528205299196,
+     "median": -0.02235061777516354,
+     "t": -0.6612988241044631,
      "pct_positive": 0.4
     }
    },
    "provider:compute_commitment": {
     "car_-1_1": {
      "n": 18,
-     "mean": -0.0002836683026769892,
-     "median": -0.011356532817572752,
-     "t": -0.0377089717380124,
+     "mean": -0.00028367352911212143,
+     "median": -0.011356486229387577,
+     "t": -0.03770974852366802,
      "pct_positive": 0.2777777777777778
     },
     "car_0_5": {
      "n": 18,
-     "mean": -0.005536269652014003,
-     "median": -0.009010841444289892,
-     "t": -0.5096918716782909,
+     "mean": -0.005536264084034393,
+     "median": -0.009010663799436065,
+     "t": -0.5096919600509212,
      "pct_positive": 0.4444444444444444
     }
    },
    "provider:debt_financing": {
     "car_-1_1": {
      "n": 8,
-     "mean": -0.000922534377723697,
-     "median": 0.013728484346732187,
-     "t": -0.08662565460559589,
+     "mean": -0.0009226820850062366,
+     "median": 0.013728408957137938,
+     "t": -0.08663922825781256,
      "pct_positive": 0.625
     },
     "car_0_5": {
      "n": 8,
-     "mean": -0.00505203767132629,
-     "median": -0.002336787284692791,
-     "t": -0.355543049434487,
+     "mean": -0.005052025496362401,
+     "median": -0.002336786244340492,
+     "t": -0.35554044034014876,
      "pct_positive": 0.375
     }
    },
    "provider:equity_grant": {
     "car_-1_1": {
      "n": 9,
-     "mean": 0.005807828887675098,
-     "median": -0.03497247784163039,
-     "t": 0.15062670760419328,
+     "mean": 0.005807784176519847,
+     "median": -0.03497289445070003,
+     "t": 0.15062554138216233,
      "pct_positive": 0.4444444444444444
     },
     "car_0_5": {
      "n": 9,
-     "mean": 0.07992924460752204,
-     "median": 0.08227521576245371,
-     "t": 0.8569057755575642,
+     "mean": 0.07992931451287319,
+     "median": 0.08227520626431492,
+     "t": 0.8569061261049248,
      "pct_positive": 0.5555555555555556
     }
    },
    "provider:equity_investment": {
     "car_-1_1": {
-     "n": 58,
-     "mean": -0.006225029319089028,
-     "median": -0.00485752348363885,
-     "t": -1.2383106428751323,
-     "pct_positive": 0.4482758620689655
+     "n": 59,
+     "mean": -0.005800915554641621,
+     "median": -0.004857414326331751,
+     "t": -1.1697131849717353,
+     "pct_positive": 0.4576271186440678
     },
     "car_0_5": {
-     "n": 58,
-     "mean": -0.000126500449820854,
-     "median": 0.0016021290317391164,
-     "t": -0.016286081777034823,
-     "pct_positive": 0.5172413793103449
+     "n": 59,
+     "mean": -0.0004153296493427639,
+     "median": 0.0008444483655408452,
+     "t": -0.0543619586619339,
+     "pct_positive": 0.5084745762711864
     }
    },
    "provider:hardware_commitment": {
     "car_-1_1": {
      "n": 22,
-     "mean": 0.028172382170406986,
-     "median": 0.011555243403287082,
-     "t": 1.7214973853289988,
+     "mean": 0.028172386568114185,
+     "median": 0.011555165278117436,
+     "t": 1.7214988949504413,
      "pct_positive": 0.5909090909090909
     },
     "car_0_5": {
      "n": 22,
-     "mean": 0.00956335805052899,
-     "median": 0.018218573380150073,
-     "t": 0.6273893018501152,
+     "mean": 0.00956345467779028,
+     "median": 0.018218864237400764,
+     "t": 0.6273954390872513,
      "pct_positive": 0.5909090909090909
     }
    },
    "provider:infrastructure_lease": {
     "car_-1_1": {
-     "n": 6,
-     "mean": -0.07892087998748028,
-     "median": -0.08064286468996942,
-     "t": -2.7483491185279028,
-     "pct_positive": 0.16666666666666666
+     "n": 5,
+     "mean": -0.08510745386001305,
+     "median": -0.11329827266662607,
+     "t": -2.4781242991674737,
+     "pct_positive": 0.2
     },
     "car_0_5": {
-     "n": 6,
-     "mean": -0.056557304215992775,
-     "median": -0.061217051944249964,
-     "t": -2.399736647067411,
-     "pct_positive": 0.3333333333333333
+     "n": 5,
+     "mean": -0.06791339490268718,
+     "median": -0.09027321883640868,
+     "t": -2.685048609148779,
+     "pct_positive": 0.2
     }
    },
    "provider:vendor_financing": {
     "car_-1_1": {
      "n": 7,
-     "mean": -0.017131458353354785,
-     "median": 0.0015814151907558817,
-     "t": -0.9279882368545065,
+     "mean": -0.01713154508284503,
+     "median": 0.0015814538827366312,
+     "t": -0.927994806745093,
      "pct_positive": 0.5714285714285714
     },
     "car_0_5": {
      "n": 7,
-     "mean": 0.013183245331028656,
-     "median": 0.01201544722629011,
-     "t": 0.28494807471998007,
+     "mean": 0.01318324847743611,
+     "median": 0.01201510683112678,
+     "t": 0.2849477718093329,
      "pct_positive": 0.5714285714285714
     }
    },
    "recipient": {
     "car_-1_1": {
-     "n": 88,
-     "mean": 0.01450223474285328,
-     "median": 0.00497613431721922,
-     "t": 1.2284688574845881,
-     "pct_positive": 0.5568181818181818
+     "n": 85,
+     "mean": 0.017483441021889017,
+     "median": 0.006582724940384565,
+     "t": 1.4460054303457939,
+     "pct_positive": 0.5764705882352941
     },
     "car_0_5": {
-     "n": 88,
-     "mean": 0.02261816002258092,
-     "median": 0.00455771197573779,
-     "t": 1.407862502858645,
-     "pct_positive": 0.5681818181818182
+     "n": 85,
+     "mean": 0.02293964088436238,
+     "median": 0.004588429566217862,
+     "t": 1.395533593996272,
+     "pct_positive": 0.5764705882352941
     }
    },
    "recipient:acquisition": {
     "car_-1_1": {
      "n": 5,
-     "mean": -0.05214286030421479,
-     "median": -0.050957085152696785,
-     "t": -1.3748511294622616,
+     "mean": -0.052142661882929896,
+     "median": -0.0509567832598389,
+     "t": -1.3748462455613777,
      "pct_positive": 0.4
     },
     "car_0_5": {
      "n": 5,
-     "mean": -0.0831055362150447,
-     "median": -0.09479417976610999,
-     "t": -1.372655722481292,
+     "mean": -0.08310550081149239,
+     "median": -0.09479435042347611,
+     "t": -1.3726549119448566,
      "pct_positive": 0.4
     }
    },
    "recipient:compute_commitment": {
     "car_-1_1": {
-     "n": 19,
-     "mean": 0.04212972051439298,
-     "median": 0.008307065156215269,
-     "t": 1.4576109356860636,
-     "pct_positive": 0.5789473684210527
+     "n": 18,
+     "mean": 0.047931613901652854,
+     "median": 0.00881744696148059,
+     "t": 1.6012305907597306,
+     "pct_positive": 0.6111111111111112
     },
     "car_0_5": {
-     "n": 19,
-     "mean": 0.015768103835513202,
-     "median": 0.014724452998271973,
-     "t": 0.5948282079429286,
-     "pct_positive": 0.631578947368421
+     "n": 18,
+     "mean": 0.021231857508995196,
+     "median": 0.01572497447563353,
+     "t": 0.7742378471630895,
+     "pct_positive": 0.6666666666666666
     }
    },
    "recipient:debt_financing": {
@@ -3210,80 +3211,80 @@
    "recipient:equity_grant": {
     "car_-1_1": {
      "n": 5,
-     "mean": -0.02155817472120511,
-     "median": 0.003332848591773477,
-     "t": -0.9240385321475494,
+     "mean": -0.021558193182796805,
+     "median": 0.0033329366658471533,
+     "t": -0.9240398231049116,
      "pct_positive": 0.6
     },
     "car_0_5": {
      "n": 5,
-     "mean": -0.008960793195825201,
-     "median": 0.015604382424305214,
-     "t": -0.2725264583088713,
+     "mean": -0.008960843117795252,
+     "median": 0.01560432562892735,
+     "t": -0.272528119037395,
      "pct_positive": 0.8
     }
    },
    "recipient:equity_investment": {
     "car_-1_1": {
      "n": 11,
-     "mean": 0.07691543337348566,
-     "median": 0.015325369236023983,
-     "t": 1.4135464937571407,
+     "mean": 0.07691544439574824,
+     "median": 0.01532521859785075,
+     "t": 1.4135458556356408,
      "pct_positive": 0.7272727272727273
     },
     "car_0_5": {
      "n": 11,
-     "mean": 0.09449464217977202,
-     "median": 0.011378243387554731,
-     "t": 1.1707689711029425,
+     "mean": 0.09449469956557753,
+     "median": 0.011378291231417894,
+     "t": 1.1707696046260598,
      "pct_positive": 0.6363636363636364
     }
    },
    "recipient:hardware_commitment": {
     "car_-1_1": {
      "n": 33,
-     "mean": 0.010439754058856257,
-     "median": 0.0024332821049521842,
-     "t": 0.8890912651980759,
+     "mean": 0.010439707390911018,
+     "median": 0.0024331234033800435,
+     "t": 0.8890874469520615,
      "pct_positive": 0.5757575757575758
     },
     "car_0_5": {
      "n": 33,
-     "mean": 0.012329453493879844,
-     "median": 0.0023598702026490104,
-     "t": 0.8133556128244668,
+     "mean": 0.01232951952085088,
+     "median": 0.0023599004369107453,
+     "t": 0.813360007537972,
      "pct_positive": 0.5454545454545454
     }
    },
    "recipient:infrastructure_lease": {
     "car_-1_1": {
-     "n": 10,
-     "mean": -0.025461972506690418,
-     "median": -0.06328895135101954,
-     "t": -0.6347690102807719,
-     "pct_positive": 0.4
+     "n": 8,
+     "mean": -0.01337844307301743,
+     "median": -0.010881947580076184,
+     "t": -0.2694466139508246,
+     "pct_positive": 0.5
     },
     "car_0_5": {
-     "n": 10,
-     "mean": 0.08372643651190828,
-     "median": 0.020728578876499704,
-     "t": 1.1814757142253394,
+     "n": 8,
+     "mean": 0.08926924797939678,
+     "median": 0.020728566354813984,
+     "t": 1.0331607862696846,
      "pct_positive": 0.5
     }
    },
    "recipient:vendor_financing": {
     "car_-1_1": {
      "n": 3,
-     "mean": 0.00019626011707047272,
-     "median": 0.04777665192936387,
-     "t": 0.003932978311399473,
+     "mean": 0.00019609635710195658,
+     "median": 0.04777650234167127,
+     "t": 0.003929706632821687,
      "pct_positive": 0.6666666666666666
     },
     "car_0_5": {
      "n": 3,
-     "mean": -0.05393207692885519,
-     "median": -0.005968226004929064,
-     "t": -0.7074444007638043,
+     "mean": -0.053932142525794986,
+     "median": -0.005968260361915431,
+     "t": -0.7074447552123372,
      "pct_positive": 0.3333333333333333
     }
    }
@@ -3297,10 +3298,10 @@
     "type": "equity_investment",
     "date": "2026-11-10",
     "usd": 500000000,
-    "car_-1_1": 0.015949574962616425,
-    "t_-1_1": 0.569400335845776,
-    "car_0_5": -0.026756670708516003,
-    "t_0_5": -0.675438296405661
+    "car_-1_1": 0.01594953929565172,
+    "t_-1_1": 0.5693996647521494,
+    "car_0_5": -0.026756618559757042,
+    "t_0_5": -0.6754376943441224
    },
    {
     "deal_id": "d_0aba671552",
@@ -3310,10 +3311,10 @@
     "type": "equity_investment",
     "date": "2026-11-10",
     "usd": 500000000,
-    "car_-1_1": 0.015949574962616425,
-    "t_-1_1": 0.569400335845776,
-    "car_0_5": -0.026756670708516003,
-    "t_0_5": -0.675438296405661
+    "car_-1_1": 0.01594953929565172,
+    "t_-1_1": 0.5693996647521494,
+    "car_0_5": -0.026756618559757042,
+    "t_0_5": -0.6754376943441224
    },
    {
     "deal_id": "d_e13f90d40a",
@@ -3323,10 +3324,10 @@
     "type": "acquisition",
     "date": "2026-11-01",
     "usd": 115000000000,
-    "car_-1_1": -0.1224731357287201,
-    "t_-1_1": -1.7472523369645874,
-    "car_0_5": -0.19155590073294987,
-    "t_0_5": -1.9323924385354094
+    "car_-1_1": -0.1224731721901428,
+    "t_-1_1": -1.7472525251771247,
+    "car_0_5": -0.19155590804923978,
+    "t_0_5": -1.9323921452053199
    },
    {
     "deal_id": "d_e13f90d40a",
@@ -3336,10 +3337,10 @@
     "type": "acquisition",
     "date": "2026-11-01",
     "usd": 115000000000,
-    "car_-1_1": -0.18927952148652247,
-    "t_-1_1": -2.0526663783500734,
-    "car_0_5": -0.29057994081655925,
-    "t_0_5": -2.2282574777540627
+    "car_-1_1": -0.1892795448621501,
+    "t_-1_1": -2.052666458871706,
+    "car_0_5": -0.29057994384004293,
+    "t_0_5": -2.2282573131636183
    },
    {
     "deal_id": "d_72df3ca77d",
@@ -3349,10 +3350,10 @@
     "type": "equity_investment",
     "date": "2026-10-27",
     "usd": 1000000000,
-    "car_-1_1": 0.033739916670669605,
-    "t_-1_1": 0.6635029355866979,
-    "car_0_5": 0.003990790067858067,
-    "t_0_5": 0.05549357808110712
+    "car_-1_1": 0.03373992821339179,
+    "t_-1_1": 0.663503071420379,
+    "car_0_5": 0.003990786047965683,
+    "t_0_5": 0.05549351455877766
    },
    {
     "deal_id": "d_72df3ca77d",
@@ -3362,10 +3363,10 @@
     "type": "equity_investment",
     "date": "2026-10-27",
     "usd": 1000000000,
-    "car_-1_1": -0.07193319286094542,
-    "t_-1_1": -1.685159657282487,
-    "car_0_5": 0.011378243387554731,
-    "t_0_5": 0.18848289233764268
+    "car_-1_1": -0.07193320963152218,
+    "t_-1_1": -1.68516086523147,
+    "car_0_5": 0.011378291231417894,
+    "t_0_5": 0.1884837760456449
    },
    {
     "deal_id": "d_358f999f0a",
@@ -3375,10 +3376,10 @@
     "type": "hardware_commitment",
     "date": "2026-09-28",
     "usd": 6700000000,
-    "car_-1_1": -0.08959090536410075,
-    "t_-1_1": -0.8759941637718537,
-    "car_0_5": -0.12035240873915296,
-    "t_0_5": -0.8321029778001523
+    "car_-1_1": -0.08959088369643511,
+    "t_-1_1": -0.8759940558336163,
+    "car_0_5": -0.12035240142460418,
+    "t_0_5": -0.8321030259432334
    },
    {
     "deal_id": "d_358f999f0a",
@@ -3388,10 +3389,10 @@
     "type": "hardware_commitment",
     "date": "2026-09-28",
     "usd": 6700000000,
-    "car_-1_1": -0.002191524004743841,
-    "t_-1_1": -0.028510006503391933,
-    "car_0_5": -0.0765069412554557,
-    "t_0_5": -0.7037800078338958
+    "car_-1_1": -0.002191521614150864,
+    "t_-1_1": -0.02850996765233638,
+    "car_0_5": -0.07650693403911064,
+    "t_0_5": -0.7037797501071003
    },
    {
     "deal_id": "d_9cd3cffa52",
@@ -3401,10 +3402,10 @@
     "type": "debt_financing",
     "date": "2026-09-25",
     "usd": 1000000000,
-    "car_-1_1": 0.022053588533652586,
-    "t_-1_1": 0.7143255104129241,
-    "car_0_5": 0.023733352993109955,
-    "t_0_5": 0.5435769012955707
+    "car_-1_1": 0.022053596790851556,
+    "t_-1_1": 0.714325825480096,
+    "car_0_5": 0.02373335468745604,
+    "t_0_5": 0.5435769763337336
    },
    {
     "deal_id": "d_86e33416e0",
@@ -3414,10 +3415,10 @@
     "type": "equity_investment",
     "date": "2026-09-17",
     "usd": 0.0,
-    "car_-1_1": 0.014451978853052421,
-    "t_-1_1": 0.46893559418904085,
-    "car_0_5": -0.02104403879917819,
-    "t_0_5": -0.4828363712942509
+    "car_-1_1": 0.014451963235191894,
+    "t_-1_1": 0.4689351792344735,
+    "car_0_5": -0.021044073672444798,
+    "t_0_5": -0.48283726596292664
    },
    {
     "deal_id": "d_16eeb1ba13",
@@ -3427,10 +3428,10 @@
     "type": "hardware_commitment",
     "date": "2026-08-26",
     "usd": 0.0,
-    "car_-1_1": -0.04070332692796695,
-    "t_-1_1": -1.221399907295178,
-    "car_0_5": -0.021833081144822075,
-    "t_0_5": -0.46326341634092405
+    "car_-1_1": -0.04070333308703969,
+    "t_-1_1": -1.2214001390157032,
+    "car_0_5": -0.021833078495000494,
+    "t_0_5": -0.46326337790566197
    },
    {
     "deal_id": "d_16eeb1ba13",
@@ -3440,10 +3441,10 @@
     "type": "hardware_commitment",
     "date": "2026-08-26",
     "usd": 0.0,
-    "car_-1_1": 0.06535168490756418,
-    "t_-1_1": 2.175505484794785,
-    "car_0_5": 0.05756678509816132,
-    "t_0_5": 1.3550657610223087
+    "car_-1_1": 0.06535166486707143,
+    "t_-1_1": 2.175505306845209,
+    "car_0_5": 0.057566803025541846,
+    "t_0_5": 1.3550664877145024
    },
    {
     "deal_id": "d_2fd1a3d7e9",
@@ -3453,10 +3454,10 @@
     "type": "debt_financing",
     "date": "2026-08-25",
     "usd": 2400000000.0,
-    "car_-1_1": 0.019021555740048768,
-    "t_-1_1": 0.3976517701862409,
-    "car_0_5": 0.010487611624737901,
-    "t_0_5": 0.15503097712018568
+    "car_-1_1": 0.01902156255082247,
+    "t_-1_1": 0.39765184178574664,
+    "car_0_5": 0.010487618239382428,
+    "t_0_5": 0.1550310473043333
    },
    {
     "deal_id": "d_2fd1a3d7e9",
@@ -3466,10 +3467,10 @@
     "type": "debt_financing",
     "date": "2026-08-25",
     "usd": 2400000000.0,
-    "car_-1_1": -0.047738983159194184,
-    "t_-1_1": -0.44406555917823226,
-    "car_0_5": -0.07902698518588924,
-    "t_0_5": -0.519797688192371
+    "car_-1_1": -0.047738966859430215,
+    "t_-1_1": -0.44406547740226127,
+    "car_0_5": -0.07902696876481549,
+    "t_0_5": -0.5197976619381547
    },
    {
     "deal_id": "d_1ea0bd14e1",
@@ -3479,10 +3480,10 @@
     "type": "equity_grant",
     "date": "2026-08-18",
     "usd": 0.0,
-    "car_-1_1": 0.11637850936068381,
-    "t_-1_1": 1.7129477229494714,
-    "car_0_5": 0.08310932477588921,
-    "t_0_5": 0.8649800179653311
+    "car_-1_1": 0.11637853035238555,
+    "t_-1_1": 1.7129478245450052,
+    "car_0_5": 0.08310935907193034,
+    "t_0_5": 0.8649802701915263
    },
    {
     "deal_id": "d_1ea0bd14e1",
@@ -3492,10 +3493,10 @@
     "type": "equity_grant",
     "date": "2026-08-18",
     "usd": 0.0,
-    "car_-1_1": 0.006697731440175845,
-    "t_-1_1": 0.21157409515397022,
-    "car_0_5": 0.016949286286314973,
-    "t_0_5": 0.3785917798014563
+    "car_-1_1": 0.006697677208624772,
+    "t_-1_1": 0.21157250739837918,
+    "car_0_5": 0.016949240599893715,
+    "t_0_5": 0.378590983637697
    },
    {
     "deal_id": "d_ca4d20f9ee",
@@ -3505,10 +3506,10 @@
     "type": "hardware_commitment",
     "date": "2026-08-17",
     "usd": 0.0,
-    "car_-1_1": 0.0015814151907558817,
-    "t_-1_1": 0.05315009079203568,
-    "car_0_5": -0.03103738128285024,
-    "t_0_5": -0.7376123474210026
+    "car_-1_1": 0.0015814538827366312,
+    "t_-1_1": 0.05315140284726716,
+    "car_0_5": -0.031037378420252823,
+    "t_0_5": -0.7376124410493243
    },
    {
     "deal_id": "d_36d1b5b794",
@@ -3518,10 +3519,10 @@
     "type": "vendor_financing",
     "date": "2026-08-17",
     "usd": 105000000000,
-    "car_-1_1": 0.0015814151907558817,
-    "t_-1_1": 0.05315009079203568,
-    "car_0_5": -0.03103738128285024,
-    "t_0_5": -0.7376123474210026
+    "car_-1_1": 0.0015814538827366312,
+    "t_-1_1": 0.05315140284726716,
+    "car_0_5": -0.031037378420252823,
+    "t_0_5": -0.7376124410493243
    },
    {
     "deal_id": "d_2b5be613d7",
@@ -3531,10 +3532,10 @@
     "type": "hardware_commitment",
     "date": "2026-07-29",
     "usd": 0.0,
-    "car_-1_1": 0.012978371459231183,
-    "t_-1_1": 0.4547826297234687,
-    "car_0_5": 0.023657499898551093,
-    "t_0_5": 0.5861888016165612
+    "car_-1_1": 0.012978278041477512,
+    "t_-1_1": 0.4547796536781783,
+    "car_0_5": 0.02365741186699042,
+    "t_0_5": 0.5861870037690499
    },
    {
     "deal_id": "d_2b5be613d7",
@@ -3544,10 +3545,10 @@
     "type": "hardware_commitment",
     "date": "2026-07-29",
     "usd": 0.0,
-    "car_-1_1": -0.03474293811759026,
-    "t_-1_1": -0.5041743922094659,
-    "car_0_5": 0.04093115213124443,
-    "t_0_5": 0.42000379268463306
+    "car_-1_1": -0.034742921625664974,
+    "t_-1_1": -0.5041739335168597,
+    "car_0_5": 0.040931213834513536,
+    "t_0_5": 0.4200042430895556
    },
    {
     "deal_id": "d_8731fe85e8",
@@ -3557,10 +3558,10 @@
     "type": "infrastructure_lease",
     "date": "2026-07-27",
     "usd": 14000000000,
-    "car_-1_1": -0.11329831441298288,
-    "t_-1_1": -1.993461194234831,
-    "car_0_5": -0.13580563484139518,
-    "t_0_5": -1.68961256038546
+    "car_-1_1": -0.11329827266662607,
+    "t_-1_1": -1.9934602964347534,
+    "car_0_5": -0.13580563258076583,
+    "t_0_5": -1.6896123938665015
    },
    {
     "deal_id": "d_8731fe85e8",
@@ -3570,10 +3571,10 @@
     "type": "infrastructure_lease",
     "date": "2026-07-27",
     "usd": 14000000000,
-    "car_-1_1": -0.09957059177041379,
-    "t_-1_1": -1.6404729007257053,
-    "car_0_5": -0.005968226004929064,
-    "t_0_5": -0.06952936053295078
+    "car_-1_1": -0.09957050552416276,
+    "t_-1_1": -1.6404721287091772,
+    "car_0_5": -0.005968260361915431,
+    "t_0_5": -0.0695297882934427
    },
    {
     "deal_id": "d_83751088a9",
@@ -3583,10 +3584,10 @@
     "type": "equity_grant",
     "date": "2026-07-27",
     "usd": 0.0,
-    "car_-1_1": -0.09957059177041379,
-    "t_-1_1": -1.6404729007257053,
-    "car_0_5": -0.005968226004929064,
-    "t_0_5": -0.06952936053295078
+    "car_-1_1": -0.09957050552416276,
+    "t_-1_1": -1.6404721287091772,
+    "car_0_5": -0.005968260361915431,
+    "t_0_5": -0.0695297882934427
    },
    {
     "deal_id": "d_83751088a9",
@@ -3596,10 +3597,10 @@
     "type": "equity_grant",
     "date": "2026-07-27",
     "usd": 0.0,
-    "car_-1_1": -0.11329831441298288,
-    "t_-1_1": -1.993461194234831,
-    "car_0_5": -0.13580563484139518,
-    "t_0_5": -1.68961256038546
+    "car_-1_1": -0.11329827266662607,
+    "t_-1_1": -1.9934602964347534,
+    "car_0_5": -0.13580563258076583,
+    "t_0_5": -1.6896123938665015
    },
    {
     "deal_id": "d_5a84493df8",
@@ -3609,10 +3610,10 @@
     "type": "vendor_financing",
     "date": "2026-07-27",
     "usd": 0.0,
-    "car_-1_1": -0.11329831441298288,
-    "t_-1_1": -1.993461194234831,
-    "car_0_5": -0.13580563484139518,
-    "t_0_5": -1.68961256038546
+    "car_-1_1": -0.11329827266662607,
+    "t_-1_1": -1.9934602964347534,
+    "car_0_5": -0.13580563258076583,
+    "t_0_5": -1.6896123938665015
    },
    {
     "deal_id": "d_5a84493df8",
@@ -3622,10 +3623,10 @@
     "type": "vendor_financing",
     "date": "2026-07-27",
     "usd": 0.0,
-    "car_-1_1": -0.09957059177041379,
-    "t_-1_1": -1.6404729007257053,
-    "car_0_5": -0.005968226004929064,
-    "t_0_5": -0.06952936053295078
+    "car_-1_1": -0.09957050552416276,
+    "t_-1_1": -1.6404721287091772,
+    "car_0_5": -0.005968260361915431,
+    "t_0_5": -0.0695297882934427
    },
    {
     "deal_id": "d_3ff5b51bec",
@@ -3635,10 +3636,10 @@
     "type": "hardware_commitment",
     "date": "2026-07-25",
     "usd": 200000000000,
-    "car_-1_1": 0.009918692652683424,
-    "t_-1_1": 0.2461470906274994,
-    "car_0_5": -0.010149424281477883,
-    "t_0_5": -0.17810113366761826
+    "car_-1_1": 0.009918766982383295,
+    "t_-1_1": 0.24614912433280142,
+    "car_0_5": -0.01014946011414479,
+    "t_0_5": -0.17810189928215547
    },
    {
     "deal_id": "d_3ff5b51bec",
@@ -3648,10 +3649,10 @@
     "type": "hardware_commitment",
     "date": "2026-07-25",
     "usd": 200000000000,
-    "car_-1_1": -0.19707812427176477,
-    "t_-1_1": -2.8853815488495,
-    "car_0_5": -0.03626712939751478,
-    "t_0_5": -0.37545942795640164
+    "car_-1_1": -0.19707803490666043,
+    "t_-1_1": -2.8853807806925986,
+    "car_0_5": -0.03626717410426249,
+    "t_0_5": -0.37545996108396185
    },
    {
     "deal_id": "d_c364cf3686",
@@ -3661,10 +3662,10 @@
     "type": "equity_investment",
     "date": "2026-07-22",
     "usd": 5000000000,
-    "car_-1_1": 0.07944658965506869,
-    "t_-1_1": 1.3651958041086885,
-    "car_0_5": -0.07323400626330594,
-    "t_0_5": -0.8898513845836448
+    "car_-1_1": 0.07944661485231155,
+    "t_-1_1": 1.3651963399095637,
+    "car_0_5": -0.0732338601474666,
+    "t_0_5": -0.8898496761766481
    },
    {
     "deal_id": "d_57e9d92d4e",
@@ -3674,10 +3675,10 @@
     "type": "hardware_commitment",
     "date": "2026-07-22",
     "usd": 0.0,
-    "car_-1_1": 0.07944658965506869,
-    "t_-1_1": 1.3651958041086885,
-    "car_0_5": -0.07323400626330594,
-    "t_0_5": -0.8898513845836448
+    "car_-1_1": 0.07944661485231155,
+    "t_-1_1": 1.3651963399095637,
+    "car_0_5": -0.0732338601474666,
+    "t_0_5": -0.8898496761766481
    },
    {
     "deal_id": "d_5bfae9ee68",
@@ -3687,10 +3688,10 @@
     "type": "compute_commitment",
     "date": "2026-07-21",
     "usd": 0.0,
-    "car_-1_1": -0.011069246903514698,
-    "t_-1_1": -0.38318494539679376,
-    "car_0_5": 0.0019201771346035075,
-    "t_0_5": 0.04700203477613362
+    "car_-1_1": -0.011069239464972644,
+    "t_-1_1": -0.38318477851291244,
+    "car_0_5": 0.0019201643315402452,
+    "t_0_5": 0.04700173249826905
    },
    {
     "deal_id": "d_22694c70cb",
@@ -3700,10 +3701,10 @@
     "type": "equity_grant",
     "date": "2026-07-02",
     "usd": 0.0,
-    "car_-1_1": -0.05042485601535096,
-    "t_-1_1": -1.299159316780074,
-    "car_0_5": 0.08227521576245371,
-    "t_0_5": 1.498896955305702
+    "car_-1_1": -0.050424875882792944,
+    "t_-1_1": -1.2991591538439253,
+    "car_0_5": 0.08227520626431492,
+    "t_0_5": 1.4988960037147763
    },
    {
     "deal_id": "d_22694c70cb",
@@ -3713,10 +3714,10 @@
     "type": "equity_grant",
     "date": "2026-07-02",
     "usd": 0.0,
-    "car_-1_1": 0.003332848591773477,
-    "t_-1_1": 0.06007249253741934,
-    "car_0_5": 0.015604382424305214,
-    "t_0_5": 0.19888024899692974
+    "car_-1_1": 0.0033329366658471533,
+    "t_-1_1": 0.060074078473658664,
+    "car_0_5": 0.01560432562892735,
+    "t_0_5": 0.19887952002173173
    },
    {
     "deal_id": "d_d25ab86bc2",
@@ -3726,10 +3727,10 @@
     "type": "acquisition",
     "date": "2026-06-29",
     "usd": 3500000000,
-    "car_-1_1": -0.08116960824876003,
-    "t_-1_1": -3.443075115048944,
-    "car_0_5": -0.11054431867638882,
-    "t_0_5": -4.060879536364378
+    "car_-1_1": -0.08116961442814699,
+    "t_-1_1": -3.4430726309903776,
+    "car_0_5": -0.1105443165431553,
+    "t_0_5": -4.060876219064804
    },
    {
     "deal_id": "d_d25ab86bc2",
@@ -3739,10 +3740,10 @@
     "type": "acquisition",
     "date": "2026-06-29",
     "usd": 3500000000,
-    "car_-1_1": 0.014043541224423105,
-    "t_-1_1": 0.393505235981213,
-    "car_0_5": 0.06195606173972284,
-    "t_0_5": 1.5034476741952842
+    "car_-1_1": 0.014043555979596006,
+    "t_-1_1": 0.39350568422890203,
+    "car_0_5": 0.06195606155464488,
+    "t_0_5": 1.5034478026714346
    },
    {
     "deal_id": "d_37c88e349e",
@@ -3752,10 +3753,10 @@
     "type": "hardware_commitment",
     "date": "2026-06-08",
     "usd": 0.0,
-    "car_-1_1": 0.0169604593070923,
-    "t_-1_1": 0.6212867881096139,
-    "car_0_5": -0.04392920220032131,
-    "t_0_5": -1.1378704714507772
+    "car_-1_1": 0.016960681914941968,
+    "t_-1_1": 0.621294951518654,
+    "car_0_5": -0.043929131191993195,
+    "t_0_5": -1.1378686485641187
    },
    {
     "deal_id": "d_37c88e349e",
@@ -3765,10 +3766,10 @@
     "type": "hardware_commitment",
     "date": "2026-06-08",
     "usd": 0.0,
-    "car_-1_1": -0.029218413533740745,
-    "t_-1_1": -0.3908218931066943,
-    "car_0_5": 0.04525444657450252,
-    "t_0_5": 0.4280243860594754
+    "car_-1_1": -0.02921824723065533,
+    "t_-1_1": -0.3908196366217969,
+    "car_0_5": 0.045254348650954485,
+    "t_0_5": 0.42802342479667943
    },
    {
     "deal_id": "d_3f1982598e",
@@ -3778,10 +3779,10 @@
     "type": "hardware_commitment",
     "date": "2026-05-19",
     "usd": 1600000000,
-    "car_-1_1": -0.031555409164077786,
-    "t_-1_1": -0.3159667496798235,
-    "car_0_5": 0.0612025819212421,
-    "t_0_5": 0.5307230406787761
+    "car_-1_1": -0.03155541068173878,
+    "t_-1_1": -0.31596684313736556,
+    "car_0_5": 0.06120254389350406,
+    "t_0_5": 0.5307228423717255
    },
    {
     "deal_id": "d_3f1982598e",
@@ -3791,10 +3792,10 @@
     "type": "hardware_commitment",
     "date": "2026-05-19",
     "usd": 1600000000,
-    "car_-1_1": -0.00927796175274577,
-    "t_-1_1": -0.1801520355274864,
-    "car_0_5": 0.20039849286076028,
-    "t_0_5": 3.3698586017916
+    "car_-1_1": -0.009277951334099494,
+    "t_-1_1": -0.18015174217333377,
+    "car_0_5": 0.20039871561175937,
+    "t_0_5": 3.369860644312951
    },
    {
     "deal_id": "d_e7f7e64d5b",
@@ -3804,10 +3805,10 @@
     "type": "compute_commitment",
     "date": "2026-05-07",
     "usd": 3400000000,
-    "car_-1_1": 0.027099954493182976,
-    "t_-1_1": 1.089763406448045,
-    "car_0_5": 0.07317436063022834,
-    "t_0_5": 2.0806910423302716
+    "car_-1_1": 0.027099931378705283,
+    "t_-1_1": 1.089762221158213,
+    "car_0_5": 0.07317428155025836,
+    "t_0_5": 2.0806883053274796
    },
    {
     "deal_id": "d_e7f7e64d5b",
@@ -3817,10 +3818,10 @@
     "type": "compute_commitment",
     "date": "2026-05-07",
     "usd": 3400000000,
-    "car_-1_1": -0.015255163245407863,
-    "t_-1_1": -0.15458180257300688,
-    "car_0_5": -0.1639441032363273,
-    "t_0_5": -1.1746874004521852
+    "car_-1_1": -0.01525532480050397,
+    "t_-1_1": -0.1545834801082056,
+    "car_0_5": -0.16394421934130826,
+    "t_0_5": -1.1746885400069642
    },
    {
     "deal_id": "d_59163dbc1f",
@@ -3830,10 +3831,10 @@
     "type": "equity_investment",
     "date": "2026-05-07",
     "usd": 2100000000,
-    "car_-1_1": 0.027099954493182976,
-    "t_-1_1": 1.089763406448045,
-    "car_0_5": 0.07317436063022834,
-    "t_0_5": 2.0806910423302716
+    "car_-1_1": 0.027099931378705283,
+    "t_-1_1": 1.089762221158213,
+    "car_0_5": 0.07317428155025836,
+    "t_0_5": 2.0806883053274796
    },
    {
     "deal_id": "d_59163dbc1f",
@@ -3843,10 +3844,10 @@
     "type": "equity_investment",
     "date": "2026-05-07",
     "usd": 2100000000,
-    "car_-1_1": -0.015255163245407863,
-    "t_-1_1": -0.15458180257300688,
-    "car_0_5": -0.1639441032363273,
-    "t_0_5": -1.1746874004521852
+    "car_-1_1": -0.01525532480050397,
+    "t_-1_1": -0.1545834801082056,
+    "car_0_5": -0.16394421934130826,
+    "t_0_5": -1.1746885400069642
    },
    {
     "deal_id": "d_01a2e3318a",
@@ -3856,10 +3857,10 @@
     "type": "compute_commitment",
     "date": "2026-05-05",
     "usd": 0.0,
-    "car_-1_1": -0.022008038673016563,
-    "t_-1_1": -0.9921450126138264,
-    "car_0_5": -0.04563436465631743,
-    "t_0_5": -1.4546912403300614
+    "car_-1_1": -0.02200806655339251,
+    "t_-1_1": -0.9921464329054506,
+    "car_0_5": -0.04563429837107065,
+    "t_0_5": -1.4546893669492398
    },
    {
     "deal_id": "d_de7117624f",
@@ -3869,10 +3870,10 @@
     "type": "compute_commitment",
     "date": "2026-04-24",
     "usd": 0.0,
-    "car_-1_1": -0.008859480234635451,
-    "t_-1_1": -0.2782794147906561,
-    "car_0_5": -0.1140927581883703,
-    "t_0_5": -2.5340543147733903
+    "car_-1_1": -0.008859375892445827,
+    "t_-1_1": -0.278276276999093,
+    "car_0_5": -0.11409268201365534,
+    "t_0_5": -2.5340538944355733
    },
    {
     "deal_id": "d_de7117624f",
@@ -3882,10 +3883,10 @@
     "type": "compute_commitment",
     "date": "2026-04-24",
     "usd": 0.0,
-    "car_-1_1": 0.006582626214492911,
-    "t_-1_1": 0.24915971053465139,
-    "car_0_5": 0.010381216250324708,
-    "t_0_5": 0.2778509351093578
+    "car_-1_1": 0.006582724940384565,
+    "t_-1_1": 0.24916356476779117,
+    "car_0_5": 0.010381288270870847,
+    "t_0_5": 0.27785299358358245
    },
    {
     "deal_id": "d_c08caf970c",
@@ -3895,10 +3896,10 @@
     "type": "compute_commitment",
     "date": "2026-04-20",
     "usd": 100000000000,
-    "car_-1_1": -0.00485752348363885,
-    "t_-1_1": -0.18722449333793298,
-    "car_0_5": 0.01672538390268246,
-    "t_0_5": 0.45583624286358204
+    "car_-1_1": -0.004857414326331751,
+    "t_-1_1": -0.18722036275959292,
+    "car_0_5": 0.016725353233035797,
+    "t_0_5": 0.45583559371791754
    },
    {
     "deal_id": "d_acb06e1c35",
@@ -3908,10 +3909,10 @@
     "type": "equity_investment",
     "date": "2026-04-20",
     "usd": 5000000000,
-    "car_-1_1": -0.00485752348363885,
-    "t_-1_1": -0.18722449333793298,
-    "car_0_5": 0.01672538390268246,
-    "t_0_5": 0.45583624286358204
+    "car_-1_1": -0.004857414326331751,
+    "t_-1_1": -0.18722036275959292,
+    "car_0_5": 0.016725353233035797,
+    "t_0_5": 0.45583559371791754
    },
    {
     "deal_id": "d_3c84232b5c",
@@ -3921,10 +3922,10 @@
     "type": "equity_investment",
     "date": "2026-04-20",
     "usd": 20000000000,
-    "car_-1_1": -0.00485752348363885,
-    "t_-1_1": -0.18722449333793298,
-    "car_0_5": 0.01672538390268246,
-    "t_0_5": 0.45583624286358204
+    "car_-1_1": -0.004857414326331751,
+    "t_-1_1": -0.18722036275959292,
+    "car_0_5": 0.016725353233035797,
+    "t_0_5": 0.45583559371791754
    },
    {
     "deal_id": "d_66154be64b",
@@ -3934,10 +3935,10 @@
     "type": "compute_commitment",
     "date": "2026-04-14",
     "usd": 43800000000.0,
-    "car_-1_1": 0.07585709693967599,
-    "t_-1_1": 3.360232396758752,
-    "car_0_5": 0.07313758425099208,
-    "t_0_5": 2.2908608482666426
+    "car_-1_1": 0.07585697796728551,
+    "t_-1_1": 3.3602285014130286,
+    "car_0_5": 0.0731374772427922,
+    "t_0_5": 2.2908584337408695
    },
    {
     "deal_id": "d_5bb669c206",
@@ -3947,10 +3948,10 @@
     "type": "compute_commitment",
     "date": "2026-04-10",
     "usd": 0.0,
-    "car_-1_1": 0.17167391065653514,
-    "t_-1_1": 1.5715459856710832,
-    "car_0_5": 0.08322430258837232,
-    "t_0_5": 0.5387136253012671
+    "car_-1_1": 0.17167415580699938,
+    "t_-1_1": 1.5715481101268254,
+    "car_0_5": 0.08322454287464963,
+    "t_0_5": 0.5387151396454339
    },
    {
     "deal_id": "d_8f1e2e584c",
@@ -3960,10 +3961,10 @@
     "type": "compute_commitment",
     "date": "2026-04-06",
     "usd": 0.0,
-    "car_-1_1": 0.06125546675098336,
-    "t_-1_1": 3.0103125903889816,
-    "car_0_5": 0.105738287961721,
-    "t_0_5": 2.323881688004633
+    "car_-1_1": 0.06125556768783865,
+    "t_-1_1": 3.0103215068112075,
+    "car_0_5": 0.10573833125382423,
+    "t_0_5": 2.32388569340677
    },
    {
     "deal_id": "d_317836b63d",
@@ -3973,10 +3974,10 @@
     "type": "compute_commitment",
     "date": "2026-04-06",
     "usd": 0.0,
-    "car_-1_1": 0.015667769733056943,
-    "t_-1_1": 1.048929378703142,
-    "car_0_5": 0.014724452998271973,
-    "t_0_5": 0.4408524281429169
+    "car_-1_1": 0.015667872432443067,
+    "t_-1_1": 1.0489376622648101,
+    "car_0_5": 0.01472459571823126,
+    "t_0_5": 0.44085729297661636
    },
    {
     "deal_id": "d_1dbbef984e",
@@ -3986,10 +3987,10 @@
     "type": "hardware_commitment",
     "date": "2026-04-06",
     "usd": 0.0,
-    "car_-1_1": 0.015667769733056943,
-    "t_-1_1": 1.048929378703142,
-    "car_0_5": 0.014724452998271973,
-    "t_0_5": 0.4408524281429169
+    "car_-1_1": 0.015667872432443067,
+    "t_-1_1": 1.0489376622648101,
+    "car_0_5": 0.01472459571823126,
+    "t_0_5": 0.44085729297661636
    },
    {
     "deal_id": "d_1dbbef984e",
@@ -3999,10 +4000,10 @@
     "type": "hardware_commitment",
     "date": "2026-04-06",
     "usd": 0.0,
-    "car_-1_1": 0.06125546675098336,
-    "t_-1_1": 3.0103125903889816,
-    "car_0_5": 0.105738287961721,
-    "t_0_5": 2.323881688004633
+    "car_-1_1": 0.06125556768783865,
+    "t_-1_1": 3.0103215068112075,
+    "car_0_5": 0.10573833125382423,
+    "t_0_5": 2.32388569340677
    },
    {
     "deal_id": "d_202b0b8862",
@@ -4012,10 +4013,10 @@
     "type": "equity_investment",
     "date": "2026-04-01",
     "usd": 10000000000.0,
-    "car_-1_1": -0.05811764721019728,
-    "t_-1_1": -0.8253758853633142,
-    "car_0_5": 0.02677884746260576,
-    "t_0_5": 0.3293565197711727
+    "car_-1_1": -0.05811763864397981,
+    "t_-1_1": -0.8253757239414388,
+    "car_0_5": 0.026778907695564555,
+    "t_0_5": 0.32935724471593014
    },
    {
     "deal_id": "d_56747f4ed5",
@@ -4025,10 +4026,10 @@
     "type": "debt_financing",
     "date": "2026-03-31",
     "usd": 0.0,
-    "car_-1_1": 0.02113505464824753,
-    "t_-1_1": 0.6668894539205044,
-    "car_0_5": -0.02631542897406198,
-    "t_0_5": -0.7191037609603329
+    "car_-1_1": 0.021135174173006636,
+    "t_-1_1": 0.6668935853162221,
+    "car_0_5": -0.02631546197684948,
+    "t_0_5": -0.7191050509310671
    },
    {
     "deal_id": "d_56747f4ed5",
@@ -4038,10 +4039,10 @@
     "type": "debt_financing",
     "date": "2026-03-31",
     "usd": 0.0,
-    "car_-1_1": -0.04457458045099046,
-    "t_-1_1": -0.4058525709456631,
-    "car_0_5": 0.10838157774456464,
-    "t_0_5": 0.8546083618974353
+    "car_-1_1": -0.04457429792158152,
+    "t_-1_1": -0.4058499583937514,
+    "car_0_5": 0.1083813327529215,
+    "t_0_5": 0.8546063456225914
    },
    {
     "deal_id": "d_44a90b4996",
@@ -4051,10 +4052,10 @@
     "type": "equity_investment",
     "date": "2026-03-31",
     "usd": 2000000000,
-    "car_-1_1": -0.012427316599917774,
-    "t_-1_1": -0.4800782163166752,
-    "car_0_5": -0.0010430774050385308,
-    "t_0_5": -0.03489649487877953
+    "car_-1_1": -0.012427132467348173,
+    "t_-1_1": -0.4800706265809163,
+    "car_0_5": -0.001043221722531748,
+    "t_0_5": -0.03490128842357056
    },
    {
     "deal_id": "d_44a90b4996",
@@ -4064,10 +4065,10 @@
     "type": "equity_investment",
     "date": "2026-03-31",
     "usd": 2000000000,
-    "car_-1_1": 0.05970559017183826,
-    "t_-1_1": 1.134530983242821,
-    "car_0_5": 0.12014242030431006,
-    "t_0_5": 1.9770988043821918
+    "car_-1_1": 0.05970595301862756,
+    "t_-1_1": 1.1345372668674074,
+    "car_0_5": 0.12014217604976142,
+    "t_0_5": 1.9770937197148404
    },
    {
     "deal_id": "d_096a91d6e9",
@@ -4077,10 +4078,10 @@
     "type": "compute_commitment",
     "date": "2026-03-31",
     "usd": 21000000000,
-    "car_-1_1": 0.055933612583342174,
-    "t_-1_1": 1.7866467284503702,
-    "car_0_5": 0.021096290864654456,
-    "t_0_5": 0.5835828959452135
+    "car_-1_1": 0.05593345476918853,
+    "t_-1_1": 1.7866422387407668,
+    "car_0_5": 0.021095983058192283,
+    "t_0_5": 0.5835745612008788
    },
    {
     "deal_id": "d_096a91d6e9",
@@ -4090,36 +4091,10 @@
     "type": "compute_commitment",
     "date": "2026-03-31",
     "usd": 21000000000,
-    "car_-1_1": -0.04457458045099046,
-    "t_-1_1": -0.4058525709456631,
-    "car_0_5": 0.10838157774456464,
-    "t_0_5": 0.8546083618974353
-   },
-   {
-    "deal_id": "d_55ad21ec30",
-    "ticker": "CRWV",
-    "company": "coreweave",
-    "role": "provider",
-    "type": "infrastructure_lease",
-    "date": "2026-03-30",
-    "usd": 50000000.0,
-    "car_-1_1": -0.04798741496695595,
-    "t_-1_1": -0.43710440244227394,
-    "car_0_5": 0.00022307224725251484,
-    "t_0_5": 0.0017596812204547583
-   },
-   {
-    "deal_id": "d_55ad21ec30",
-    "ticker": "APLD",
-    "company": "applied digital",
-    "role": "recipient",
-    "type": "infrastructure_lease",
-    "date": "2026-03-30",
-    "usd": 50000000.0,
-    "car_-1_1": -0.09516021396243719,
-    "t_-1_1": -0.7088821143142084,
-    "car_0_5": -0.0662616527867749,
-    "t_0_5": -0.4274757718603454
+    "car_-1_1": -0.04457429792158152,
+    "t_-1_1": -0.4058499583937514,
+    "car_0_5": 0.1083813327529215,
+    "t_0_5": 0.8546063456225914
    },
    {
     "deal_id": "d_c977896bc6",
@@ -4129,10 +4104,10 @@
     "type": "infrastructure_lease",
     "date": "2026-03-27",
     "usd": 0.0,
-    "car_-1_1": 0.008484742597651477,
-    "t_-1_1": 0.37597933930953154,
-    "car_0_5": 0.008946031685411334,
-    "t_0_5": 0.3070657414357369
+    "car_-1_1": 0.008484775014521596,
+    "t_-1_1": 0.3759809400044792,
+    "car_0_5": 0.008946047540443525,
+    "t_0_5": 0.3070664197718647
    },
    {
     "deal_id": "d_e42fd9d7ce",
@@ -4142,10 +4117,10 @@
     "type": "compute_commitment",
     "date": "2026-03-16",
     "usd": 0.0,
-    "car_-1_1": -0.011643818731630803,
-    "t_-1_1": -0.5180085348106604,
-    "car_0_5": -0.02124071452966567,
-    "t_0_5": -0.6681832796574764
+    "car_-1_1": -0.011643732993802513,
+    "t_-1_1": -0.5180049915704801,
+    "car_0_5": -0.02124072276380675,
+    "t_0_5": -0.66818388831915
    },
    {
     "deal_id": "d_1df9cb5acf",
@@ -4155,10 +4130,10 @@
     "type": "hardware_commitment",
     "date": "2026-03-16",
     "usd": 0.0,
-    "car_-1_1": -0.02418664741583737,
-    "t_-1_1": -0.9234720055348744,
-    "car_0_5": -0.018149629701237135,
-    "t_0_5": -0.49000536136803274
+    "car_-1_1": -0.024186402939631632,
+    "t_-1_1": -0.9234619277352853,
+    "car_0_5": -0.018149703614807704,
+    "t_0_5": -0.4900069624110468
    },
    {
     "deal_id": "d_9b88440e9c",
@@ -4168,10 +4143,10 @@
     "type": "compute_commitment",
     "date": "2026-03-13",
     "usd": 12000000000,
-    "car_-1_1": -0.024173679045342414,
-    "t_-1_1": -0.7652231869780335,
-    "car_0_5": -0.03525460980397421,
-    "t_0_5": -0.7891258749709781
+    "car_-1_1": -0.024173784652353484,
+    "t_-1_1": -0.7652263981365166,
+    "car_0_5": -0.03525457531411208,
+    "t_0_5": -0.7891249669900602
    },
    {
     "deal_id": "d_9b88440e9c",
@@ -4181,10 +4156,10 @@
     "type": "compute_commitment",
     "date": "2026-03-13",
     "usd": 12000000000,
-    "car_-1_1": 0.16385535964408984,
-    "t_-1_1": 1.6357582374499333,
-    "car_0_5": 0.11463605475738459,
-    "t_0_5": 0.8092164410906845
+    "car_-1_1": 0.16385516767286734,
+    "t_-1_1": 1.6357564152997734,
+    "car_0_5": 0.11463608530364482,
+    "t_0_5": 0.8092167033611427
    },
    {
     "deal_id": "d_13adc2d826",
@@ -4194,10 +4169,10 @@
     "type": "hardware_commitment",
     "date": "2026-03-11",
     "usd": 0.0,
-    "car_-1_1": 0.15952746663289816,
-    "t_-1_1": 1.5807154053836003,
-    "car_0_5": 0.24351176359972815,
-    "t_0_5": 1.7061733951557763
+    "car_-1_1": 0.15952727454259577,
+    "t_-1_1": 1.5807136185292683,
+    "car_0_5": 0.24351179218199742,
+    "t_0_5": 1.7061737211839145
    },
    {
     "deal_id": "d_13adc2d826",
@@ -4207,10 +4182,10 @@
     "type": "hardware_commitment",
     "date": "2026-03-11",
     "usd": 0.0,
-    "car_-1_1": 0.02595956961936572,
-    "t_-1_1": 1.0067994353755576,
-    "car_0_5": 0.0023598702026490104,
-    "t_0_5": 0.06471703233087288
+    "car_-1_1": 0.02595943487157387,
+    "t_-1_1": 1.0067933396363584,
+    "car_0_5": 0.0023599004369107453,
+    "t_0_5": 0.06471780556508043
    },
    {
     "deal_id": "d_004915e728",
@@ -4220,10 +4195,10 @@
     "type": "equity_investment",
     "date": "2026-03-11",
     "usd": 2000000000,
-    "car_-1_1": 0.02595956961936572,
-    "t_-1_1": 1.0067994353755576,
-    "car_0_5": 0.0023598702026490104,
-    "t_0_5": 0.06471703233087288
+    "car_-1_1": 0.02595943487157387,
+    "t_-1_1": 1.0067933396363584,
+    "car_0_5": 0.0023599004369107453,
+    "t_0_5": 0.06471780556508043
    },
    {
     "deal_id": "d_004915e728",
@@ -4233,10 +4208,10 @@
     "type": "equity_investment",
     "date": "2026-03-11",
     "usd": 2000000000,
-    "car_-1_1": 0.15952746663289816,
-    "t_-1_1": 1.5807154053836003,
-    "car_0_5": 0.24351176359972815,
-    "t_0_5": 1.7061733951557763
+    "car_-1_1": 0.15952727454259577,
+    "t_-1_1": 1.5807136185292683,
+    "car_0_5": 0.24351179218199742,
+    "t_0_5": 1.7061737211839145
    },
    {
     "deal_id": "d_fcc3791bd8",
@@ -4246,10 +4221,10 @@
     "type": "equity_investment",
     "date": "2026-03-09",
     "usd": 0.0,
-    "car_-1_1": 0.008720375120003543,
-    "t_-1_1": 0.3404376539141934,
-    "car_0_5": 0.02381492346247855,
-    "t_0_5": 0.6574104664218604
+    "car_-1_1": 0.008720614050664238,
+    "t_-1_1": 0.3404466930772955,
+    "car_0_5": 0.02381502378257798,
+    "t_0_5": 0.6574126785937409
    },
    {
     "deal_id": "d_080f014cbb",
@@ -4259,10 +4234,10 @@
     "type": "equity_investment",
     "date": "2026-03-09",
     "usd": 0.0,
-    "car_-1_1": -0.01533462529986667,
-    "t_-1_1": -0.3770703090848071,
-    "car_0_5": 0.06666831209532961,
-    "t_0_5": 1.1591873428412567
+    "car_-1_1": -0.015334463347170979,
+    "t_-1_1": -0.37706610179238825,
+    "car_0_5": 0.06666842317867817,
+    "t_0_5": 1.1591885827060868
    },
    {
     "deal_id": "d_bfafbfd006",
@@ -4272,10 +4247,10 @@
     "type": "hardware_commitment",
     "date": "2026-03-04",
     "usd": 2300000000,
-    "car_-1_1": -0.04227773326242226,
-    "t_-1_1": -0.4291027852447651,
-    "car_0_5": 0.036526668634698306,
-    "t_0_5": 0.26214688773672057
+    "car_-1_1": -0.04227791040338519,
+    "t_-1_1": -0.42910468909153204,
+    "car_0_5": 0.036526851865746834,
+    "t_0_5": 0.2621482674778563
    },
    {
     "deal_id": "d_bfafbfd006",
@@ -4285,10 +4260,10 @@
     "type": "hardware_commitment",
     "date": "2026-03-04",
     "usd": 2300000000,
-    "car_-1_1": -0.0469270975243027,
-    "t_-1_1": -1.1567491226137465,
-    "car_0_5": 0.0005549987836210857,
-    "t_0_5": 0.009673697853991565
+    "car_-1_1": -0.04692724678334156,
+    "t_-1_1": -1.1567522209340557,
+    "car_0_5": 0.0005551676350402414,
+    "t_0_5": 0.009676636095781923
    },
    {
     "deal_id": "d_93d8c74ac8",
@@ -4298,10 +4273,10 @@
     "type": "hardware_commitment",
     "date": "2026-03-04",
     "usd": 0.0,
-    "car_-1_1": -0.04227773326242226,
-    "t_-1_1": -0.4291027852447651,
-    "car_0_5": 0.036526668634698306,
-    "t_0_5": 0.26214688773672057
+    "car_-1_1": -0.04227791040338519,
+    "t_-1_1": -0.42910468909153204,
+    "car_0_5": 0.036526851865746834,
+    "t_0_5": 0.2621482674778563
    },
    {
     "deal_id": "d_93d8c74ac8",
@@ -4311,10 +4286,10 @@
     "type": "hardware_commitment",
     "date": "2026-03-04",
     "usd": 0.0,
-    "car_-1_1": 0.0002264196983504498,
-    "t_-1_1": 0.008820156901810544,
-    "car_0_5": 0.013223393009814902,
-    "t_0_5": 0.36424199104350763
+    "car_-1_1": 0.00022619521469642145,
+    "t_-1_1": 0.008811405717923972,
+    "car_0_5": 0.013223640563776642,
+    "t_0_5": 0.3642485435434904
    },
    {
     "deal_id": "d_7389a3ce4e",
@@ -4324,10 +4299,10 @@
     "type": "hardware_commitment",
     "date": "2026-03-03",
     "usd": 1200000000,
-    "car_-1_1": 0.045208811935206816,
-    "t_-1_1": 0.4598937631486545,
-    "car_0_5": -0.10657943263710339,
-    "t_0_5": -0.7666423951129304
+    "car_-1_1": 0.04520899872221292,
+    "t_-1_1": 0.4598957768329124,
+    "car_0_5": -0.1065794064245135,
+    "t_0_5": -0.7666423958719475
    },
    {
     "deal_id": "d_7389a3ce4e",
@@ -4337,10 +4312,10 @@
     "type": "hardware_commitment",
     "date": "2026-03-03",
     "usd": 1200000000,
-    "car_-1_1": -0.012994757138898798,
-    "t_-1_1": -0.32089126792729844,
-    "car_0_5": -0.06245352187001615,
-    "t_0_5": -1.0905150615865398
+    "car_-1_1": -0.012994593206999056,
+    "t_-1_1": -0.3208870598642487,
+    "car_0_5": -0.062453505412581045,
+    "t_0_5": -1.0905142306577604
    },
    {
     "deal_id": "d_7d490879d2",
@@ -4350,10 +4325,10 @@
     "type": "hardware_commitment",
     "date": "2026-03-02",
     "usd": 0.0,
-    "car_-1_1": -0.008232034840821304,
-    "t_-1_1": -0.31875734351936014,
-    "car_0_5": 0.02567281102212883,
-    "t_0_5": 0.7029289420530779
+    "car_-1_1": -0.008232029597676296,
+    "t_-1_1": -0.3187568642357545,
+    "car_0_5": 0.025672979483374544,
+    "t_0_5": 0.7029329453511817
    },
    {
     "deal_id": "d_7d490879d2",
@@ -4363,10 +4338,10 @@
     "type": "hardware_commitment",
     "date": "2026-03-02",
     "usd": 0.0,
-    "car_-1_1": 0.041758034098034635,
-    "t_-1_1": 0.5952978817143367,
-    "car_0_5": -0.10351182212539645,
-    "t_0_5": -1.0434442455652368
+    "car_-1_1": 0.04175802291866895,
+    "t_-1_1": 0.595297591425443,
+    "car_0_5": -0.10351161700679844,
+    "t_0_5": -1.0434419484079929
    },
    {
     "deal_id": "d_68c04c5108",
@@ -4376,10 +4351,10 @@
     "type": "equity_investment",
     "date": "2026-03-02",
     "usd": 2000000000,
-    "car_-1_1": -0.008232034840821304,
-    "t_-1_1": -0.31875734351936014,
-    "car_0_5": 0.02567281102212883,
-    "t_0_5": 0.7029289420530779
+    "car_-1_1": -0.008232029597676296,
+    "t_-1_1": -0.3187568642357545,
+    "car_0_5": 0.025672979483374544,
+    "t_0_5": 0.7029329453511817
    },
    {
     "deal_id": "d_68c04c5108",
@@ -4389,10 +4364,23 @@
     "type": "equity_investment",
     "date": "2026-03-02",
     "usd": 2000000000,
-    "car_-1_1": 0.041758034098034635,
-    "t_-1_1": 0.5952978817143367,
-    "car_0_5": -0.10351182212539645,
-    "t_0_5": -1.0434442455652368
+    "car_-1_1": 0.04175802291866895,
+    "t_-1_1": 0.595297591425443,
+    "car_0_5": -0.10351161700679844,
+    "t_0_5": -1.0434419484079929
+   },
+   {
+    "deal_id": "d_e9fbd21203",
+    "ticker": "9984.T",
+    "company": "softbank",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2026-02-27",
+    "usd": 30000000000,
+    "car_-1_1": -0.010212434074283856,
+    "t_-1_1": -0.1398582097287047,
+    "car_0_5": -0.09152290389946356,
+    "t_0_5": -0.8862851898246712
    },
    {
     "deal_id": "d_b5b5e6aa2b",
@@ -4402,10 +4390,10 @@
     "type": "compute_commitment",
     "date": "2026-02-27",
     "usd": 100000000000,
-    "car_-1_1": 0.008307065156215269,
-    "t_-1_1": 0.3143687271147691,
-    "car_0_5": 0.049867927606270804,
-    "t_0_5": 1.334436898906376
+    "car_-1_1": 0.008307073656854826,
+    "t_-1_1": 0.31436914617326905,
+    "car_0_5": 0.04986793989422485,
+    "t_0_5": 1.334437641017695
    },
    {
     "deal_id": "d_ae9a796090",
@@ -4415,23 +4403,10 @@
     "type": "equity_investment",
     "date": "2026-02-27",
     "usd": 50000000000,
-    "car_-1_1": 0.008307065156215269,
-    "t_-1_1": 0.3143687271147691,
-    "car_0_5": 0.049867927606270804,
-    "t_0_5": 1.334436898906376
-   },
-   {
-    "deal_id": "d_627cd58b03",
-    "ticker": "9984.T",
-    "company": "softbank",
-    "role": "provider",
-    "type": "equity_investment",
-    "date": "2026-02-27",
-    "usd": 30000000000,
-    "car_-1_1": -0.010212398197824137,
-    "t_-1_1": -0.1398577296222728,
-    "car_0_5": -0.091522788872209,
-    "t_0_5": -0.8862841470174965
+    "car_-1_1": 0.008307073656854826,
+    "t_-1_1": 0.31436914617326905,
+    "car_0_5": 0.04986793989422485,
+    "t_0_5": 1.334437641017695
    },
    {
     "deal_id": "d_5e8993747a",
@@ -4441,10 +4416,10 @@
     "type": "equity_grant",
     "date": "2026-02-23",
     "usd": 0.0,
-    "car_-1_1": 0.03481714150741921,
-    "t_-1_1": 0.6603158580094267,
-    "car_0_5": -0.010997384304802026,
-    "t_0_5": -0.14747996255881113
+    "car_-1_1": 0.03481714138414889,
+    "t_-1_1": 0.6603157164811425,
+    "car_0_5": -0.01099757868211324,
+    "t_0_5": -0.1474825381592202
    },
    {
     "deal_id": "d_5e8993747a",
@@ -4454,10 +4429,10 @@
     "type": "equity_grant",
     "date": "2026-02-23",
     "usd": 0.0,
-    "car_-1_1": -0.01465525457233496,
-    "t_-1_1": -0.46372928517749196,
-    "car_0_5": 0.0033209887829181335,
-    "t_0_5": 0.074305945915006
+    "car_-1_1": -0.014655359636587255,
+    "t_-1_1": -0.46373246894057923,
+    "car_0_5": 0.003320966810183449,
+    "t_0_5": 0.07430543173236143
    },
    {
     "deal_id": "d_14bf09481e",
@@ -4467,10 +4442,10 @@
     "type": "hardware_commitment",
     "date": "2026-02-23",
     "usd": 0.0,
-    "car_-1_1": -0.01465525457233496,
-    "t_-1_1": -0.46372928517749196,
-    "car_0_5": 0.0033209887829181335,
-    "t_0_5": 0.074305945915006
+    "car_-1_1": -0.014655359636587255,
+    "t_-1_1": -0.46373246894057923,
+    "car_0_5": 0.003320966810183449,
+    "t_0_5": 0.07430543173236143
    },
    {
     "deal_id": "d_14bf09481e",
@@ -4480,10 +4455,10 @@
     "type": "hardware_commitment",
     "date": "2026-02-23",
     "usd": 0.0,
-    "car_-1_1": 0.03481714150741921,
-    "t_-1_1": 0.6603158580094267,
-    "car_0_5": -0.010997384304802026,
-    "t_0_5": -0.14747996255881113
+    "car_-1_1": 0.03481714138414889,
+    "t_-1_1": 0.6603157164811425,
+    "car_0_5": -0.01099757868211324,
+    "t_0_5": -0.1474825381592202
    },
    {
     "deal_id": "d_ef42dca848",
@@ -4493,10 +4468,10 @@
     "type": "debt_financing",
     "date": "2026-02-12",
     "usd": 1400000000,
-    "car_-1_1": -0.02481829740474905,
-    "t_-1_1": -0.6735246454822419,
-    "car_0_5": -0.036262833812745525,
-    "t_0_5": -0.8522634794877707
+    "car_-1_1": -0.02481842813809687,
+    "t_-1_1": -0.6735279700511285,
+    "car_0_5": -0.036262830595915785,
+    "t_0_5": -0.852263121323707
    },
    {
     "deal_id": "d_04a65765a5",
@@ -4506,10 +4481,10 @@
     "type": "equity_investment",
     "date": "2026-02-12",
     "usd": 0.0,
-    "car_-1_1": -0.009846371847901637,
-    "t_-1_1": -0.33551599789973163,
-    "car_0_5": -0.04981991982086684,
-    "t_0_5": -1.4701804924935131
+    "car_-1_1": -0.00984618256450371,
+    "t_-1_1": -0.335509681460538,
+    "car_0_5": -0.04982003140241608,
+    "t_0_5": -1.4701843698457164
    },
    {
     "deal_id": "d_8645f730b4",
@@ -4519,10 +4494,10 @@
     "type": "equity_investment",
     "date": "2026-02-03",
     "usd": 0.0,
-    "car_-1_1": -0.10953565682015769,
-    "t_-1_1": -2.2177211300993855,
-    "car_0_5": -0.09268850699657016,
-    "t_0_5": -1.3269736725892867
+    "car_-1_1": -0.1095354965290144,
+    "t_-1_1": -2.2177168480409852,
+    "car_0_5": -0.09268815867328761,
+    "t_0_5": -1.3269680655082141
    },
    {
     "deal_id": "d_f315c33e6a",
@@ -4532,10 +4507,10 @@
     "type": "equity_investment",
     "date": "2026-01-23",
     "usd": 2000000000,
-    "car_-1_1": -0.009039798331746673,
-    "t_-1_1": -0.3297275998686316,
-    "car_0_5": 0.02495347862309471,
-    "t_0_5": 0.6435949952400046
+    "car_-1_1": -0.00904003536711155,
+    "t_-1_1": -0.3297361166306361,
+    "car_0_5": 0.0249536763899254,
+    "t_0_5": 0.6435998439612894
    },
    {
     "deal_id": "d_f315c33e6a",
@@ -4545,10 +4520,10 @@
     "type": "equity_investment",
     "date": "2026-01-23",
     "usd": 2000000000,
-    "car_-1_1": 0.007825411733152078,
-    "t_-1_1": 0.0634422467877885,
-    "car_0_5": 0.004588411636684046,
-    "t_0_5": 0.026303814460876124
+    "car_-1_1": 0.007825213677688417,
+    "t_-1_1": 0.06344064450659513,
+    "car_0_5": 0.004588429566217862,
+    "t_0_5": 0.026303918652815037
    },
    {
     "deal_id": "d_4128975f07",
@@ -4558,10 +4533,10 @@
     "type": "compute_commitment",
     "date": "2026-01-21",
     "usd": 0.0,
-    "car_-1_1": -0.022580042343449902,
-    "t_-1_1": -1.6352088842291401,
-    "car_0_5": 0.028644474244030157,
-    "t_0_5": 1.1976466775873449
+    "car_-1_1": -0.022580172872349986,
+    "t_-1_1": -1.635220076530737,
+    "car_0_5": 0.02864441632384255,
+    "t_0_5": 1.1976455300079571
    },
    {
     "deal_id": "d_4128975f07",
@@ -4571,10 +4546,10 @@
     "type": "compute_commitment",
     "date": "2026-01-21",
     "usd": 0.0,
-    "car_-1_1": -0.08229367292516329,
-    "t_-1_1": -1.002619677426168,
-    "car_0_5": -0.10817752341784562,
-    "t_0_5": -0.760932590043301
+    "car_-1_1": -0.08229369358275423,
+    "t_-1_1": -1.002620111820745,
+    "car_0_5": -0.10817733736345592,
+    "t_0_5": -0.7609314199858774
    },
    {
     "deal_id": "d_69ed3bd984",
@@ -4584,10 +4559,10 @@
     "type": "equity_investment",
     "date": "2026-01-06",
     "usd": 0.0,
-    "car_-1_1": -0.02956225759089002,
-    "t_-1_1": -0.9044790603198867,
-    "car_0_5": -0.0369736654609958,
-    "t_0_5": -0.7999050333686399
+    "car_-1_1": -0.029562175318480672,
+    "t_-1_1": -0.9044759642516802,
+    "car_0_5": -0.03697357349641152,
+    "t_0_5": -0.7999025318110925
    },
    {
     "deal_id": "d_43a97ca303",
@@ -4597,10 +4572,10 @@
     "type": "equity_investment",
     "date": "2026-01-06",
     "usd": 0.0,
-    "car_-1_1": -0.032375757979462294,
-    "t_-1_1": -1.6695879968040515,
-    "car_0_5": -0.015427976806763853,
-    "t_0_5": -0.5625787818973225
+    "car_-1_1": -0.0323756738965706,
+    "t_-1_1": -1.6695841205466921,
+    "car_0_5": -0.01542768576792037,
+    "t_0_5": -0.5625683241478661
    },
    {
     "deal_id": "d_f65c0ae935",
@@ -4610,10 +4585,10 @@
     "type": "compute_commitment",
     "date": "2025-11-18",
     "usd": 30000000000,
-    "car_-1_1": -0.034936822364142375,
-    "t_-1_1": -1.9796053889062015,
-    "car_0_5": -0.06785725018481524,
-    "t_0_5": -2.7187951364048586
+    "car_-1_1": -0.03493695469774326,
+    "t_-1_1": -1.9796157664539398,
+    "car_0_5": -0.06785718754289344,
+    "t_0_5": -2.7187965808564205
    },
    {
     "deal_id": "d_cf22692a49",
@@ -4623,10 +4598,10 @@
     "type": "hardware_commitment",
     "date": "2025-11-18",
     "usd": 0.0,
-    "car_-1_1": 0.004374437251654928,
-    "t_-1_1": 0.12921902915650946,
-    "car_0_5": -0.06499676273123334,
-    "t_0_5": -1.357628702646935
+    "car_-1_1": 0.004374365761864434,
+    "t_-1_1": 0.12921681250160774,
+    "car_0_5": -0.06499675645871301,
+    "t_0_5": -1.3576274697330297
    },
    {
     "deal_id": "d_bff2a0705c",
@@ -4636,10 +4611,10 @@
     "type": "equity_investment",
     "date": "2025-11-18",
     "usd": 5000000000,
-    "car_-1_1": -0.034936822364142375,
-    "t_-1_1": -1.9796053889062015,
-    "car_0_5": -0.06785725018481524,
-    "t_0_5": -2.7187951364048586
+    "car_-1_1": -0.03493695469774326,
+    "t_-1_1": -1.9796157664539398,
+    "car_0_5": -0.06785718754289344,
+    "t_0_5": -2.7187965808564205
    },
    {
     "deal_id": "d_7d599a2227",
@@ -4649,10 +4624,10 @@
     "type": "equity_investment",
     "date": "2025-11-18",
     "usd": 10000000000,
-    "car_-1_1": 0.004374437251654928,
-    "t_-1_1": 0.12921902915650946,
-    "car_0_5": -0.06499676273123334,
-    "t_0_5": -1.357628702646935
+    "car_-1_1": 0.004374365761864434,
+    "t_-1_1": 0.12921681250160774,
+    "car_0_5": -0.06499675645871301,
+    "t_0_5": -1.3576274697330297
    },
    {
     "deal_id": "d_b6987466f0",
@@ -4662,10 +4637,10 @@
     "type": "equity_grant",
     "date": "2025-11-06",
     "usd": 0.0,
-    "car_-1_1": -0.09877743663918587,
-    "t_-1_1": -0.741063630940816,
-    "car_0_5": -0.35838837162930975,
-    "t_0_5": -1.901238764100798
+    "car_-1_1": -0.098777569540406,
+    "t_-1_1": -0.741064728185662,
+    "car_0_5": -0.35838830343639266,
+    "t_0_5": -1.9012386593368669
    },
    {
     "deal_id": "d_146b44c7ab",
@@ -4675,10 +4650,10 @@
     "type": "vendor_financing",
     "date": "2025-11-05",
     "usd": 199800000,
-    "car_-1_1": -0.017022305262959156,
-    "t_-1_1": -0.41135214681632093,
-    "car_0_5": -0.09260187464349516,
-    "t_0_5": -1.5823413400202355
+    "car_-1_1": -0.0170224439264446,
+    "t_-1_1": -0.4113554758839899,
+    "car_0_5": -0.09260211862107727,
+    "t_0_5": -1.5823454251410816
    },
    {
     "deal_id": "d_146b44c7ab",
@@ -4688,10 +4663,10 @@
     "type": "vendor_financing",
     "date": "2025-11-05",
     "usd": 199800000,
-    "car_-1_1": 0.04777665192936387,
-    "t_-1_1": 0.4968532767191899,
-    "car_0_5": -0.20325338853956498,
-    "t_0_5": -1.4946353269803314
+    "car_-1_1": 0.04777650234167127,
+    "t_-1_1": 0.49685180623468783,
+    "car_0_5": -0.20325356028701294,
+    "t_0_5": -1.4946368460924098
    },
    {
     "deal_id": "d_5865740c46",
@@ -4701,10 +4676,10 @@
     "type": "compute_commitment",
     "date": "2025-11-03",
     "usd": 38000000000,
-    "car_-1_1": 0.13169041794932254,
-    "t_-1_1": 5.89819363017284,
-    "car_0_5": 0.032590855321663385,
-    "t_0_5": 1.0321566388153811
+    "car_-1_1": 0.13169053140687098,
+    "t_-1_1": 5.898201652952749,
+    "car_0_5": 0.03259086204966351,
+    "t_0_5": 1.032157366589152
    },
    {
     "deal_id": "d_3ff785afd5",
@@ -4714,10 +4689,10 @@
     "type": "compute_commitment",
     "date": "2025-11-03",
     "usd": 0.0,
-    "car_-1_1": -0.014442573067870553,
-    "t_-1_1": -0.8243328508300211,
-    "car_0_5": -0.017710375656115905,
-    "t_0_5": -0.7147773949298316
+    "car_-1_1": -0.014442383718240784,
+    "t_-1_1": -0.8243234466117467,
+    "car_0_5": -0.01771031724830852,
+    "t_0_5": -0.7147762543702371
    },
    {
     "deal_id": "d_2f4afca752",
@@ -4727,10 +4702,10 @@
     "type": "hardware_commitment",
     "date": "2025-11-02",
     "usd": 5800000000,
-    "car_-1_1": 0.13982902893982926,
-    "t_-1_1": 1.4542692281178355,
-    "car_0_5": -0.010371802427192614,
-    "t_0_5": -0.07627578931383248
+    "car_-1_1": 0.13982922543907197,
+    "t_-1_1": 1.4542715164995526,
+    "car_0_5": -0.010371781482196321,
+    "t_0_5": -0.07627564811676658
    },
    {
     "deal_id": "d_2f4afca752",
@@ -4740,10 +4715,10 @@
     "type": "hardware_commitment",
     "date": "2025-11-02",
     "usd": 5800000000,
-    "car_-1_1": -0.02110220491211552,
-    "t_-1_1": -0.5105944915683486,
-    "car_0_5": -0.10790366860208848,
-    "t_0_5": -1.8461607007968046
+    "car_-1_1": -0.021102048308748393,
+    "t_-1_1": -0.5105906576849976,
+    "car_0_5": -0.10790355964636117,
+    "t_0_5": -1.846158675131636
    },
    {
     "deal_id": "d_01f04488f7",
@@ -4753,10 +4728,10 @@
     "type": "compute_commitment",
     "date": "2025-11-02",
     "usd": 9700000000,
-    "car_-1_1": -0.014442573067870553,
-    "t_-1_1": -0.8243328508300211,
-    "car_0_5": -0.017710375656115905,
-    "t_0_5": -0.7147773949298316
+    "car_-1_1": -0.014442383718240784,
+    "t_-1_1": -0.8243234466117467,
+    "car_0_5": -0.01771031724830852,
+    "t_0_5": -0.7147762543702371
    },
    {
     "deal_id": "d_01f04488f7",
@@ -4766,10 +4741,10 @@
     "type": "compute_commitment",
     "date": "2025-11-02",
     "usd": 9700000000,
-    "car_-1_1": 0.13982902893982926,
-    "t_-1_1": 1.4542692281178355,
-    "car_0_5": -0.010371802427192614,
-    "t_0_5": -0.07627578931383248
+    "car_-1_1": 0.13982922543907197,
+    "t_-1_1": 1.4542715164995526,
+    "car_0_5": -0.010371781482196321,
+    "t_0_5": -0.07627564811676658
    },
    {
     "deal_id": "d_d8cda20c6f",
@@ -4779,10 +4754,10 @@
     "type": "compute_commitment",
     "date": "2025-11-01",
     "usd": 3000000000.0,
-    "car_-1_1": -0.047862285294817106,
-    "t_-1_1": -1.8189237653306678,
-    "car_0_5": -0.016268079607464087,
-    "t_0_5": -0.4371619527795959
+    "car_-1_1": -0.04786216155187284,
+    "t_-1_1": -1.818917298897577,
+    "car_0_5": -0.016268053012780045,
+    "t_0_5": -0.43716081420447256
    },
    {
     "deal_id": "d_d8cda20c6f",
@@ -4792,10 +4767,10 @@
     "type": "compute_commitment",
     "date": "2025-11-01",
     "usd": 3000000000.0,
-    "car_-1_1": -0.10696201278759312,
-    "t_-1_1": -0.9522872674360722,
-    "car_0_5": -0.19097991213042897,
-    "t_0_5": -1.2022951694020252
+    "car_-1_1": -0.10696175750763803,
+    "t_-1_1": -0.952285221602277,
+    "car_0_5": -0.1909798813198685,
+    "t_0_5": -1.20229526195013
    },
    {
     "deal_id": "d_92a8e317e2",
@@ -4805,10 +4780,10 @@
     "type": "hardware_commitment",
     "date": "2025-10-31",
     "usd": 0.0,
-    "car_-1_1": 0.09046387748564151,
-    "t_-1_1": 2.550719448850958,
-    "car_0_5": -0.07946693174649423,
-    "t_0_5": -1.5843785064412756
+    "car_-1_1": 0.09046370374946375,
+    "t_-1_1": 2.5507150593101735,
+    "car_0_5": -0.07946711063157566,
+    "t_0_5": -1.5843823892211104
    },
    {
     "deal_id": "d_92a8e317e2",
@@ -4818,23 +4793,10 @@
     "type": "hardware_commitment",
     "date": "2025-10-31",
     "usd": 0.0,
-    "car_-1_1": 0.008748213871995682,
-    "t_-1_1": 0.2533979371145847,
-    "car_0_5": -0.031258657792696695,
-    "t_0_5": -0.6402344089677405
-   },
-   {
-    "deal_id": "d_eb2ce4c9fd",
-    "ticker": "ORCL",
-    "company": "oracle",
-    "role": "recipient",
-    "type": "compute_commitment",
-    "date": "2025-10-30",
-    "usd": 0.0,
-    "car_-1_1": -0.06230425879784589,
-    "t_-1_1": -1.0783534633420782,
-    "car_0_5": -0.08257882344370267,
-    "t_0_5": -1.0106414279411464
+    "car_-1_1": 0.00874782726071093,
+    "t_-1_1": 0.25338658445197976,
+    "car_0_5": -0.03125879282967285,
+    "t_0_5": -0.6402367851388737
    },
    {
     "deal_id": "d_f5837e5b6d",
@@ -4844,10 +4806,10 @@
     "type": "compute_commitment",
     "date": "2025-10-28",
     "usd": 250000000000,
-    "car_-1_1": 0.009327930218741532,
-    "t_-1_1": 0.5283751485997905,
-    "car_0_5": -0.023852242970567233,
-    "t_0_5": -0.955369387514226
+    "car_-1_1": 0.009327820266106355,
+    "t_-1_1": 0.5283698369741395,
+    "car_0_5": -0.02385198250661931,
+    "t_0_5": -0.9553606122715943
    },
    {
     "deal_id": "d_b8ab5def5c",
@@ -4857,23 +4819,23 @@
     "type": "vendor_financing",
     "date": "2025-10-28",
     "usd": 1300000000,
-    "car_-1_1": 0.025373318874767656,
-    "t_-1_1": 0.9344700520363662,
-    "car_0_5": 0.03689977057054236,
-    "t_0_5": 0.9609411209367674
+    "car_-1_1": 0.025373461456125748,
+    "t_-1_1": 0.9344758125935881,
+    "car_0_5": 0.03689958157346542,
+    "t_0_5": 0.9609367229648463
    },
    {
-    "deal_id": "d_647a11807d",
+    "deal_id": "d_b5b8bc57f6",
     "ticker": "MSFT",
     "company": "microsoft",
     "role": "provider",
     "type": "equity_investment",
     "date": "2025-10-28",
-    "usd": 0.0,
-    "car_-1_1": 0.009327930218741532,
-    "t_-1_1": 0.5283751485997905,
-    "car_0_5": -0.023852242970567233,
-    "t_0_5": -0.955369387514226
+    "usd": 135000000000,
+    "car_-1_1": 0.009327820266106355,
+    "t_-1_1": 0.5283698369741395,
+    "car_0_5": -0.02385198250661931,
+    "t_0_5": -0.9553606122715943
    },
    {
     "deal_id": "d_aa498482ec",
@@ -4883,10 +4845,10 @@
     "type": "equity_investment",
     "date": "2025-10-24",
     "usd": 0.0,
-    "car_-1_1": -0.09711556821562771,
-    "t_-1_1": -0.9526739325797692,
-    "car_0_5": 0.0008443878608292224,
-    "t_0_5": 0.00585709691014139
+    "car_-1_1": -0.0971156826757166,
+    "t_-1_1": -0.9526747791681837,
+    "car_0_5": 0.0008444483655408452,
+    "t_0_5": 0.005857514902712272
    },
    {
     "deal_id": "d_8aed3d64aa",
@@ -4896,10 +4858,10 @@
     "type": "equity_investment",
     "date": "2025-10-24",
     "usd": 0.0,
-    "car_-1_1": -0.0005413175209644239,
-    "t_-1_1": -0.015736215324381353,
-    "car_0_5": 0.05737508025192405,
-    "t_0_5": 1.1793874809732372
+    "car_-1_1": -0.0005413387703606474,
+    "t_-1_1": -0.01573682549511234,
+    "car_0_5": 0.05737495633349691,
+    "t_0_5": 1.179384367629118
    },
    {
     "deal_id": "d_36ad5f6ec4",
@@ -4909,10 +4871,10 @@
     "type": "equity_investment",
     "date": "2025-10-24",
     "usd": 0.0,
-    "car_-1_1": -0.058720337728796035,
-    "t_-1_1": -1.7616942430109812,
-    "car_0_5": -0.05995600450363272,
-    "t_0_5": -1.2719196478427428
+    "car_-1_1": -0.05872039497325887,
+    "t_-1_1": -1.7616958849516557,
+    "car_0_5": -0.059955936433983115,
+    "t_0_5": -1.271918149306499
    },
    {
     "deal_id": "d_270fd98e8b",
@@ -4922,10 +4884,10 @@
     "type": "compute_commitment",
     "date": "2025-10-23",
     "usd": 0.0,
-    "car_-1_1": 0.025503825087166962,
-    "t_-1_1": 0.9382417022290495,
-    "car_0_5": 0.07601828347083994,
-    "t_0_5": 1.977481694720461
+    "car_-1_1": 0.025503734418351548,
+    "t_-1_1": 0.9382385810509146,
+    "car_0_5": 0.0760183057370851,
+    "t_0_5": 1.9774827257577534
    },
    {
     "deal_id": "d_e4b92165f8",
@@ -4935,10 +4897,10 @@
     "type": "infrastructure_lease",
     "date": "2025-10-20",
     "usd": 0.0,
-    "car_-1_1": -0.1527511802992025,
-    "t_-1_1": -2.657947974841154,
-    "car_0_5": -0.0902731904987254,
-    "t_0_5": -1.1107228220089869
+    "car_-1_1": -0.1527509647126249,
+    "t_-1_1": -2.6579438306792595,
+    "car_0_5": -0.09027321883640868,
+    "t_0_5": -1.11072300651059
    },
    {
     "deal_id": "d_e4b92165f8",
@@ -4948,10 +4910,10 @@
     "type": "infrastructure_lease",
     "date": "2025-10-20",
     "usd": 0.0,
-    "car_-1_1": -0.17031759500459204,
-    "t_-1_1": -1.2669539749783172,
-    "car_0_5": -0.10805210796059399,
-    "t_0_5": -0.5683548475434825
+    "car_-1_1": -0.17031737334301655,
+    "t_-1_1": -1.2669523043807256,
+    "car_0_5": -0.10805229420414625,
+    "t_0_5": -0.568355817447926
    },
    {
     "deal_id": "d_d303d3ceda",
@@ -4961,10 +4923,10 @@
     "type": "infrastructure_lease",
     "date": "2025-10-20",
     "usd": 0.0,
-    "car_-1_1": -0.1527511802992025,
-    "t_-1_1": -2.657947974841154,
-    "car_0_5": -0.0902731904987254,
-    "t_0_5": -1.1107228220089869
+    "car_-1_1": -0.1527509647126249,
+    "t_-1_1": -2.6579438306792595,
+    "car_0_5": -0.09027321883640868,
+    "t_0_5": -1.11072300651059
    },
    {
     "deal_id": "d_d303d3ceda",
@@ -4974,10 +4936,10 @@
     "type": "infrastructure_lease",
     "date": "2025-10-20",
     "usd": 0.0,
-    "car_-1_1": -0.17031759500459204,
-    "t_-1_1": -1.2669539749783172,
-    "car_0_5": -0.10805210796059399,
-    "t_0_5": -0.5683548475434825
+    "car_-1_1": -0.17031737334301655,
+    "t_-1_1": -1.2669523043807256,
+    "car_0_5": -0.10805229420414625,
+    "t_0_5": -0.568355817447926
    },
    {
     "deal_id": "d_596d24a3aa",
@@ -4987,10 +4949,10 @@
     "type": "compute_commitment",
     "date": "2025-10-15",
     "usd": 14000000000,
-    "car_-1_1": -0.002860973714736303,
-    "t_-1_1": -0.15800534582539172,
-    "car_0_5": 0.0017474482655992895,
-    "t_0_5": 0.06824129224738415
+    "car_-1_1": -0.002861139800791533,
+    "t_-1_1": -0.15801474366222276,
+    "car_0_5": 0.0017473939070610754,
+    "t_0_5": 0.06823926672143012
    },
    {
     "deal_id": "d_46895cae26",
@@ -5000,10 +4962,10 @@
     "type": "hardware_commitment",
     "date": "2025-10-13",
     "usd": 0.0,
-    "car_-1_1": 0.03301444331088081,
-    "t_-1_1": 0.6965113587553204,
-    "car_0_5": 0.0045270123147915335,
-    "t_0_5": 0.06753375575177524
+    "car_-1_1": 0.03301426286793156,
+    "t_-1_1": 0.6965086063279633,
+    "car_0_5": 0.004527068952236514,
+    "t_0_5": 0.06753470290380209
    },
    {
     "deal_id": "d_eb1fc581fa",
@@ -5013,10 +4975,10 @@
     "type": "hardware_commitment",
     "date": "2025-10-05",
     "usd": 0.0,
-    "car_-1_1": 0.2522092070132598,
-    "t_-1_1": 6.559947618371608,
-    "car_0_5": 0.31604538528876486,
-    "t_0_5": 5.812646213382062
+    "car_-1_1": 0.25220920434448213,
+    "t_-1_1": 6.559940076864363,
+    "car_0_5": 0.31604556735818246,
+    "t_0_5": 5.8126429410834195
    },
    {
     "deal_id": "d_9d89ec226b",
@@ -5026,10 +4988,10 @@
     "type": "equity_grant",
     "date": "2025-10-05",
     "usd": 0.0,
-    "car_-1_1": 0.2522092070132598,
-    "t_-1_1": 6.559947618371608,
-    "car_0_5": 0.31604538528876486,
-    "t_0_5": 5.812646213382062
+    "car_-1_1": 0.25220920434448213,
+    "t_-1_1": 6.559940076864363,
+    "car_0_5": 0.31604556735818246,
+    "t_0_5": 5.8126429410834195
    },
    {
     "deal_id": "d_ddfabac864",
@@ -5039,10 +5001,23 @@
     "type": "hardware_commitment",
     "date": "2025-10-01",
     "usd": 0.0,
-    "car_-1_1": 0.11763224262283486,
-    "t_-1_1": 2.2228197837123074,
-    "car_0_5": 0.1259335712267015,
-    "t_0_5": 2.914506481509986
+    "car_-1_1": 0.11763220846074826,
+    "t_-1_1": 2.2228195977593366,
+    "car_0_5": 0.1259334632998082,
+    "t_0_5": 2.914504586332846
+   },
+   {
+    "deal_id": "d_add5712407",
+    "ticker": "NVDA",
+    "company": "nvidia",
+    "role": "provider",
+    "type": "equity_investment",
+    "date": "2025-10-01",
+    "usd": 0.0,
+    "car_-1_1": 0.01879899486484293,
+    "t_-1_1": 0.5476786105475705,
+    "car_0_5": -0.017171690466463902,
+    "t_0_5": -0.3537440993266825
    },
    {
     "deal_id": "d_6135d276c0",
@@ -5052,10 +5027,10 @@
     "type": "equity_investment",
     "date": "2025-10-01",
     "usd": 0.0,
-    "car_-1_1": -0.10053603983079754,
-    "t_-1_1": -3.0113199362427654,
-    "car_0_5": -0.04120807195417399,
-    "t_0_5": -0.8727752510017744
+    "car_-1_1": -0.10053644403972911,
+    "t_-1_1": -3.0113307777412746,
+    "car_0_5": -0.041207826655901135,
+    "t_0_5": -0.8727696888393279
    },
    {
     "deal_id": "d_279108daa7",
@@ -5065,10 +5040,10 @@
     "type": "hardware_commitment",
     "date": "2025-10-01",
     "usd": 0.0,
-    "car_-1_1": 0.05702854594160953,
-    "t_-1_1": 1.5787248295946252,
-    "car_0_5": 0.06321228386317093,
-    "t_0_5": 2.1431928520871533
+    "car_-1_1": 0.05702854177821494,
+    "t_-1_1": 1.5787245265581726,
+    "car_0_5": 0.0632122838436724,
+    "t_0_5": 2.143192596504631
    },
    {
     "deal_id": "d_06c275198f",
@@ -5078,10 +5053,10 @@
     "type": "equity_investment",
     "date": "2025-10-01",
     "usd": 0.0,
-    "car_-1_1": 0.08512147919890478,
-    "t_-1_1": 2.1170239670757254,
-    "car_0_5": 0.13598332216751371,
-    "t_0_5": 2.391427736565884
+    "car_-1_1": 0.08512117589500684,
+    "t_-1_1": 2.1170153486707877,
+    "car_0_5": 0.135983116899134,
+    "t_0_5": 2.3914229122815778
    },
    {
     "deal_id": "d_5d8f82984b",
@@ -5091,10 +5066,10 @@
     "type": "hardware_commitment",
     "date": "2025-09-26",
     "usd": 0.0,
-    "car_-1_1": -0.04370720603320781,
-    "t_-1_1": -0.4426539098759035,
-    "car_0_5": 0.029126622358327914,
-    "t_0_5": 0.20858659107795519
+    "car_-1_1": -0.04370700165764273,
+    "t_-1_1": -0.44265184387207973,
+    "car_0_5": 0.029126611581184597,
+    "t_0_5": 0.20858651571426043
    },
    {
     "deal_id": "d_5d8f82984b",
@@ -5104,10 +5079,10 @@
     "type": "hardware_commitment",
     "date": "2025-09-26",
     "usd": 0.0,
-    "car_-1_1": -7.162755332224685e-05,
-    "t_-1_1": -0.0018406461985738959,
-    "car_0_5": 0.0036728752078190596,
-    "t_0_5": 0.06673925839317976
+    "car_-1_1": -7.145874977306302e-05,
+    "t_-1_1": -0.0018363061040852,
+    "car_0_5": 0.0036728831338005558,
+    "t_0_5": 0.06673931984040984
    },
    {
     "deal_id": "d_0ac1669046",
@@ -5117,10 +5092,10 @@
     "type": "hardware_commitment",
     "date": "2025-09-26",
     "usd": 193000000,
-    "car_-1_1": -0.04370720603320781,
-    "t_-1_1": -0.4426539098759035,
-    "car_0_5": 0.029126622358327914,
-    "t_0_5": 0.20858659107795519
+    "car_-1_1": -0.04370700165764273,
+    "t_-1_1": -0.44265184387207973,
+    "car_0_5": 0.029126611581184597,
+    "t_0_5": 0.20858651571426043
    },
    {
     "deal_id": "d_0ac1669046",
@@ -5130,10 +5105,10 @@
     "type": "hardware_commitment",
     "date": "2025-09-26",
     "usd": 193000000,
-    "car_-1_1": 0.019029346152100113,
-    "t_-1_1": 0.5544710118037115,
-    "car_0_5": 0.02604336885878045,
-    "t_0_5": 0.5365832897737013
+    "car_-1_1": 0.0190292501727805,
+    "t_-1_1": 0.5544677891288403,
+    "car_0_5": 0.026043446470006424,
+    "t_0_5": 0.5365844765145003
    },
    {
     "deal_id": "d_a527522bee",
@@ -5143,10 +5118,10 @@
     "type": "equity_investment",
     "date": "2025-09-25",
     "usd": 0.0,
-    "car_-1_1": -0.018071214408810113,
-    "t_-1_1": -0.44761574468150256,
-    "car_0_5": 0.0951835081202399,
-    "t_0_5": 1.667111798081417
+    "car_-1_1": -0.01807104854555848,
+    "t_-1_1": -0.4476114191841053,
+    "car_0_5": 0.09518337338167178,
+    "t_0_5": 1.6671086294450017
    },
    {
     "deal_id": "d_908cf5ffac",
@@ -5156,10 +5131,10 @@
     "type": "equity_investment",
     "date": "2025-09-25",
     "usd": 0.0,
-    "car_-1_1": 0.0038893742163564372,
-    "t_-1_1": 0.1132521672761497,
-    "car_0_5": 0.037133313512180535,
-    "t_0_5": 0.7645669087649968
+    "car_-1_1": 0.003889806554723889,
+    "t_-1_1": 0.11326465751145177,
+    "car_0_5": 0.03713306521697915,
+    "t_0_5": 0.7645611298671529
    },
    {
     "deal_id": "d_55ba0632e5",
@@ -5169,10 +5144,10 @@
     "type": "equity_investment",
     "date": "2025-09-25",
     "usd": 0.0,
-    "car_-1_1": -0.037324997971852666,
-    "t_-1_1": -1.115978213627561,
-    "car_0_5": -0.08899482707650228,
-    "t_0_5": -1.8815063534926753
+    "car_-1_1": -0.03732486682584467,
+    "t_-1_1": -1.1159738561376782,
+    "car_0_5": -0.08899508582955712,
+    "t_0_5": -1.8815110882866786
    },
    {
     "deal_id": "d_493480a530",
@@ -5182,10 +5157,10 @@
     "type": "compute_commitment",
     "date": "2025-09-25",
     "usd": 14200000000,
-    "car_-1_1": -0.01198236421102942,
-    "t_-1_1": -0.4574714207945595,
-    "car_0_5": -0.06622328794904155,
-    "t_0_5": -1.7877928393358211
+    "car_-1_1": -0.011982147384402217,
+    "t_-1_1": -0.45746277652568323,
+    "car_0_5": -0.0662232426206422,
+    "t_0_5": -1.7877901848751334
    },
    {
     "deal_id": "d_b0bc14aea0",
@@ -5195,10 +5170,10 @@
     "type": "equity_investment",
     "date": "2025-09-22",
     "usd": 100000000000,
-    "car_-1_1": 0.0024332821049521842,
-    "t_-1_1": 0.07071741382621612,
-    "car_0_5": 0.027850155058498943,
-    "t_0_5": 0.5723300214986616
+    "car_-1_1": 0.0024331234033800435,
+    "t_-1_1": 0.0707127421590443,
+    "car_0_5": 0.027849992144877267,
+    "t_0_5": 0.572326192863107
    },
    {
     "deal_id": "d_87e817d7b1",
@@ -5208,10 +5183,10 @@
     "type": "hardware_commitment",
     "date": "2025-09-22",
     "usd": 0.0,
-    "car_-1_1": 0.0024332821049521842,
-    "t_-1_1": 0.07071741382621612,
-    "car_0_5": 0.027850155058498943,
-    "t_0_5": 0.5723300214986616
+    "car_-1_1": 0.0024331234033800435,
+    "t_-1_1": 0.0707127421590443,
+    "car_0_5": 0.027849992144877267,
+    "t_0_5": 0.572326192863107
    },
    {
     "deal_id": "d_b06d052c5d",
@@ -5221,10 +5196,10 @@
     "type": "hardware_commitment",
     "date": "2025-09-16",
     "usd": 0.0,
-    "car_-1_1": -0.05445614534792338,
-    "t_-1_1": -1.582886884042647,
-    "car_0_5": -0.01859598991023607,
-    "t_0_5": -0.38221461352846187
+    "car_-1_1": -0.054456234318831974,
+    "t_-1_1": -1.5828882496926369,
+    "car_0_5": -0.01859597224773031,
+    "t_0_5": -0.38221395579473905
    },
    {
     "deal_id": "d_041e563ae4",
@@ -5234,10 +5209,10 @@
     "type": "compute_commitment",
     "date": "2025-09-16",
     "usd": 0.0,
-    "car_-1_1": -0.005110907100397142,
-    "t_-1_1": -0.28676843263626295,
-    "car_0_5": -0.023237208228713318,
-    "t_0_5": -0.9219392560434969
+    "car_-1_1": -0.0051108470930250945,
+    "t_-1_1": -0.2867655513693004,
+    "car_0_5": -0.02323712126855377,
+    "t_0_5": -0.9219373673676354
    },
    {
     "deal_id": "d_c1102dbb88",
@@ -5247,10 +5222,10 @@
     "type": "equity_investment",
     "date": "2025-09-15",
     "usd": 5000000000,
-    "car_-1_1": -0.03504074765199402,
-    "t_-1_1": -1.0199015168198367,
-    "car_0_5": -0.01572722878852137,
-    "t_0_5": -0.32368463213387527
+    "car_-1_1": -0.03504075890599065,
+    "t_-1_1": -1.01990108467189,
+    "car_0_5": -0.015727155584162614,
+    "t_0_5": -0.32368288439678705
    },
    {
     "deal_id": "d_c1102dbb88",
@@ -5260,10 +5235,10 @@
     "type": "equity_investment",
     "date": "2025-09-15",
     "usd": 5000000000,
-    "car_-1_1": 0.015325369236023983,
-    "t_-1_1": 0.28515239479565446,
-    "car_0_5": 0.17401599414631957,
-    "t_0_5": 2.289497879228659
+    "car_-1_1": 0.01532521859785075,
+    "t_-1_1": 0.28514976152097404,
+    "car_0_5": 0.17401594367909556,
+    "t_0_5": 2.289498576844337
    },
    {
     "deal_id": "d_d9ed6456cb",
@@ -5273,10 +5248,10 @@
     "type": "compute_commitment",
     "date": "2025-09-09",
     "usd": 6300000000.0,
-    "car_-1_1": 0.044405816560198166,
-    "t_-1_1": 1.286528966811462,
-    "car_0_5": -0.001753603281115696,
-    "t_0_5": -0.035924940708843785
+    "car_-1_1": 0.04440572032245703,
+    "t_-1_1": 1.286525215383113,
+    "car_0_5": -0.0017532745860920854,
+    "t_0_5": -0.03591818005372957
    },
    {
     "deal_id": "d_73905d7d4d",
@@ -5286,10 +5261,10 @@
     "type": "equity_investment",
     "date": "2025-09-09",
     "usd": 0.0,
-    "car_-1_1": 0.008261016239802738,
-    "t_-1_1": 0.2374433599052451,
-    "car_0_5": 0.08155167661191114,
-    "t_0_5": 1.6574653168983728
+    "car_-1_1": 0.008260723835902737,
+    "t_-1_1": 0.23743512702485492,
+    "car_0_5": 0.08155189328180033,
+    "t_0_5": 1.6574709182588552
    },
    {
     "deal_id": "d_62c27919a8",
@@ -5299,10 +5274,10 @@
     "type": "equity_investment",
     "date": "2025-09-09",
     "usd": 0.0,
-    "car_-1_1": 0.044405816560198166,
-    "t_-1_1": 1.286528966811462,
-    "car_0_5": -0.001753603281115696,
-    "t_0_5": -0.035924940708843785
+    "car_-1_1": 0.04440572032245703,
+    "t_-1_1": 1.286525215383113,
+    "car_0_5": -0.0017532745860920854,
+    "t_0_5": -0.03591818005372957
    },
    {
     "deal_id": "d_e04e7fd373",
@@ -5312,10 +5287,10 @@
     "type": "compute_commitment",
     "date": "2025-09-07",
     "usd": 17400000000,
-    "car_-1_1": -0.02645471343188804,
-    "t_-1_1": -1.479949649311331,
-    "car_0_5": 0.018061360827967284,
-    "t_0_5": 0.7144623534994771
+    "car_-1_1": -0.026454677799921736,
+    "t_-1_1": -1.479950090821759,
+    "car_0_5": 0.0180612818653346,
+    "t_0_5": 0.7144604053877811
    },
    {
     "deal_id": "d_e04e7fd373",
@@ -5325,10 +5300,10 @@
     "type": "compute_commitment",
     "date": "2025-09-07",
     "usd": 17400000000,
-    "car_-1_1": 0.44185659437763525,
-    "t_-1_1": 4.204937320702519,
-    "car_0_5": 0.3237945803981578,
-    "t_0_5": 2.1788772439490818
+    "car_-1_1": 0.44185632190469104,
+    "t_-1_1": 4.204936698923223,
+    "car_0_5": 0.3237942760789373,
+    "t_0_5": 2.1788762175518124
    },
    {
     "deal_id": "d_ff00c41f5b",
@@ -5338,10 +5313,10 @@
     "type": "equity_investment",
     "date": "2025-09-02",
     "usd": 0.0,
-    "car_-1_1": -0.022356703765468618,
-    "t_-1_1": -1.3855924972492581,
-    "car_0_5": -0.009468770218280229,
-    "t_0_5": -0.26244380525522504
+    "car_-1_1": -0.02235692261748864,
+    "t_-1_1": -1.3856059298430239,
+    "car_0_5": -0.00946869136626105,
+    "t_0_5": -0.26244159489822927
    },
    {
     "deal_id": "d_f7a9e1b579",
@@ -5351,10 +5326,10 @@
     "type": "equity_grant",
     "date": "2025-08-28",
     "usd": 0.0,
-    "car_-1_1": -0.03497247784163039,
-    "t_-1_1": -0.2590604087461141,
-    "car_0_5": -0.14432074066693812,
-    "t_0_5": -0.9258359140758732
+    "car_-1_1": -0.03497289445070003,
+    "t_-1_1": -0.259063496487808,
+    "car_0_5": -0.14432053339648826,
+    "t_0_5": -0.9258345904450158
    },
    {
     "deal_id": "d_9351637a63",
@@ -5364,10 +5339,10 @@
     "type": "equity_investment",
     "date": "2025-08-18",
     "usd": 2000000000,
-    "car_-1_1": 0.030056106906735332,
-    "t_-1_1": 0.5525486953267531,
-    "car_0_5": -0.07488838522143829,
-    "t_0_5": -0.9735030116184432
+    "car_-1_1": 0.030055978172785346,
+    "t_-1_1": 0.5525460756288034,
+    "car_0_5": -0.07488848967251321,
+    "t_0_5": -0.9735039235555948
    },
    {
     "deal_id": "d_9351637a63",
@@ -5377,10 +5352,10 @@
     "type": "equity_investment",
     "date": "2025-08-18",
     "usd": 2000000000,
-    "car_-1_1": 0.08807990234294533,
-    "t_-1_1": 1.6725349936549903,
-    "car_0_5": 0.027603746313105856,
-    "t_0_5": 0.37063925841280554
+    "car_-1_1": 0.0880800463437732,
+    "t_-1_1": 1.6725382046878214,
+    "car_0_5": 0.027604022034467747,
+    "t_0_5": 0.37064306618348275
    },
    {
     "deal_id": "d_a2cf719a1a",
@@ -5390,23 +5365,10 @@
     "type": "vendor_financing",
     "date": "2025-08-14",
     "usd": 1800000000,
-    "car_-1_1": 0.005383311427464938,
-    "t_-1_1": 0.21194459196100635,
-    "car_0_5": 0.01201544722629011,
-    "t_0_5": 0.33450127478985886
-   },
-   {
-    "deal_id": "d_2dba35c4ac",
-    "ticker": "APLD",
-    "company": "applied digital",
-    "role": "recipient",
-    "type": "infrastructure_lease",
-    "date": "2025-07-24",
-    "usd": 10710000000,
-    "car_-1_1": -0.05243146902969941,
-    "t_-1_1": -0.32766875013075636,
-    "car_0_5": 0.1893716515112156,
-    "t_0_5": 0.8368410339999789
+    "car_-1_1": 0.005383049601970761,
+    "t_-1_1": 0.21193439655133026,
+    "car_0_5": 0.01201510683112678,
+    "t_0_5": 0.33449197652424906
    },
    {
     "deal_id": "d_321d6bc1f0",
@@ -5416,10 +5378,10 @@
     "type": "compute_commitment",
     "date": "2025-07-22",
     "usd": 300000000000,
-    "car_-1_1": -0.023901270899820512,
-    "t_-1_1": -0.650929563745901,
-    "car_0_5": 0.01127270768537693,
-    "t_0_5": 0.2170832175484383
+    "car_-1_1": -0.023901702566175617,
+    "t_-1_1": -0.6509416089248046,
+    "car_0_5": 0.011272911551166422,
+    "t_0_5": 0.21708723990238474
    },
    {
     "deal_id": "d_af2884801e",
@@ -5429,10 +5391,10 @@
     "type": "acquisition",
     "date": "2025-07-07",
     "usd": 9000000000,
-    "car_-1_1": -0.05692080655294049,
-    "t_-1_1": -1.2561080654881591,
-    "car_0_5": -0.1023573322730792,
-    "t_0_5": -1.0101594131690494
+    "car_-1_1": -0.0569200008032258,
+    "t_-1_1": -1.2560903005084318,
+    "car_0_5": -0.10235712541558895,
+    "t_0_5": -1.0101573845843466
    },
    {
     "deal_id": "d_2b4cacccab",
@@ -5442,10 +5404,10 @@
     "type": "hardware_commitment",
     "date": "2025-07-03",
     "usd": 130000000,
-    "car_-1_1": 0.06643000897832112,
-    "t_-1_1": 0.8200557257000172,
-    "car_0_5": 0.04322791401240488,
-    "t_0_5": 0.3773360815328995
+    "car_-1_1": 0.06643027521809552,
+    "t_-1_1": 0.8200588685373815,
+    "car_0_5": 0.04322862547670156,
+    "t_0_5": 0.3773422257295966
    },
    {
     "deal_id": "d_2b4cacccab",
@@ -5455,10 +5417,10 @@
     "type": "hardware_commitment",
     "date": "2025-07-03",
     "usd": 130000000,
-    "car_-1_1": 0.007344204963374996,
-    "t_-1_1": 0.2397136651805131,
-    "car_0_5": 0.018166963733067698,
-    "t_0_5": 0.4192908208410671
+    "car_-1_1": 0.007344312539890641,
+    "t_-1_1": 0.23971724082347784,
+    "car_0_5": 0.01816765161817672,
+    "t_0_5": 0.41930680970879564
    },
    {
     "deal_id": "d_9d5816c5ae",
@@ -5468,10 +5430,10 @@
     "type": "hardware_commitment",
     "date": "2025-06-08",
     "usd": 0.0,
-    "car_-1_1": -0.005377212997130934,
-    "t_-1_1": -0.13871695391050648,
-    "car_0_5": 0.004385812529657647,
-    "t_0_5": 0.08000320212814949
+    "car_-1_1": -0.005377531342480648,
+    "t_-1_1": -0.13872518150981772,
+    "car_0_5": 0.004385903249499709,
+    "t_0_5": 0.08000486573961535
    },
    {
     "deal_id": "d_d20841606d",
@@ -5480,11 +5442,11 @@
     "role": "recipient",
     "type": "infrastructure_lease",
     "date": "2025-05-28",
-    "usd": 7000000000,
-    "car_-1_1": -0.07414643367233968,
-    "t_-1_1": -0.6064032036446046,
-    "car_0_5": 0.6376112974111333,
-    "t_0_5": 3.0106938547361386
+    "usd": 50000000.0,
+    "car_-1_1": -0.07414618741394972,
+    "t_-1_1": -0.6064010825763967,
+    "car_0_5": 0.6376118561885434,
+    "t_0_5": 3.010695961675224
    },
    {
     "deal_id": "d_85097facb9",
@@ -5494,10 +5456,10 @@
     "type": "equity_grant",
     "date": "2025-05-28",
     "usd": 85700000.0,
-    "car_-1_1": -0.07414643367233968,
-    "t_-1_1": -0.6064032036446046,
-    "car_0_5": 0.6376112974111333,
-    "t_0_5": 3.0106938547361386
+    "car_-1_1": -0.07414618741394972,
+    "t_-1_1": -0.6064010825763967,
+    "car_0_5": 0.6376118561885434,
+    "t_0_5": 3.010695961675224
    },
    {
     "deal_id": "d_1b11114d46",
@@ -5507,10 +5469,10 @@
     "type": "equity_investment",
     "date": "2025-05-21",
     "usd": 0.0,
-    "car_-1_1": -0.04282262780632752,
-    "t_-1_1": -1.1883659100329995,
-    "car_0_5": -0.006200235300966058,
-    "t_0_5": -0.14901008891692963
+    "car_-1_1": -0.042822994310270195,
+    "t_-1_1": -1.1883755900006292,
+    "car_0_5": -0.006199665268822138,
+    "t_0_5": -0.14899632780883454
    },
    {
     "deal_id": "d_c96fe4ecad",
@@ -5520,10 +5482,10 @@
     "type": "equity_investment",
     "date": "2025-03-31",
     "usd": 0.0,
-    "car_-1_1": -0.05079333178248368,
-    "t_-1_1": -0.9236357344568228,
-    "car_0_5": -0.2351903716873449,
-    "t_0_5": -3.0241168381108126
+    "car_-1_1": -0.05079333091870774,
+    "t_-1_1": -0.9236349718012313,
+    "car_0_5": -0.2351907188839906,
+    "t_0_5": -3.02411885680188
    },
    {
     "deal_id": "d_022206862b",
@@ -5533,10 +5495,10 @@
     "type": "equity_investment",
     "date": "2025-03-03",
     "usd": 0.0,
-    "car_-1_1": -0.007126416394339027,
-    "t_-1_1": -0.38024664090454835,
-    "car_0_5": -0.00567026665248035,
-    "t_0_5": -0.21393541140701677
+    "car_-1_1": -0.007126457259316483,
+    "t_-1_1": -0.38024864636892897,
+    "car_0_5": -0.005670447128591477,
+    "t_0_5": -0.2139421221998045
    },
    {
     "deal_id": "d_f9baef99ef",
@@ -5546,10 +5508,10 @@
     "type": "equity_investment",
     "date": "2025-02-19",
     "usd": 0.0,
-    "car_-1_1": 0.013167034590770786,
-    "t_-1_1": 0.3988310787746464,
-    "car_0_5": 0.043316555668100214,
-    "t_0_5": 0.7575203524320974
+    "car_-1_1": 0.013166978789303056,
+    "t_-1_1": 0.3988294040672375,
+    "car_0_5": 0.043316259864844484,
+    "t_0_5": 0.7575152089107827
    },
    {
     "deal_id": "d_013671afdc",
@@ -5559,10 +5521,10 @@
     "type": "equity_investment",
     "date": "2025-02-19",
     "usd": 0.0,
-    "car_-1_1": 0.08412028446267907,
-    "t_-1_1": 0.939818374435982,
-    "car_0_5": 0.07866871451655275,
-    "t_0_5": 0.5074399146488514
+    "car_-1_1": 0.08412001261567123,
+    "t_-1_1": 0.9398154080185549,
+    "car_0_5": 0.07866826625811765,
+    "t_0_5": 0.5074370614263203
    },
    {
     "deal_id": "d_57fc7afd65",
@@ -5572,10 +5534,10 @@
     "type": "equity_investment",
     "date": "2025-01-22",
     "usd": 1000000000.0,
-    "car_-1_1": -0.014235692377467687,
-    "t_-1_1": -0.7006343541417133,
-    "car_0_5": -0.009443240876692753,
-    "t_0_5": -0.268332498174219
+    "car_-1_1": -0.014235592881226581,
+    "t_-1_1": -0.7006289090160798,
+    "car_0_5": -0.009443278904744811,
+    "t_0_5": -0.26833336878062
    },
    {
     "deal_id": "d_05479b8115",
@@ -5585,10 +5547,10 @@
     "type": "equity_investment",
     "date": "2024-12-23",
     "usd": 0.0,
-    "car_-1_1": 0.012420681508358535,
-    "t_-1_1": 0.3268311644059857,
-    "car_0_5": 0.05387411660485121,
-    "t_0_5": 1.2276903130692578
+    "car_-1_1": 0.012420575044753242,
+    "t_-1_1": 0.32682837397286274,
+    "car_0_5": 0.053875060665447644,
+    "t_0_5": 1.2277118677391168
    },
    {
     "deal_id": "d_02beacd3b3",
@@ -5598,10 +5560,10 @@
     "type": "equity_investment",
     "date": "2024-12-23",
     "usd": 0.0,
-    "car_-1_1": -0.0075771356617226684,
-    "t_-1_1": -0.19994887069443357,
-    "car_0_5": 0.021081511423194654,
-    "t_0_5": 0.48177722788816285
+    "car_-1_1": -0.007577229927782467,
+    "t_-1_1": -0.19995140951562881,
+    "car_0_5": 0.021082580376501917,
+    "t_0_5": 0.48180178032975685
    },
    {
     "deal_id": "d_8b2c6a5aa7",
@@ -5611,10 +5573,10 @@
     "type": "equity_investment",
     "date": "2024-12-12",
     "usd": 0.0,
-    "car_-1_1": -0.056950998024199465,
-    "t_-1_1": -1.5200796831713073,
-    "car_0_5": -0.014902317643948476,
-    "t_0_5": -0.28125731960601147
+    "car_-1_1": -0.056950647797741075,
+    "t_-1_1": -1.5200711911674523,
+    "car_0_5": -0.014901750859912237,
+    "t_0_5": -0.2812467808266613
    },
    {
     "deal_id": "d_6417e00a11",
@@ -5624,10 +5586,10 @@
     "type": "equity_investment",
     "date": "2024-12-02",
     "usd": 0.0,
-    "car_-1_1": -0.023278745010400878,
-    "t_-1_1": -0.7768313584759318,
-    "car_0_5": -0.0695977913697139,
-    "t_0_5": -1.3409173675208739
+    "car_-1_1": -0.023278980160266662,
+    "t_-1_1": -0.7768395623106176,
+    "car_0_5": -0.06959816148947734,
+    "t_0_5": -1.3409251141793108
    },
    {
     "deal_id": "d_57eb79b914",
@@ -5637,10 +5599,10 @@
     "type": "equity_grant",
     "date": "2024-12-02",
     "usd": 0.0,
-    "car_-1_1": 0.0067573980466337814,
-    "t_-1_1": 0.21449125712812714,
-    "car_0_5": 0.11999670083543625,
-    "t_0_5": 2.19906856828405
+    "car_-1_1": 0.006757214319673521,
+    "t_-1_1": 0.21448546856514153,
+    "car_0_5": 0.11999651760979725,
+    "t_0_5": 2.1990656538251407
    },
    {
     "deal_id": "d_57eb79b914",
@@ -5650,10 +5612,10 @@
     "type": "equity_grant",
     "date": "2024-12-02",
     "usd": 0.0,
-    "car_-1_1": 0.010132115347342981,
-    "t_-1_1": 0.5773413285236476,
-    "car_0_5": 0.05512701136873085,
-    "t_0_5": 1.8135784351456143
+    "car_-1_1": 0.01013205251475736,
+    "t_-1_1": 0.5773375168891891,
+    "car_0_5": 0.05512688395278505,
+    "t_0_5": 1.813573516657606
    },
    {
     "deal_id": "d_344d0a10b1",
@@ -5663,10 +5625,10 @@
     "type": "hardware_commitment",
     "date": "2024-12-02",
     "usd": 0.0,
-    "car_-1_1": 0.010132115347342981,
-    "t_-1_1": 0.5773413285236476,
-    "car_0_5": 0.05512701136873085,
-    "t_0_5": 1.8135784351456143
+    "car_-1_1": 0.01013205251475736,
+    "t_-1_1": 0.5773375168891891,
+    "car_0_5": 0.05512688395278505,
+    "t_0_5": 1.813573516657606
    },
    {
     "deal_id": "d_344d0a10b1",
@@ -5676,10 +5638,10 @@
     "type": "hardware_commitment",
     "date": "2024-12-02",
     "usd": 0.0,
-    "car_-1_1": 0.0067573980466337814,
-    "t_-1_1": 0.21449125712812714,
-    "car_0_5": 0.11999670083543625,
-    "t_0_5": 2.19906856828405
+    "car_-1_1": 0.006757214319673521,
+    "t_-1_1": 0.21448546856514153,
+    "car_0_5": 0.11999651760979725,
+    "t_0_5": 2.1990656538251407
    },
    {
     "deal_id": "d_69d9917acf",
@@ -5689,10 +5651,10 @@
     "type": "equity_investment",
     "date": "2024-11-22",
     "usd": 4000000000,
-    "car_-1_1": -0.014572895418691376,
-    "t_-1_1": -0.6850825772875713,
-    "car_0_5": 0.03589420210093045,
-    "t_0_5": 1.4613424835433897
+    "car_-1_1": -0.01457296422400876,
+    "t_-1_1": -0.6850856216947073,
+    "car_0_5": 0.03589419996334357,
+    "t_0_5": 1.461341990844338
    },
    {
     "deal_id": "d_5681bfad01",
@@ -5702,10 +5664,10 @@
     "type": "infrastructure_lease",
     "date": "2024-11-18",
     "usd": 0.0,
-    "car_-1_1": 0.059345260250255716,
-    "t_-1_1": 0.5845611868363888,
-    "car_0_5": 0.059934954805814795,
-    "t_0_5": 0.4174544757545707
+    "car_-1_1": 0.059345256379424345,
+    "t_-1_1": 0.5845611421049111,
+    "car_0_5": 0.05993496764965579,
+    "t_0_5": 0.4174545604980317
    },
    {
     "deal_id": "d_a0d3090cac",
@@ -5715,10 +5677,10 @@
     "type": "vendor_financing",
     "date": "2024-10-22",
     "usd": 180000000.0,
-    "car_-1_1": 0.05238272019226134,
-    "t_-1_1": 0.4999455625266539,
-    "car_0_5": 0.04742538375792847,
-    "t_0_5": 0.32005935575543615
+    "car_-1_1": 0.052382292253797355,
+    "t_-1_1": 0.49994148070394384,
+    "car_0_5": 0.0474253930715434,
+    "t_0_5": 0.320059420186235
    },
    {
     "deal_id": "d_326e3f58bb",
@@ -5728,10 +5690,10 @@
     "type": "infrastructure_lease",
     "date": "2024-10-22",
     "usd": 2000000000.0,
-    "car_-1_1": 0.05238272019226134,
-    "t_-1_1": 0.4999455625266539,
-    "car_0_5": 0.04742538375792847,
-    "t_0_5": 0.32005935575543615
+    "car_-1_1": 0.052382292253797355,
+    "t_-1_1": 0.49994148070394384,
+    "car_0_5": 0.0474253930715434,
+    "t_0_5": 0.320059420186235
    },
    {
     "deal_id": "d_e7ef1ca8e1",
@@ -5741,10 +5703,10 @@
     "type": "equity_investment",
     "date": "2024-10-15",
     "usd": 3400000000.0,
-    "car_-1_1": 0.04363525609708949,
-    "t_-1_1": 1.4574140329245393,
-    "car_0_5": 0.06354095931579219,
-    "t_0_5": 1.500666498186348
+    "car_-1_1": 0.04363506900978813,
+    "t_-1_1": 1.4574082404572188,
+    "car_0_5": 0.06354096803139783,
+    "t_0_5": 1.500667173800919
    },
    {
     "deal_id": "d_c6c3fd0545",
@@ -5754,10 +5716,10 @@
     "type": "infrastructure_lease",
     "date": "2024-09-20",
     "usd": 0.0,
-    "car_-1_1": -0.01522193254418926,
-    "t_-1_1": -1.0091979196563763,
-    "car_0_5": -0.032160913389774524,
-    "t_0_5": -1.5077173420944125
+    "car_-1_1": -0.015221842222711009,
+    "t_-1_1": -1.0091934756553322,
+    "car_0_5": -0.0321609518002962,
+    "t_0_5": -1.50772144983513
    },
    {
     "deal_id": "d_c6c3fd0545",
@@ -5767,10 +5729,10 @@
     "type": "infrastructure_lease",
     "date": "2024-09-20",
     "usd": 0.0,
-    "car_-1_1": 0.23753365047100244,
-    "t_-1_1": 5.452568479358922,
-    "car_0_5": 0.2134470633988224,
-    "t_0_5": 3.4645846096373223
+    "car_-1_1": 0.23753401028661839,
+    "t_-1_1": 5.452576989366685,
+    "car_0_5": 0.2134471878781321,
+    "t_0_5": 3.4645867892805904
    },
    {
     "deal_id": "d_c22a73b9b7",
@@ -5780,10 +5742,10 @@
     "type": "hardware_commitment",
     "date": "2024-09-16",
     "usd": 43900000,
-    "car_-1_1": 0.07915652949932905,
-    "t_-1_1": 0.6333195195763419,
-    "car_0_5": -0.001813962231858944,
-    "t_0_5": -0.01026241023357037
+    "car_-1_1": 0.07915685736850028,
+    "t_-1_1": 0.6333222053311524,
+    "car_0_5": -0.0018136905510188137,
+    "t_0_5": -0.010260874224335467
    },
    {
     "deal_id": "d_c22a73b9b7",
@@ -5793,10 +5755,10 @@
     "type": "hardware_commitment",
     "date": "2024-09-16",
     "usd": 43900000,
-    "car_-1_1": -0.03788184982881287,
-    "t_-1_1": -1.0290941714138873,
-    "car_0_5": -0.07511865483531571,
-    "t_0_5": -1.4429681487525199
+    "car_-1_1": -0.037881655076092494,
+    "t_-1_1": -1.0290899219565546,
+    "car_0_5": -0.07511843352280204,
+    "t_0_5": -1.44296535742838
    },
    {
     "deal_id": "d_e08144d58e",
@@ -5806,10 +5768,10 @@
     "type": "equity_investment",
     "date": "2024-09-05",
     "usd": 160000000,
-    "car_-1_1": 0.005492144979059255,
-    "t_-1_1": 0.15210515969003077,
-    "car_0_5": 0.04361277491282317,
-    "t_0_5": 0.8540841759893162
+    "car_-1_1": 0.005492591325593214,
+    "t_-1_1": 0.1521177154170745,
+    "car_0_5": 0.043613135374944656,
+    "t_0_5": 0.8540923250965032
    },
    {
     "deal_id": "d_e08144d58e",
@@ -5819,10 +5781,10 @@
     "type": "equity_investment",
     "date": "2024-09-05",
     "usd": 160000000,
-    "car_-1_1": 0.5872465043093656,
-    "t_-1_1": 5.717916742742953,
-    "car_0_5": 0.8173334845571633,
-    "t_0_5": 5.627320889048251
+    "car_-1_1": 0.587246834074043,
+    "t_-1_1": 5.7179204895373,
+    "car_0_5": 0.8173336632649508,
+    "t_0_5": 5.62732264688857
    },
    {
     "deal_id": "d_12dc249126",
@@ -5832,10 +5794,10 @@
     "type": "infrastructure_lease",
     "date": "2024-06-14",
     "usd": 0.0,
-    "car_-1_1": 0.05806254246365048,
-    "t_-1_1": 0.6360078184564479,
-    "car_0_5": -0.0221918910529398,
-    "t_0_5": -0.2105190244677537
+    "car_-1_1": 0.05806233612016601,
+    "t_-1_1": 0.6360062616479181,
+    "car_0_5": -0.022192572182492525,
+    "t_0_5": -0.21052571871851022
    },
    {
     "deal_id": "d_e7098f714d",
@@ -5845,10 +5807,10 @@
     "type": "debt_financing",
     "date": "2024-05-16",
     "usd": 7600000000.0,
-    "car_-1_1": -0.016642356712570434,
-    "t_-1_1": -0.5862824891535778,
-    "car_0_5": -0.06996050478942822,
-    "t_0_5": -1.742729702268061
+    "car_-1_1": -0.01664229865579082,
+    "t_-1_1": -0.5862798664832322,
+    "car_0_5": -0.06996085895071984,
+    "t_0_5": -1.7427368080736598
    },
    {
     "deal_id": "d_be02a392fc",
@@ -5858,10 +5820,10 @@
     "type": "equity_investment",
     "date": "2024-03-27",
     "usd": 2750000000.0,
-    "car_-1_1": 0.00405422318563938,
-    "t_-1_1": 0.16610854893324148,
-    "car_0_5": 0.023320045668001617,
-    "t_0_5": 0.8274549525429469
+    "car_-1_1": 0.004054328458487094,
+    "t_-1_1": 0.16611289710989005,
+    "car_0_5": 0.02332025594291625,
+    "t_0_5": 0.8274625878109126
    },
    {
     "deal_id": "d_27e6d9e2d1",
@@ -5871,10 +5833,10 @@
     "type": "hardware_commitment",
     "date": "2024-02-14",
     "usd": 22000000,
-    "car_-1_1": 0.13772949256274408,
-    "t_-1_1": 1.1795261152797853,
-    "car_0_5": -0.018574176831995477,
-    "t_0_5": -0.13775926625813206
+    "car_-1_1": 0.13772914539038594,
+    "t_-1_1": 1.1795237373608722,
+    "car_0_5": -0.018573795807767815,
+    "t_0_5": -0.13775650983642332
    },
    {
     "deal_id": "d_27e6d9e2d1",
@@ -5884,10 +5846,10 @@
     "type": "hardware_commitment",
     "date": "2024-02-14",
     "usd": 22000000,
-    "car_-1_1": 0.005577831382783512,
-    "t_-1_1": 0.15762889279699832,
-    "car_0_5": -0.027765217033254998,
-    "t_0_5": -0.6795198501262313
+    "car_-1_1": 0.005577499525683403,
+    "t_-1_1": 0.15762003066054253,
+    "car_0_5": -0.027764800919552614,
+    "t_0_5": -0.679511891231939
    },
    {
     "deal_id": "d_85d25b91ee",
@@ -5897,10 +5859,10 @@
     "type": "equity_investment",
     "date": "2023-12-07",
     "usd": 700000000,
-    "car_-1_1": -0.03749210160256504,
-    "t_-1_1": -1.3117297646214157,
-    "car_0_5": 0.08618399544621255,
-    "t_0_5": 2.132142436278291
+    "car_-1_1": -0.03749227788670255,
+    "t_-1_1": -1.3117320269803585,
+    "car_0_5": 0.08618434587300985,
+    "t_0_5": 2.132144757853952
    },
    {
     "deal_id": "d_85d25b91ee",
@@ -5910,10 +5872,10 @@
     "type": "equity_investment",
     "date": "2023-12-07",
     "usd": 700000000,
-    "car_-1_1": -0.039002814457269955,
-    "t_-1_1": -1.2553268788471017,
-    "car_0_5": -0.05066489393532558,
-    "t_0_5": -1.1530629586159098
+    "car_-1_1": -0.039002932798711525,
+    "t_-1_1": -1.2553319186342844,
+    "car_0_5": -0.05066468156630663,
+    "t_0_5": -1.1530592560113935
    },
    {
     "deal_id": "d_0b0c552bfa",
@@ -5923,10 +5885,10 @@
     "type": "equity_investment",
     "date": "2023-09-25",
     "usd": 1250000000.0,
-    "car_-1_1": -0.009437451469820852,
-    "t_-1_1": -0.330191871763621,
-    "car_0_5": -0.002723126412362222,
-    "t_0_5": -0.0673696748787637
+    "car_-1_1": -0.009437561832198993,
+    "t_-1_1": -0.3301958564986681,
+    "car_0_5": -0.002722996071846692,
+    "t_0_5": -0.06736647546175373
    },
    {
     "deal_id": "d_c571aef5d4",
@@ -5936,10 +5898,10 @@
     "type": "equity_investment",
     "date": "2023-09-12",
     "usd": 100000000,
-    "car_-1_1": 0.01255570506495959,
-    "t_-1_1": 0.4007753055893255,
-    "car_0_5": 0.006570417368244862,
-    "t_0_5": 0.14829885859291597
+    "car_-1_1": 0.012555543015873335,
+    "t_-1_1": 0.4007701504431093,
+    "car_0_5": 0.00657063514241538,
+    "t_0_5": 0.1483037803542499
    },
    {
     "deal_id": "d_6a6e00a5bf",
@@ -5949,10 +5911,10 @@
     "type": "equity_investment",
     "date": "2023-09-12",
     "usd": 432800000,
-    "car_-1_1": 0.01255570506495959,
-    "t_-1_1": 0.4007753055893255,
-    "car_0_5": 0.006570417368244862,
-    "t_0_5": 0.14829885859291597
+    "car_-1_1": 0.012555543015873335,
+    "t_-1_1": 0.4007701504431093,
+    "car_0_5": 0.00657063514241538,
+    "t_0_5": 0.1483037803542499
    },
    {
     "deal_id": "d_6a6e00a5bf",
@@ -5962,10 +5924,10 @@
     "type": "equity_investment",
     "date": "2023-09-12",
     "usd": 432800000,
-    "car_-1_1": 0.012792659147707443,
-    "t_-1_1": 0.3815773082069141,
-    "car_0_5": -0.04101218067032407,
-    "t_0_5": -0.865006907490103
+    "car_-1_1": 0.012792792410720608,
+    "t_-1_1": 0.38158101817498635,
+    "car_0_5": -0.04101210487214285,
+    "t_0_5": -0.8650047081157561
    },
    {
     "deal_id": "d_c23905c632",
@@ -5975,10 +5937,10 @@
     "type": "vendor_financing",
     "date": "2023-08-30",
     "usd": 0.0,
-    "car_-1_1": -0.0450713206815788,
-    "t_-1_1": -1.5892050369064998,
-    "car_0_5": 0.24023731413094557,
-    "t_0_5": 7.335855098812316
+    "car_-1_1": -0.04507119704095904,
+    "t_-1_1": -1.589200213179354,
+    "car_0_5": 0.24023763344512808,
+    "t_0_5": 7.335862706634175
    },
    {
     "deal_id": "d_e93dc8d678",
@@ -5988,10 +5950,10 @@
     "type": "hardware_commitment",
     "date": "2023-08-29",
     "usd": 10000000,
-    "car_-1_1": 0.19249659267613875,
-    "t_-1_1": 1.3651707815441791,
-    "car_0_5": 0.021712693762028175,
-    "t_0_5": 0.13335468466090855
+    "car_-1_1": 0.19249621300371567,
+    "t_-1_1": 1.3651679663255407,
+    "car_0_5": 0.021713132756570268,
+    "t_0_5": 0.1333573688933667
    },
    {
     "deal_id": "d_e93dc8d678",
@@ -6001,10 +5963,10 @@
     "type": "hardware_commitment",
     "date": "2023-08-29",
     "usd": 10000000,
-    "car_-1_1": -0.0045270857484365525,
-    "t_-1_1": -0.1129654296455751,
-    "car_0_5": -0.031192823135724922,
-    "t_0_5": -0.6740811027482834
+    "car_-1_1": -0.00452771477721327,
+    "t_-1_1": -0.11298143399037565,
+    "car_0_5": -0.03119268745207454,
+    "t_0_5": -0.6740800084778252
    },
    {
     "deal_id": "d_41c251eb67",
@@ -6014,10 +5976,10 @@
     "type": "debt_financing",
     "date": "2023-08-03",
     "usd": 0.0,
-    "car_-1_1": -0.05969891917088348,
-    "t_-1_1": -1.8095116666000086,
-    "car_0_5": -0.004472022169443458,
-    "t_0_5": -0.09584817963053227
+    "car_-1_1": -0.059699451877577615,
+    "t_-1_1": -1.8095241747464677,
+    "car_0_5": -0.0044720512423435345,
+    "t_0_5": -0.09584861001662863
    },
    {
     "deal_id": "d_2c321cac1a",
@@ -6027,10 +5989,10 @@
     "type": "debt_financing",
     "date": "2023-08-03",
     "usd": 2300000000,
-    "car_-1_1": 0.008435412953415608,
-    "t_-1_1": 0.25210761816890476,
-    "car_0_5": -0.0002015523999421235,
-    "t_0_5": -0.004259440903253873
+    "car_-1_1": 0.008435255363453405,
+    "t_-1_1": 0.25210225109474793,
+    "car_0_5": -0.00020152124633744943,
+    "t_0_5": -0.00425877142655763
    },
    {
     "deal_id": "d_026127ad27",
@@ -6040,10 +6002,10 @@
     "type": "acquisition",
     "date": "2023-05-31",
     "usd": 1750000000.0,
-    "car_-1_1": 0.05441311659879624,
-    "t_-1_1": 1.8204575910902945,
-    "car_0_5": 0.07408571623230795,
-    "t_0_5": 1.4310368627940375
+    "car_-1_1": 0.05441282360709809,
+    "t_-1_1": 1.8204473442814562,
+    "car_0_5": 0.07408561673098249,
+    "t_0_5": 1.4310345914826037
    },
    {
     "deal_id": "d_026127ad27",
@@ -6053,10 +6015,10 @@
     "type": "acquisition",
     "date": "2023-05-31",
     "usd": 1750000000.0,
-    "car_-1_1": -0.050957085152696785,
-    "t_-1_1": -1.8149628686866692,
-    "car_0_5": 0.010247710040802119,
-    "t_0_5": 0.21073145614852232
+    "car_-1_1": -0.0509567832598389,
+    "t_-1_1": -1.8149513570744393,
+    "car_0_5": 0.010247854067001204,
+    "t_0_5": 0.21073432974698703
    },
    {
     "deal_id": "d_78906f30f7",
@@ -6066,10 +6028,10 @@
     "type": "compute_commitment",
     "date": "2023-02-01",
     "usd": 1200000000.0,
-    "car_-1_1": 0.01508818579561384,
-    "t_-1_1": 0.8675426187810459,
-    "car_0_5": 0.041690827602566906,
-    "t_0_5": 1.6950375139711964
+    "car_-1_1": 0.015087905534157406,
+    "t_-1_1": 0.8675278299963086,
+    "car_0_5": 0.0416908526556896,
+    "t_0_5": 1.6950411228706563
    },
    {
     "deal_id": "d_4da6eb386e",
@@ -6079,10 +6041,10 @@
     "type": "equity_investment",
     "date": "2023-01-23",
     "usd": 0.0,
-    "car_-1_1": -0.003881131422910135,
-    "t_-1_1": -0.22434697432388218,
-    "car_0_5": -0.015409349644719884,
-    "t_0_5": -0.6298413647254253
+    "car_-1_1": -0.0038812797639317504,
+    "t_-1_1": -0.22435589303260622,
+    "car_0_5": -0.015409101489994614,
+    "t_0_5": -0.6298321871552301
    },
    {
     "deal_id": "d_9bec7587ac",
@@ -6092,10 +6054,10 @@
     "type": "acquisition",
     "date": "2022-03-28",
     "usd": 930000000,
-    "car_-1_1": -0.00451494638020958,
-    "t_-1_1": -0.10221763937216456,
-    "car_0_5": 0.07718879770921402,
-    "t_0_5": 1.2356985262001572
+    "car_-1_1": -0.004514716792624907,
+    "t_-1_1": -0.10221252050988458,
+    "car_0_5": 0.07718881537161629,
+    "t_0_5": 1.2356997635740126
    },
    {
     "deal_id": "d_7e251f11b4",
@@ -6105,10 +6067,10 @@
     "type": "vendor_financing",
     "date": "2021-02-25",
     "usd": 0.0,
-    "car_-1_1": 0.02313368639104889,
-    "t_-1_1": 0.5546813988460385,
-    "car_0_5": 0.06257507615716312,
-    "t_0_5": 1.0609261332772264
+    "car_-1_1": 0.023133133113281346,
+    "t_-1_1": 0.5546682559877835,
+    "car_0_5": 0.0625755471144284,
+    "t_0_5": 1.060934353753329
    },
    {
     "deal_id": "d_55c5b5c564",
@@ -6118,10 +6080,10 @@
     "type": "debt_financing",
     "date": "2021-02-25",
     "usd": 0.0,
-    "car_-1_1": 0.02313368639104889,
-    "t_-1_1": 0.5546813988460385,
-    "car_0_5": 0.06257507615716312,
-    "t_0_5": 1.0609261332772264
+    "car_-1_1": 0.023133133113281346,
+    "t_-1_1": 0.5546682559877835,
+    "car_0_5": 0.0625755471144284,
+    "t_0_5": 1.060934353753329
    },
    {
     "deal_id": "d_41296b1300",
@@ -6131,10 +6093,10 @@
     "type": "acquisition",
     "date": "2020-10-19",
     "usd": 1900000000.0,
-    "car_-1_1": -0.019311170792641386,
-    "t_-1_1": -0.4430624933014458,
-    "car_0_5": -0.02235065342789628,
-    "t_0_5": -0.36260318025421784
+    "car_-1_1": -0.019311235053583616,
+    "t_-1_1": -0.4430634115617271,
+    "car_0_5": -0.02235061777516354,
+    "t_0_5": -0.3626021467357001
    },
    {
     "deal_id": "d_41296b1300",
@@ -6144,10 +6106,10 @@
     "type": "acquisition",
     "date": "2020-10-19",
     "usd": 1900000000.0,
-    "car_-1_1": 0.022399570446662683,
-    "t_-1_1": 0.6508534227801133,
-    "car_0_5": -0.09479417976610999,
-    "t_0_5": -1.9476466953677016
+    "car_-1_1": 0.022399463530969263,
+    "t_-1_1": 0.6508494104623236,
+    "car_0_5": -0.09479435042347611,
+    "t_0_5": -1.9476474913621886
    },
    {
     "deal_id": "d_eb19373705",
@@ -6157,10 +6119,10 @@
     "type": "equity_investment",
     "date": "2019-07-22",
     "usd": 1000000000.0,
-    "car_-1_1": 0.010664410464628533,
-    "t_-1_1": 0.803126659235167,
-    "car_0_5": 0.006482899316805027,
-    "t_0_5": 0.3452243883718656
+    "car_-1_1": 0.010664812546382886,
+    "t_-1_1": 0.8031557096336814,
+    "car_0_5": 0.006482680606366492,
+    "t_0_5": 0.34521221302623745
    }
   ]
  }

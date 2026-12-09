@@ -87,9 +87,12 @@ def ground_quote(quote: str, doc_text: str) -> tuple[str, float]:
     return ("fuzzy", best) if best >= 0.93 else ("missing", best)
 
 
-def verify(rel: dict, doc_text: str) -> dict:
+def verify(rel: dict, doc_text: str, owner: str | None = None) -> dict:
     """Return the relationship with a `checks` dict and possibly cleared fields.
-    rel['verified'] is False when the row must not be published."""
+    rel['verified'] is False when the row must not be published.
+
+    owner: the company that filed or published the document. A filer writes
+    about itself as "we", so it counts as named even when its name is absent."""
     r = dict(rel)
     checks: dict = {}
     status, score = ground_quote(r.get("quote", ""), doc_text)
@@ -118,7 +121,7 @@ def verify(rel: dict, doc_text: str) -> dict:
         r["recipient_valuation_usd"] = None
         checks["valuation"] = "removed_ungrounded"
 
-    named = companies_mentioned(doc_text)
+    named = companies_mentioned(doc_text) | ({owner} if owner else set())
     checks["entities"] = "ok" if {r["from_company"], r["to_company"]} <= named else "not_named"
 
     r["checks"] = checks

@@ -68,3 +68,14 @@ def test_restatements_merge_but_tranches_do_not():
             row(4, 6.5e9, "2025-09-25")]
     clusters = deterministic_clusters(rows)
     assert sorted(len(c) for c in clusters) == [1, 1, 2]
+
+
+def test_owner_counts_as_named():
+    """A filer refers to itself as 'we'; it must not fail the entity check."""
+    from pipeline.verify import verify
+    text = "We rely on TSMC to manufacture substantially all of our products."
+    rel = {"from_company": "broadcom", "to_company": "tsmc", "type": "customer", "amount_usd": None,
+           "amount_qualifier": "not_disclosed", "capacity_gw": None, "recipient_valuation_usd": None,
+           "quote": "We rely on TSMC to manufacture substantially all of our products.", "confidence": 0.8}
+    assert not verify(dict(rel), text)["verified"]
+    assert verify(dict(rel), text, owner="broadcom")["verified"]
