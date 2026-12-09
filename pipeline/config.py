@@ -175,21 +175,17 @@ def normalise_company(name: str | None) -> str | None:
     return None
 
 
-_MENTION_PATTERNS = [
-    (key, re.compile(rf"\b{re.escape(alias)}\b", re.I))
-    for alias, key in ALIASES if alias not in _AMBIGUOUS
-]
+_ALIAS_KEY = {alias: key for alias, key in ALIASES}
+# One alternation per case rule (aliases are longest-first, so longer names win).
+_MENTION_CI = re.compile(
+    r"\b(" + "|".join(re.escape(a) for a, _ in ALIASES if a not in _AMBIGUOUS) + r")\b", re.I)
 # Ambiguous short names ("Arm", "Meta", "Lambda") only count when capitalised.
-_MENTION_PATTERNS += [
-    (key, re.compile(rf"\b{re.escape(alias.title())}\b"))
-    for alias, key in ALIASES if alias in _AMBIGUOUS
-]
+_MENTION_CS = re.compile(
+    r"\b(" + "|".join(re.escape(a.title()) for a, _ in ALIASES if a in _AMBIGUOUS) + r")\b")
 
 
 def companies_mentioned(text: str) -> set[str]:
     """Canonical keys of tracked companies named in text (cheap regex pass)."""
-    found = set()
-    for key, pat in _MENTION_PATTERNS:
-        if key not in found and pat.search(text):
-            found.add(key)
+    found = {_ALIAS_KEY[m.group(1).lower()] for m in _MENTION_CI.finditer(text)}
+    found |= {_ALIAS_KEY[m.group(1).lower()] for m in _MENTION_CS.finditer(text)}
     return found
