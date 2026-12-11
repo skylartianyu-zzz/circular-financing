@@ -138,6 +138,7 @@
       <button id="info-btn" aria-expanded="false">About</button>
       <button id="method-btn" aria-expanded="false">Methodology</button>
       <button id="loops-btn" aria-expanded="false">Loops</button>
+      <button id="rank-btn" aria-expanded="false">Top deals</button>
       <button id="nav-btn" aria-expanded="false">Controls</button>
     </div>
 
@@ -158,6 +159,13 @@
         <p><b>Evaluation.</b> Precision and recall are measured against a hand-labeled set of documents; see <a href="ledger.html#method">the ledger page</a>.</p>
         <p><b>Freshness.</b> A scheduled job re-runs the pipeline; market caps update live. <span id="method-stats"></span></p>
       </div>
+    </div>
+
+    <div id="rank-panel" class="panel hidden">
+      <button class="panel-close" data-close="rank-panel" aria-label="Close">&#215;</button>
+      <div class="panel-title">Largest financing links</div>
+      <p class="panel-note" id="rank-note"></p>
+      <ol id="rank-list"></ol>
     </div>
 
     <div id="loops-panel" class="panel hidden">
@@ -194,6 +202,24 @@
     </div>
     <div class="lg-row">
     <label class="lg-item"><input type="checkbox" id="f-fin" checked><span class="lg-swatch lg-swatch-fin"></span>Financing</label>
+    <details id="f-types" class="lg-pop">
+      <summary id="f-types-summary">All types</summary>
+      <div class="types-pop">
+        <div class="types-head">Financing types <a href="#" id="f-types-all">All</a> · <a href="#" id="f-types-none">None</a></div>
+        <div id="f-types-list"></div>
+      </div>
+    </details>
+    <label class="lg-item lg-min">Min size
+      <select id="f-min" aria-label="Minimum disclosed size of a financing link">
+        <option value="0">Any</option>
+        <option value="1e8">$100M+</option>
+        <option value="1e9">$1B+</option>
+        <option value="5e9">$5B+</option>
+        <option value="1e10">$10B+</option>
+        <option value="5e10">$50B+</option>
+        <option value="1e11">$100B+</option>
+      </select>
+    </label>
     <label class="lg-item"><input type="checkbox" id="f-rel" checked><span class="lg-swatch lg-swatch-rel"></span>Relationship, no $ disclosed</label>
     <div class="lg-time">
       <input type="range" id="f-date" min="0" max="100" value="100" aria-label="Show deals announced up to">

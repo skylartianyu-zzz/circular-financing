@@ -3,14 +3,44 @@
  "notes": {
   "bb2511a450983a99-0": "'valued at approximately $135 billion' is the value of Microsoft's stake after the Oct 2025 recapitalization, not money invested. Amount cleared; kept as a stake reference.",
   "e572b72922fd7d45-0": "Sept 2025 Nvidia-OpenAI announcement was a letter of intent to invest up to $100B progressively per GW deployed; qualifier set to up_to.",
-  "c515d1cf7eae3537-0": "$22.4B is CoreWeave's running total of OpenAI contracts ($11.9B + $4B + $6.5B), not a new deal; qualifier set to cumulative so it is not added to the tranches."
+  "c515d1cf7eae3537-0": "$22.4B is CoreWeave's running total of OpenAI contracts ($11.9B + $4B + $6.5B), not a new deal; qualifier set to cumulative so it is not added to the tranches.",
+  "796c36305315b589-1": "Same $135B stake-value sentence in another copy of the Oct 2025 announcement; amount cleared (see bb2511a450983a99-0).",
+  "5381f866c6be0d14-0": "Same $135B stake-value sentence in another copy of the Oct 2025 announcement; amount cleared (see bb2511a450983a99-0).",
+  "9947e86b08938013-1": "Same $135B stake-value sentence in another copy of the Oct 2025 announcement; amount cleared (see bb2511a450983a99-0)."
  },
  "reject": [],
  "edit": {
-  "bb2511a450983a99-0": {"amount_usd": null, "amount_qualifier": "not_disclosed", "status": "referenced",
-                         "name": "Microsoft ~27% stake in OpenAI Group PBC (valued ~$135B)"},
-  "e572b72922fd7d45-0": {"amount_qualifier": "up_to"},
-  "c515d1cf7eae3537-0": {"amount_qualifier": "cumulative", "name": "OpenAI–CoreWeave contracts, cumulative ($22.4B)"}
+  "bb2511a450983a99-0": {
+   "amount_usd": null,
+   "amount_qualifier": "not_disclosed",
+   "status": "referenced",
+   "name": "Microsoft ~27% stake in OpenAI Group PBC (valued ~$135B)"
+  },
+  "e572b72922fd7d45-0": {
+   "amount_qualifier": "up_to"
+  },
+  "c515d1cf7eae3537-0": {
+   "amount_qualifier": "cumulative",
+   "name": "OpenAI–CoreWeave contracts, cumulative ($22.4B)"
+  },
+  "796c36305315b589-1": {
+   "amount_usd": null,
+   "amount_qualifier": "not_disclosed",
+   "status": "referenced",
+   "name": "Microsoft ~27% stake in OpenAI Group PBC (valued ~$135B)"
+  },
+  "5381f866c6be0d14-0": {
+   "amount_usd": null,
+   "amount_qualifier": "not_disclosed",
+   "status": "referenced",
+   "name": "Microsoft ~27% stake in OpenAI Group PBC (valued ~$135B)"
+  },
+  "9947e86b08938013-1": {
+   "amount_usd": null,
+   "amount_qualifier": "not_disclosed",
+   "status": "referenced",
+   "name": "Microsoft ~27% stake in OpenAI Group PBC (valued ~$135B)"
+  }
  },
  "approved": [],
  "add": []

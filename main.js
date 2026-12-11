@@ -514,7 +514,7 @@ function addEdge(edgeData, posMap, allEdges) {
   const style = CATEGORY_STYLE[edgeData.category] ?? CATEGORY_STYLE.relationship;
   // Financing thickens with disclosed dollars: ×1 at $0, ×2.2 at $100B+
   const tubeR = edgeData.category === 'financing'
-    ? style.radius * (1 + Math.min(1.2, Math.log10(1 + (edgeData.totalUsd || 0) / 1e9) * 0.6))
+    ? finTubeR(edgeData.totalUsd)
     : style.radius;
 
   // ── Visual tube with sweep shader ─────────────────────────────────────────
@@ -857,7 +857,7 @@ function refreshDimming() {
     obj.arrowMat.opacity = 0.85 * dim;
     if (obj.amountAnchor) {
       const focus = highlightedLinks.size || selected.size;
-      obj.amountAnchor.children[0].element.style.visibility = (focus ? dim === 1 : obj.major) ? 'visible' : 'hidden';
+      obj.amountAnchor.children[0].element.style.visibility = (focus ? dim === 1 : obj.major) ? 'visible' : 'hidden';  // display is CSS2DRenderer's
     }
   });
 }
@@ -898,7 +898,7 @@ function clearHighlight() {
     resetArrow(obj);
     rebuildEdge(obj);
   });
-  document.querySelectorAll('#loops-list li').forEach(li => li.classList.remove('active'));
+  document.querySelectorAll('#loops-list li, #rank-list li').forEach(li => li.classList.remove('active'));
 }
 
 // Selection bar: who is isolated, plus clear / reset-positions actions
@@ -1118,19 +1118,42 @@ function applyFilters() {
   const showFin = document.getElementById('f-fin')?.checked ?? true;
   const showRel = document.getElementById('f-rel')?.checked ?? true;
   const cutoff  = dateCutoff();
+  const allTypes = finTypes.size === FIN_TYPES.length;
   edgeObjects.forEach(obj => {
     const l = obj.edgeData;
     const catOk  = l.category === 'financing' ? showFin : showRel;
     const dateOk = !cutoff || (l.firstDate && l.firstDate <= cutoff);
-    const vis = catOk && dateOk;
+    let vis = catOk && dateOk;
+    if (l.category === 'financing') {
+      // only the chosen deal types (and, with a date cutoff, deals up to it) count
+      const deals = l.deals.filter(d => finTypes.has(d.type) && (!cutoff || !d.date || d.date <= cutoff));
+      const usd = allTypes && !cutoff ? l.totalUsd : aggUsd(deals);
+      obj.curUsd = usd;
+      obj.curDeals = deals;
+      vis = vis && deals.length > 0 && (minUsd === 0 || usd >= minUsd);
+      obj.major = usd >= LABEL_MIN_USD;
+      const r = finTubeR(usd);
+      if (Math.abs(r - obj.tubeR) > 1e-4) { obj.tubeR = r; if (vis) rebuildEdge(obj); }
+      if (obj.amountAnchor) obj.amountAnchor.children[0].element.textContent = usd ? fmtUSD(usd) : '';
+    }
     obj.visible = vis;
     obj.tube.visible = obj.arrowMesh.visible = obj.hitMesh.visible = vis;
-    if (obj.amountAnchor) obj.amountAnchor.children[0].element.style.display = vis ? '' : 'none';
+    // CSS2DRenderer owns style.display, so hide labels through the object
+    if (obj.amountAnchor) obj.amountAnchor.children[0].visible = vis && (l.category !== 'financing' || obj.curUsd > 0);
   });
   if (selectedEdge && !selectedEdge.visible) hidePopup();
+  refreshDimming();
+  renderRanking();
+  updateFilterSummary();
 }
 
 let dateDomain = null;   // [minISO, maxISO]
+const FIN_TYPES = ['equity_investment', 'debt_financing', 'vendor_financing', 'equity_grant',
+                   'compute_commitment', 'hardware_commitment', 'infrastructure_lease', 'acquisition'];
+const finTypes = new Set(FIN_TYPES);   // which financing types are drawn
+let minUsd = 0;                        // hide financing links below this disclosed total
+
+const finTubeR = usd => CATEGORY_STYLE.financing.radius * (1 + Math.min(1.2, Math.log10(1 + (usd || 0) / 1e9) * 0.6));
 function dateCutoff() {
   const s = document.getElementById('f-date');
   if (!s || !dateDomain || +s.value >= 100) return null;
@@ -1148,8 +1171,78 @@ function initFilters() {
     applyFilters();
   };
   document.getElementById('f-fin')?.addEventListener('change', applyFilters);
+  const box = document.getElementById('f-types-list');
+  if (box) {
+    FIN_TYPES.forEach(t => {
+      const n = graphData.edges.filter(e => e.category === 'financing' && e.type === t).length;
+      if (!n) return;
+      const lab = el('label', 'type-opt');
+      const cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.checked = true; cb.value = t;
+      cb.addEventListener('change', () => { cb.checked ? finTypes.add(t) : finTypes.delete(t); applyFilters(); });
+      lab.append(cb, document.createTextNode(TYPE_LABEL[t] ?? t), el('span', 'type-n', String(n)));
+      box.appendChild(lab);
+    });
+    const setAll = on => {
+      box.querySelectorAll('input').forEach(cb => { cb.checked = on; on ? finTypes.add(cb.value) : finTypes.delete(cb.value); });
+      applyFilters();
+    };
+    document.getElementById('f-types-all')?.addEventListener('click', e => { e.preventDefault(); setAll(true); });
+    document.getElementById('f-types-none')?.addEventListener('click', e => { e.preventDefault(); setAll(false); });
+  }
+  document.getElementById('f-min')?.addEventListener('change', e => { minUsd = +e.target.value; applyFilters(); });
+  // close the types popover on an outside click
+  document.addEventListener('click', e => {
+    const d = document.getElementById('f-types');
+    if (d?.open && !d.contains(e.target)) d.open = false;
+  });
   document.getElementById('f-rel')?.addEventListener('change', applyFilters);
   document.getElementById('f-date')?.addEventListener('input', update);
+  applyFilters();   // fills per-link totals and the ranking
+}
+
+function updateFilterSummary() {
+  const sum = document.getElementById('f-types-summary');
+  if (sum) sum.textContent = finTypes.size === FIN_TYPES.length ? 'All types'
+    : finTypes.size === 0 ? 'No types' : `${finTypes.size} of ${FIN_TYPES.length} types`;
+}
+
+// ─── Ranking panel: financing links by disclosed size (follows the filters) ───
+const RANK_MAX = 30;
+function renderRanking() {
+  const list = document.getElementById('rank-list');
+  if (!list) return;
+  const rows = edgeObjects
+    .filter(o => o.edgeData.category === 'financing' && o.visible && o.curUsd > 0)
+    .sort((a, b) => b.curUsd - a.curUsd);
+  const name = id => graphData.nodeById[id]?.name ?? capitalize(id);
+  list.replaceChildren();
+  const note = document.getElementById('rank-note');
+  if (note) note.textContent = rows.length
+    ? `${rows.length} links with a disclosed amount under the current filters${rows.length > RANK_MAX ? `; top ${RANK_MAX} shown` : ''}. Click one to trace it.`
+    : 'No financing link with a disclosed amount matches the current filters.';
+  rows.slice(0, RANK_MAX).forEach((o, i) => {
+    const li = el('li', 'loop rank-row');
+    if (highlightedLinks.size === 1 && highlightedLinks.has(o)) li.classList.add('active');
+    const head = el('div', 'loop-path');
+    head.append(el('span', 'rank-i', `${i + 1}`), document.createTextNode(`${name(o.edgeData.source)} → ${name(o.edgeData.target)}`));
+    const types = [...new Set(o.curDeals.filter(d => d.amount_usd).map(d => TYPE_LABEL[d.type] ?? d.type))];
+    li.append(head, el('div', 'loop-amt', `${fmtUSD(o.curUsd)} · ${types.join(', ')}`));
+    li.addEventListener('click', e => {
+      e.stopPropagation();
+      const wasActive = li.classList.contains('active');
+      clearHighlight();
+      hidePopup();
+      document.querySelectorAll('#rank-list li').forEach(x => x.classList.remove('active'));
+      if (!wasActive) {
+        highlightedLinks.add(o); o.sweepProg = 0.0; rebuildEdge(o);
+        li.classList.add('active');
+      }
+      refreshNodeColors();
+      refreshDimming();
+    });
+    list.appendChild(li);
+  });
 }
 
 // ─── Loops panel ──────────────────────────────────────────────────────────────
@@ -1317,6 +1410,15 @@ function initRoles() {
 }
 
 const LABEL_MIN_USD = 20e9;   // $ labels shown at rest only for links this large
+
+// A cumulative figure already includes earlier tranches: use the larger of
+// (sum of tranches) and (largest cumulative figure), never both.
+const COUNTABLE = new Set(['exact', 'approximately', 'up_to']);
+function aggUsd(deals) {
+  const tranches = deals.reduce((s, d) => s + (d.amount_usd && COUNTABLE.has(d.amount_qualifier) ? d.amount_usd : 0), 0);
+  const cumulative = Math.max(0, ...deals.filter(d => d.amount_qualifier === 'cumulative').map(d => d.amount_usd || 0));
+  return Math.max(tranches, cumulative);
+}
 
 // ─── Graph data: deals → links (one per direction × category) ─────────────────
 function buildLinks(graph) {
@@ -1715,7 +1817,7 @@ async function main() {
 
   // Left-column panels: all collapsed on load; one open at a time
   const PANELS = { 'info-btn': 'info-panel', 'method-btn': 'method-panel',
-                   'loops-btn': 'loops-panel', 'nav-btn': 'nav-popup' };
+                   'loops-btn': 'loops-panel', 'rank-btn': 'rank-panel', 'nav-btn': 'nav-popup' };
   const setPanel = (panelId) => {
     Object.entries(PANELS).forEach(([btnId, pid]) => {
       const open = pid === panelId && document.getElementById(pid).classList.contains('hidden');
