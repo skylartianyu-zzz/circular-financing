@@ -20,7 +20,7 @@ from .corpus import Corpus
 from .config import CORPUS_DIR, COST_LOG
 from .llm import Budget, estimate_tokens
 
-ALL_STAGES = ["sources", "fundamentals", "discover", "screen", "extract", "build", "analytics"]
+ALL_STAGES = ["listings", "sources", "fundamentals", "discover", "screen", "extract", "build", "analytics"]
 # share of the run budget each LLM stage may use
 STAGE_SHARE = {"discover": 0.25, "screen": 0.06, "extract": 0.62, "resolve": 0.12}
 
@@ -95,6 +95,10 @@ def main(argv=None):
         print("── SEC EDGAR full-text search ─────────────────────────")
         report["collected"] = {"sec": sec.backfill_filings(corpus, start=since)}
         corpus.save_index()
+    if "listings" in stages:
+        from . import listings
+        print("── Listings: private companies that went public ───────")
+        report["listings"] = listings.scan()
     if "fundamentals" in stages:
         from .sources import sec
         print("── SEC XBRL fundamentals ──────────────────────────────")

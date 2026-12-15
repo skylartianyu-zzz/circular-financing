@@ -37,6 +37,7 @@ GRAPH_OUT = DATA / "graph.json"
 ANALYTICS_OUT = DATA / "analytics.json"
 FUNDAMENTALS_OUT = DATA / "fundamentals.json"
 VALUATIONS_OUT = DATA / "private_valuations.json"
+LISTINGS_OUT = DATA / "listings.json"     # IPOs and acquisitions found after the list below was written
 STATUS_OUT = DATA / "pipeline_status.json"
 COST_LOG = LEDGER_DIR / "cost_log.jsonl"
 REVIEW_QUEUE = LEDGER_DIR / "review_queue.json"
@@ -71,7 +72,9 @@ class Company:
     name: str                    # display name
     ticker: str | None = None    # Yahoo Finance symbol
     sec_ticker: str | None = None  # ticker as SEC knows it (for CIK lookup)
-    status: str = "public"       # public | private
+    status: str = "public"       # public | private | acquired
+    acquired_by: str | None = None  # acquirer name, when status is "acquired"
+    acquirer_ticker: str | None = None
     sector: str = ""
     aliases: list[str] = field(default_factory=list)
     ir_rss: list[str] = field(default_factory=list)
@@ -142,6 +145,26 @@ COMPANIES: list[Company] = [
     C("carlyle", "Carlyle", "CG", "CG", sector="Investor", aliases=["carlyle group"]),
 ]
 BY_KEY = {c.key: c for c in COMPANIES}
+
+
+def _apply_listings() -> None:
+    """Companies listed above as private can go public or be acquired; the
+    listings stage records that in data/listings.json and it applies here, so
+    tickers, labels and market caps follow without editing this file."""
+    import json
+    if not LISTINGS_OUT.exists():
+        return
+    for key, v in json.loads(LISTINGS_OUT.read_text()).get("companies", {}).items():
+        c = BY_KEY.get(key)
+        if not c:
+            continue
+        if v.get("status") == "public" and v.get("ticker"):
+            c.status, c.ticker, c.sec_ticker = "public", v["ticker"], v.get("sec_ticker") or v["ticker"]
+        elif v.get("status") == "acquired":
+            c.status, c.acquired_by, c.acquirer_ticker = "acquired", v.get("acquired_by"), v.get("acquirer_ticker")
+
+
+_apply_listings()
 
 # Scale references shown in the UI (not part of the graph).
 SCALE_REFS = {"_costco": "COST", "_mattel": "MAT"}

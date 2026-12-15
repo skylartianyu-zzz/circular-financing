@@ -19,7 +19,7 @@
    "id": "anthropic",
    "name": "Anthropic",
    "sector": "AI lab",
-   "status": "private",
+   "status": "public",
    "size": 5
   },
   {
@@ -320,7 +320,9 @@
    "id": "xai",
    "name": "xAI",
    "sector": "AI lab",
-   "status": "private",
+   "status": "acquired",
+   "acquired_by": "SpaceX",
+   "acquirer_ticker": "SPCX",
    "size": 5
   }
  ],

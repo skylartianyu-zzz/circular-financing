@@ -10,14 +10,6 @@
     "note": "A further round at a reported $1.25T (pre-money) had not closed as of Dec 2026",
     "method": "manual"
   },
-  "anthropic": {
-    "valuation_usd": 965000000000.0,
-    "as_of": "2026-04-20",
-    "source": "Anthropic Series H ($65B) post-money valuation",
-    "source_url": "https://www.anthropic.com/news/anthropic-amazon-compute",
-    "method": "extracted",
-    "evidence": "reported"
-  },
   "xai": {
     "valuation_usd": 250000000000.0,
     "as_of": "2026-02-02",

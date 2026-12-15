@@ -20,7 +20,7 @@ from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
 
 from .config import (BY_KEY, DEALS_OUT, EXTRACT_OUT, GRAPH_OUT, LEDGER_DIR, PRICING,
-                     RESOLVE_MODEL, REVIEW_QUEUE, VALUATIONS_OUT)
+                     LISTINGS_OUT, RESOLVE_MODEL, REVIEW_QUEUE, VALUATIONS_OUT)
 from .corpus import Corpus
 from .extract import load_jsonl
 from .llm import Budget, BudgetExceeded, estimate_tokens, run_sync, text_of
@@ -327,6 +327,8 @@ def write_graph(deals: list[dict], today: str):
     nodes = [{"id": k, "name": BY_KEY[k].name if k in BY_KEY else k,
               "sector": BY_KEY[k].sector if k in BY_KEY else "",
               "status": BY_KEY[k].status if k in BY_KEY else "",
+              **({"acquired_by": BY_KEY[k].acquired_by, "acquirer_ticker": BY_KEY[k].acquirer_ticker}
+                 if k in BY_KEY and BY_KEY[k].status == "acquired" else {}),
               "size": max(1, min(5, 1 + deg[k] // 3))} for k in ids]
     edges = [{
         "deal_id": d["deal_id"], "source": d["from"], "target": d["to"],
@@ -344,6 +346,11 @@ def update_valuations(deals: list[dict]):
     """Latest stated post-money valuation per private company, from verified
     equity deals. Keeps hand-entered values that are more recent."""
     current = json.loads(VALUATIONS_OUT.read_text()) if VALUATIONS_OUT.exists() else {}
+    # a company that has since listed is valued by its market cap: drop the stale private mark
+    listed = json.loads(LISTINGS_OUT.read_text()).get("companies", {}) if LISTINGS_OUT.exists() else {}
+    for k, v in listed.items():
+        if v.get("status") == "public":
+            current.pop(k, None)
     for d in sorted(deals, key=lambda d: d["date"] or ""):
         tgt = d["to"]
         if d["type"] != "equity_investment" or not d.get("valuation_usd"):

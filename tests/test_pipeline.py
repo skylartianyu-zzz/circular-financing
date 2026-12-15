@@ -96,3 +96,14 @@ def test_circulation_counts_only_money_that_can_come_back():
     v = next(r for r in c["companies"] if r["company"] == "vendor")
     assert v["self_funded_commitments_usd"] == 10e9 and v["self_funded_commitments_share"] == round(10 / 30, 3)
     assert all(r["company"] != "other" for r in c["companies"])
+
+
+def test_listing_match_is_exact_after_legal_suffixes():
+    from pipeline.config import BY_KEY
+    from pipeline.listings import match_sec, norm
+    assert norm("Anthropic, PBC") == "anthropic" and norm("Nscale plc") == "nscale"
+    rows = [{"ticker": "ANT", "title": "Anthropic, PBC", "cik_str": 1},
+            {"ticker": "ANTX", "title": "Anthropic Capital Partners Inc", "cik_str": 2},   # different issuer
+            {"ticker": "OAI", "title": "OpenAIR Holdings Corp", "cik_str": 3}]
+    assert [r["ticker"] for r in match_sec(BY_KEY["anthropic"], rows)] == ["ANT"]
+    assert match_sec(BY_KEY["openai"], rows) == []

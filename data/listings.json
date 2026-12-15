@@ -1,0 +1,39 @@
+{
+ "companies": {
+  "xai": {
+   "status": "acquired",
+   "acquired_by": "SpaceX",
+   "acquirer_ticker": "SPCX",
+   "date": "2026-02-02",
+   "method": "manual",
+   "note": "All-stock acquisition valuing xAI at $250B; SpaceX listed on Nasdaq (SPCX) on 2026-06-12. No separate xAI shares.",
+   "source_url": "https://en.wikipedia.org/wiki/SpaceXAI"
+  },
+  "anthropic": {
+   "ticker": "ANT",
+   "sec_ticker": "ANT",
+   "cik": 2130357,
+   "sec_title": "Anthropic, PBC",
+   "method": "sec_tickers+yahoo_market_cap",
+   "checked": "2026-12-15",
+   "status": "public",
+   "detected": "2026-12-15",
+   "market_cap_at_detection": 1727237530962.982,
+   "listed": "2026-11-19",
+   "exchange": "Nasdaq",
+   "source_url": "https://www.cnn.com/2026/11/19/business/live-news/anthropic-ipo"
+  },
+  "nscale": {
+   "ticker": "NSCL",
+   "sec_ticker": "NSCL",
+   "cik": 2110365,
+   "sec_title": "Nscale plc",
+   "method": "sec_tickers+yahoo_market_cap",
+   "checked": "2026-12-15",
+   "status": "filed",
+   "detected": "2026-12-15",
+   "note": "S-1 filed 2026-09-18 for NYSE: NSCL; not trading yet."
+  }
+ },
+ "checked": "2026-12-15"
+}

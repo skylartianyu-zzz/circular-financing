@@ -22,7 +22,7 @@ on:
         default: "5"
       stages:
         description: "Comma-separated stages"
-        default: "sources,fundamentals,discover,screen,extract,build,analytics"
+        default: "listings,sources,fundamentals,discover,screen,extract,build,analytics"
 
 permissions:
   contents: write
@@ -67,7 +67,7 @@ jobs:
         run: |
           MODE="${{ inputs.mode || 'maintenance' }}"
           BUDGET="${{ inputs.budget_usd || vars.MAINTENANCE_BUDGET_USD || '5' }}"
-          STAGES="${{ inputs.stages || 'sources,fundamentals,discover,screen,extract,build,analytics' }}"
+          STAGES="${{ inputs.stages || 'listings,sources,fundamentals,discover,screen,extract,build,analytics' }}"
           echo "mode=$MODE budget=$BUDGET stages=$STAGES"
           python -m pipeline.run --mode "$MODE" --budget "$BUDGET" --stages "$STAGES"
 
@@ -102,7 +102,7 @@ jobs:
           git config user.name "circular-financing-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/deals.json data/graph.json data/analytics.json data/fundamentals.json \
-                  data/private_valuations.json data/market_caps_snapshot.json data/pipeline_status.json data/corpus_index.jsonl data/ledger
+                  data/private_valuations.json data/listings.json data/market_caps_snapshot.json data/pipeline_status.json data/corpus_index.jsonl data/ledger
           if git diff --cached --quiet; then
             echo "No data changes."
           else
@@ -123,6 +123,11 @@ jobs:
           print(f"- by stage: {b.get('by_stage')}")
           print(f"- documents: {s.get('corpus_documents')}")
           print(f"- build: {s.get('last_report',{}).get('build')}")
+          lst = s.get("last_report", {}).get("listings") or {}
+          for c in lst.get("changes", []):
+              print(f"- **Listing change:** {c}")
+          if lst.get("needs_review"):
+              print(f"- Possible non-US listings to check in data/listings.json: {', '.join(lst['needs_review'])}")
           q = pathlib.Path("data/ledger/review_queue.json")
           if q.exists():
               pend = json.loads(q.read_text()).get("pending", [])

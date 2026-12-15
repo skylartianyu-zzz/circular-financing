@@ -36,6 +36,7 @@ const REPO_URL = 'https://github.com/skylartianyu-zzz/circular-financing';
 
 // ─── Private / valuation-only companies (filled from graph.json node status) ─
 const PRIVATE_COMPANIES = new Set();
+const ACQUIRED = {};            // id -> { by, ticker }: valued at the last standalone price
 
 // Loaded from data/private_valuations.json — { company: { as_of, source } }
 let privateVals = {};
@@ -259,6 +260,8 @@ function capLabel(nodeId) {
               0;
   if (!cap || cap <= 0) return '';
 
+  const acq = ACQUIRED[nodeId];
+  if (acq) return `VAL ${fmtUSD(cap)}  ·  ACQUIRED BY ${acq.by.toUpperCase()}${acq.ticker ? ` (${acq.ticker})` : ''}`;
   const isPrivate = PRIVATE_COMPANIES.has(nodeId);
   const prefix = isPrivate ? 'VAL' : 'MCAP';
   const tag    = isPrivate ? 'PRIVATE' : 'PUBLIC';
@@ -2070,7 +2073,10 @@ async function main() {
   // Graph first (node status decides private/public labels), then market caps
   const graph = await fetch('./data/graph.json', { cache: 'no-cache' }).then(r => r.json());
   graph.nodeById = Object.fromEntries(graph.nodes.map(n => [n.id, n]));
-  graph.nodes.forEach(n => { if (n.status === 'private') PRIVATE_COMPANIES.add(n.id); });
+  graph.nodes.forEach(n => {
+    if (n.status === 'private') PRIVATE_COMPANIES.add(n.id);
+    if (n.status === 'acquired') ACQUIRED[n.id] = { by: n.acquired_by || 'another company', ticker: n.acquirer_ticker };
+  });
   graph.links = buildLinks(graph);
   graphData = graph;
 
