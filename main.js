@@ -1382,6 +1382,65 @@ function startTour() {
   go(0);
 }
 
+// ─── Where each hop of a loop lands on the books ─────────────────────────────
+// Typical US-GAAP treatment by deal type, for the payer (link source) and the
+// recipient (link target). up: can lift a reported figure; down: reduces one;
+// flat: recorded, but no lift. Actual entries depend on contract terms.
+const STMT = { is: 'Income statement', bs: 'Balance sheet', fn: 'Notes to the accounts', val: 'Valuation' };
+const BOOKS = {
+  equity_investment: {
+    from: { stmt: 'bs', fx: 'up', fig: 'investment gains', text: 'Holds the stake as an investment; a new funding round at a higher price can be booked as a gain in other income.' },
+    to:   { stmt: 'val', fx: 'up', fig: 'valuation', text: 'Cash in, equity issued; the round sets a higher post-money valuation.' } },
+  debt_financing: {
+    from: { stmt: 'bs', fx: 'flat', text: 'Loan or notes receivable; interest income.' },
+    to:   { stmt: 'bs', fx: 'flat', text: 'Debt on the balance sheet; cash to spend now.' } },
+  vendor_financing: {
+    from: { stmt: 'fn', fx: 'flat', text: 'Guarantee or credit support, often only in the commitments note; it lets a customer buy more of its products.' },
+    to:   { stmt: 'bs', fx: 'flat', text: 'Leases or purchases it could not fund alone, on easier terms.' } },
+  equity_grant: {
+    from: { stmt: 'is', fx: 'down', text: 'Warrants or shares given to a customer count as consideration payable to a customer: they reduce revenue, and dilute shareholders.' },
+    to:   { stmt: 'bs', fx: 'up', fig: 'warrant gains', text: 'Holds the warrants at fair value; gains when the issuer\'s stock rises.' } },
+  compute_commitment: {
+    from: { stmt: 'fn', fx: 'flat', text: 'Purchase obligation in the commitments note; expensed only as capacity is used.' },
+    to:   { stmt: 'fn', fx: 'up', fig: 'backlog', text: 'Backlog (remaining performance obligations) jumps at signing; revenue as capacity is delivered.' } },
+  hardware_commitment: {
+    from: { stmt: 'bs', fx: 'up', fig: 'near-term profit (depreciation lag)', text: 'Capex: chips become property and equipment, depreciated over 5-6 years, so profit falls far less than cash this year.' },
+    to:   { stmt: 'is', fx: 'up', fig: 'revenue', text: 'Revenue (data-center sales) when the chips ship.' } },
+  infrastructure_lease: {
+    from: { stmt: 'bs', fx: 'flat', text: 'Right-of-use asset and lease liability.' },
+    to:   { stmt: 'is', fx: 'up', fig: 'revenue and backlog', text: 'Contracted lease revenue and backlog, which also backs its project debt.' } },
+  acquisition: {
+    from: { stmt: 'bs', fx: 'flat', text: 'Acquired assets and goodwill.' },
+    to:   { stmt: 'bs', fx: 'flat', text: 'Folded into the buyer.' } },
+};
+const FX_MARK = { up: '▲', down: '▼', flat: '·' };
+
+function loopBooks(loop, name) {
+  const box = el('div', 'loop-books');
+  box.appendChild(el('div', 'lb-head', 'Where each hop lands on the books'));
+  const lifts = new Set();
+  loop.hops.forEach(h => {
+    const hop = el('div', 'lb-hop');
+    const types = (h.types || []).filter(t => BOOKS[t]);
+    hop.appendChild(el('div', 'lb-route',
+      `${name(h.from)} → ${name(h.to)} · ${types.map(t => TYPE_LABEL[t] ?? t).join(', ')}${h.usd ? ' · ' + fmtUSD(h.usd) : ''}`));
+    types.forEach(t => ['from', 'to'].forEach(side => {
+      const b = BOOKS[t][side], who = name(h[side]);
+      const row = el('div', `lb-row fx-${b.fx}`);
+      row.append(el('span', 'lb-fx', FX_MARK[b.fx]), el('span', 'lb-who', who),
+                 el('span', 'lb-stmt', STMT[b.stmt]), el('span', 'lb-text', b.text));
+      hop.appendChild(row);
+      if (b.fx === 'up') lifts.add(`${who} ${b.fig}`);
+    }));
+    box.appendChild(hop);
+  });
+  if (lifts.size) box.appendChild(el('div', 'lb-sum',
+    `The same money can show up as ${[...lifts].join(', ')}.`));
+  box.appendChild(el('div', 'lb-note', 'Typical US-GAAP treatment for each deal type (ASC 321, 606, 360, 842). The actual entries depend on contract terms: check each filing. ▲ can lift a reported figure, ▼ reduces one.'));
+  box.addEventListener('click', e => e.stopPropagation());
+  return box;
+}
+
 // ─── Loops panel ──────────────────────────────────────────────────────────────
 async function initLoops() {
   const list = document.getElementById('loops-list');
@@ -1398,6 +1457,7 @@ async function initLoops() {
     li.appendChild(el('div', 'loop-amt', loop.bottleneck_usd
       ? `Max round-trip ${fmtUSD(loop.bottleneck_usd)}`
       : `${fmtUSD(loop.disclosed_usd) ?? '$0'} disclosed; some hops undisclosed`));
+    li.appendChild(loopBooks(loop, name));
     li.addEventListener('click', e => {
       e.stopPropagation();
       const wasActive = li.classList.contains('active');
