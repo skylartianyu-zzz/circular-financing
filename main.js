@@ -119,6 +119,7 @@ const ICON_MAP = {
 // ─── Globals ──────────────────────────────────────────────────────────────────
 let scene, camera, renderer, labelRenderer, controls;
 const raycaster    = new THREE.Raycaster();
+const occCache     = { cam: NaN, tick: 0 };
 const occRaycaster = new THREE.Raycaster();
 const mouse        = new THREE.Vector2();
 const clock        = new THREE.Clock();
@@ -501,11 +502,12 @@ function addEdge(edgeData, posMap, allEdges) {
   if (perp.lengthSq() < 0.01) perp.set(1, 0, 0);
 
   // One link per (direction, category): financing and relationship links
-  // between the same pair bend apart; A→B and B→A sit on opposite sides.
+  // between the same pair bend apart. perp = dir × up already flips with the
+  // direction, so A→B and B→A land on opposite sides with the same sign here
+  // (an extra direction-based sign used to cancel it and stack them).
   const sameDir    = allEdges.filter(e => e.source === edgeData.source && e.target === edgeData.target);
   const sameDirIdx = sameDir.indexOf(edgeData);
-  const lexSign    = edgeData.source < edgeData.target ? 1 : -1;
-  const bendFactor = lexSign * (0.22 + 0.16 * sameDirIdx);
+  const bendFactor = 0.22 + 0.16 * sameDirIdx;
 
   const mid     = new THREE.Vector3().addVectors(start, end).multiplyScalar(0.5);
   const control = mid.clone().add(perp.clone().multiplyScalar(bendFactor * len));
@@ -863,7 +865,7 @@ function refreshDimming() {
 }
 
 function onMouseMove(e) {
-  if (e.target.closest?.('#popup, .panel, #legend, #topbar')) return;
+  if (e.target.closest?.('#popup, #tour, .panel, #legend, #topbar, #left-column, #right-column')) return;
   const hitEdge = pickEdge(e.clientX, e.clientY);
   const hitNode = pickNode(e.clientX, e.clientY);
   const edgeChanged = hitEdge !== hoveredEdge;
@@ -948,7 +950,7 @@ function initDrag() {
     const o = drag.o;
     o.target = null;
     o.mesh.position.copy(p);
-    o.baseY = p.y - 0.55;   // the dragged sphere is hovered, so it floats 0.55 above baseY
+    o.baseY = p.y;
     edgeObjects.forEach(obj => {
       if (obj.edgeData.source === o.nodeData.id || obj.edgeData.target === o.nodeData.id) rebuildEdge(obj);
     });
@@ -968,7 +970,7 @@ function initDrag() {
 
 function onMouseClick(e) {
   if (suppressClick) { suppressClick = false; return; }
-  if (e.target.closest('#popup, .panel, #left-column, #legend, #topbar, #costco-toggle, #flag-btn, #selection-bar')) return;
+  if (e.target.closest('#popup, #tour, .panel, #left-column, #right-column, #legend, #topbar, #costco-toggle, #flag-btn, #selection-bar')) return;
 
   const hitNode = pickNode(e.clientX, e.clientY);
   if (hitNode) {
@@ -1022,6 +1024,7 @@ function flagUrl(subjectBits, body) {
 }
 
 function showPopup(link, x, y) {
+  document.dispatchEvent(new CustomEvent('cf-popup', { detail: link }));
   const name = id => graphData.nodeById[id]?.name ?? capitalize(id);
   document.getElementById('popup-title').textContent = `${name(link.source)} → ${name(link.target)}`;
   const n = link.deals.length;
@@ -1094,7 +1097,7 @@ function updateStatusBar() {
   if (!lastCapsRefresh) { el.textContent = 'Market caps —'; return; }
   // outside US trading hours the figures are the previous close: say so
   const basis = marketCaps._basis === 'live' ? 'live' : 'last close';
-  el.textContent = `Market caps (${basis}) · fetched ${fmtTime(lastCapsRefresh)}`;
+  el.textContent = `Market caps · ${basis} · ${fmtTime(lastCapsRefresh)}`;
 }
 
 async function fetchAndShowScrapeStatus() {
@@ -1243,6 +1246,127 @@ function renderRanking() {
     });
     list.appendChild(li);
   });
+}
+
+
+// ─── Welcome tour: one real loop, then the whole network ──────────────────────
+// Shown on first visit (desktop and phone); "I'm not new" skips it for good.
+// Replay from About. Captions use the live link totals, so they track the data.
+const TOUR_KEY = 'cf-tour-done-v1';
+const TOUR_LOOP = [['nvidia', 'openai'], ['openai', 'amazon'], ['amazon', 'nvidia']];
+
+function initTour() {
+  document.querySelectorAll('.tour-replay').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); startTour();
+  }));
+  let seen = false;
+  try { seen = localStorage.getItem(TOUR_KEY) === '1'; } catch (_) {}
+  if (!seen && !new URLSearchParams(location.search).has('notour')) startTour();
+}
+
+function startTour() {
+  const root = document.getElementById('tour');
+  if (!root) return;
+  const isMob = document.documentElement.classList.contains('mobile');
+  if (isMob) window.__cfEnterScene?.();
+  document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
+  hidePopup();
+  const finLink = ([a, b]) => edgeObjects.find(o => o.edgeData.source === a && o.edgeData.target === b && o.edgeData.category === 'financing');
+  const hops = TOUR_LOOP.map(finLink);
+  if (hops.some(h => !h)) return;                 // data changed: no tour rather than a broken one
+  const name = id => graphData.nodeById[id]?.name ?? capitalize(id);
+  const amt = o => o.edgeData.totalUsd ? fmtUSD(o.edgeData.totalUsd) : 'an undisclosed amount';
+  const tap = isMob ? 'Tap' : 'Click';
+  const pulse = document.getElementById('tour-pulse');
+  const steps = [
+    { title: 'Where does the AI money go, and does it come back?',
+      body: `<p>AI companies are signing deals worth hundreds of billions. Often the money moves in a <b>circle</b>: a supplier invests in its customer, and the customer spends it back on the supplier.</p>
+             <p>Each company can then report growth, yet part of that demand was paid for by the seller. That is the worry behind talk of an <b>AI bubble</b>, and it echoes the vendor financing of the 2000 telecom bust, when equipment makers like Lucent and Nortel lent billions to customers who bought their gear.</p>
+             <p>Here is one real loop from the data.</p>`,
+      next: 'Show me a loop →' },
+    { focus: ['nvidia', 'openai'], light: [0],
+      title: `1. ${name('nvidia')} → ${name('openai')}`,
+      body: `<p>The chipmaker commits <b>${amt(hops[0])}</b> to OpenAI: equity investment and financing support.</p>` },
+    { focus: ['nvidia', 'openai', 'amazon'], light: [0, 1],
+      title: `2. ${name('openai')} → ${name('amazon')}`,
+      body: `<p>OpenAI commits <b>${amt(hops[1])}</b> to Amazon's cloud to train and run its models.</p>` },
+    { focus: ['nvidia', 'openai', 'amazon'], light: [0, 1, 2],
+      title: `3. ${name('amazon')} → ${name('nvidia')}`,
+      body: `<p>Amazon buys Nvidia chips to build that cloud (${amt(hops[2])}).</p>
+             <p><b>The money is back where it started</b>, now booked as Nvidia revenue, Amazon backlog and OpenAI capacity.</p>` },
+    { focus: ['nvidia', 'openai'], light: [0], waitPopup: true,
+      title: `${tap} the glowing arrow`,
+      body: `<p>Every arrow opens its deals: amount, date, the exact quote from the filing or press release, and a link to the source.</p>`,
+      next: null },
+    { all: true,
+      title: 'Now the whole network',
+      body: `<p>Spheres are companies, sized by market value or last funding round and coloured by role. <span class="lg-fin">Orange</span> arrows carry money; thin <span class="lg-rel">blue</span> ones are relationships with no disclosed amount.</p>
+             <ul>${isMob ? '' : '<li><b>Loops</b> and <b>Top deals</b> (top right) list every circle and the largest flows.</li><li>Filter by deal type, size and date at the bottom; <b>Group by role</b> clusters the companies.</li>'}
+             <li>${tap} a sphere to isolate a company and its counterparties.</li></ul>`,
+      next: 'Explore →' },
+  ];
+  let i = 0, raf = 0;
+
+  const finish = () => {
+    try { localStorage.setItem(TOUR_KEY, '1'); } catch (_) {}
+    root.classList.add('hidden'); pulse.classList.add('hidden');
+    cancelAnimationFrame(raf);
+    clearHighlight(); refreshNodeColors(); refreshDimming();
+    tweenCamera(cameraFrame(graphData.nodes, 0.85));
+    document.removeEventListener('cf-popup', onPopup);
+  };
+  const onPopup = e => { if (steps[i]?.waitPopup && e.detail === hops[0].edgeData) setTimeout(() => go(i + 1), 900); };
+  document.addEventListener('cf-popup', onPopup);
+
+  const trackPulse = () => {
+    const c = hops[0].curve?.getPoint(0.5);
+    if (c) {
+      const v = c.clone().project(camera);
+      pulse.style.left = `${(v.x + 1) / 2 * innerWidth}px`;
+      pulse.style.top  = `${(1 - v.y) / 2 * innerHeight}px`;
+    }
+    raf = requestAnimationFrame(trackPulse);
+  };
+
+  function go(n) {
+    if (n >= steps.length) return finish();
+    i = n;
+    const st = steps[i];
+    hidePopup();
+    clearHighlight();
+    (st.light || []).forEach(k => { const o = hops[k]; highlightedLinks.add(o); o.sweepProg = 0.0; rebuildEdge(o); });
+    refreshNodeColors(); refreshDimming();
+    if (st.focus) {
+      const pts = st.focus.map(id => { const o = nodeObjects.find(x => x.nodeData.id === id); return { id, px: o.mesh.position.x, py: o.mesh.position.y, pz: o.mesh.position.z }; });
+      const f = cameraFrame(pts, 1.0);
+      const d = Math.max(28, f.pos.distanceTo(f.target) * (isMob ? 2.4 : 1.9));
+      // lift the subject above the tour card: aim the camera below it
+      const h = d * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+      f.target.y -= h * (isMob ? 0.4 : 0.28);
+      f.pos.copy(f.target).add(new THREE.Vector3(0, 0, d));
+      tweenCamera(f, 1.2);
+    } else if (st.all) tweenCamera(cameraFrame(graphData.nodes, 0.85), 1.4);
+    else if (i === 0) tweenCamera(cameraFrame(graphData.nodes, 0.85), 0.01);
+    root.querySelector('.tour-title').textContent = st.title;
+    root.querySelector('.tour-body').innerHTML = st.body;
+    root.querySelector('.tour-step').textContent = i === 0 ? '' : `${i} / ${steps.length - 1}`;
+    const nextBtn = root.querySelector('.tour-next');
+    nextBtn.classList.toggle('hidden', st.next === null);
+    nextBtn.textContent = st.next ?? 'Next →';
+    root.querySelector('.tour-back').classList.toggle('hidden', i === 0);
+    root.querySelector('.tour-skip').textContent = i === 0 ? "I'm not new, skip" : 'Skip tour';
+    root.classList.toggle('tour-intro', i === 0);
+    root.classList.toggle('tour-wait', !!st.waitPopup);
+    pulse.classList.toggle('hidden', !st.waitPopup);
+    cancelAnimationFrame(raf);
+    if (st.waitPopup) trackPulse();
+  }
+
+  root.querySelector('.tour-next').onclick = e => { e.stopPropagation(); go(i + 1); };
+  root.querySelector('.tour-back').onclick = e => { e.stopPropagation(); go(i - 1); };
+  root.querySelector('.tour-skip').onclick = e => { e.stopPropagation(); finish(); };
+  root.classList.remove('hidden');
+  go(0);
 }
 
 // ─── Loops panel ──────────────────────────────────────────────────────────────
@@ -1501,7 +1625,9 @@ function animate() {
     const id = o.nodeData.id;
     const active = o.selected || id === selSrc || id === selTgt
                 || o === hoveredNode || id === hvSrc || id === hvTgt || loopNodes.has(id);
-    const targetY = o.baseY + (active ? 0.55 : 0);
+    // no lift on hover/select: lifting a sphere rebuilt every attached tube's
+    // geometry each frame (35+ for Nvidia) and caused visible hitches
+    const targetY = o.baseY;
     o.mesh.position.y += (targetY - o.mesh.position.y) * (1 - Math.pow(0.93, dt * 60));
     const targetEmissive = active ? 0.75 : 0.32;
     o.mesh.material.emissiveIntensity += (targetEmissive - o.mesh.material.emissiveIntensity) * 0.09;
@@ -1544,22 +1670,31 @@ function animate() {
     });
   }
 
-  // Raycasting occlusion: hide labels behind other spheres
+  // Occlusion: hide labels behind other spheres. Analytic ray–sphere test on
+  // centres and radii (was a triangle raycast against every sphere mesh per
+  // label per frame); only re-checked when the camera or a node moved.
   {
-    const sphereMeshes = nodeObjects.map(o => o.mesh);
-    nodeObjects.forEach(({ mesh, label }) => {
-      if (!label) return;
-      const worldPos = new THREE.Vector3();
-      mesh.getWorldPosition(worldPos);
-      const dir  = worldPos.clone().sub(camera.position);
-      const dist = dir.length();
-      occRaycaster.set(camera.position, dir.normalize());
-      occRaycaster.near = 0;
-      occRaycaster.far  = dist - mesh.geometry.parameters.radius * 0.05;
-      const hits     = occRaycaster.intersectObjects(sphereMeshes, false);
-      const occluded = hits.some(h => h.object !== mesh);
-      label.element.style.opacity = occluded ? '0' : '';
-    });
+    const camKey = camera.position.x + camera.position.y * 7 + camera.position.z * 13;
+    const moved = camKey !== occCache.cam || nodeObjects.some(o => o.target);
+    if (moved || ++occCache.tick % 15 === 0) {
+      occCache.cam = camKey;
+      const cam = camera.position, d = new THREE.Vector3(), oc = new THREE.Vector3();
+      nodeObjects.forEach(o => {
+        if (!o.label) return;
+        d.copy(o.mesh.position).sub(cam);
+        const dist = d.length(); d.divideScalar(dist);
+        let occluded = false;
+        for (const q of nodeObjects) {
+          if (q === o || q.mesh.material.opacity < 1) continue;
+          oc.copy(q.mesh.position).sub(cam);
+          const t = oc.dot(d);                      // along the ray
+          if (t <= 0 || t >= dist - o.mesh.geometry.parameters.radius) continue;
+          const rq = q.mesh.geometry.parameters.radius;
+          if (oc.lengthSq() - t * t < rq * rq) { occluded = true; break; }
+        }
+        if (occluded !== o.occluded) { o.occluded = occluded; o.label.element.style.opacity = occluded ? '0' : ''; }
+      });
+    }
   }
 
   // Scale reference spheres: keep pinned above HIDE SCALE button
@@ -1625,6 +1760,7 @@ function initMobile() {
 
   let inScene = false;
 
+  window.__cfEnterScene = () => enterScene();
   function enterScene() {
     if (inScene) return;
     inScene = true;
@@ -1808,7 +1944,12 @@ function initScene() {
 async function main() {
   initScene();
 
-  window.addEventListener('mousemove', onMouseMove);
+  // hover hit-testing at most once per frame (trackpads fire 120+ events/s)
+  let pendingMove = null;
+  window.addEventListener('mousemove', e => {
+    if (!pendingMove) requestAnimationFrame(() => { const ev = pendingMove; pendingMove = null; onMouseMove(ev); });
+    pendingMove = e;
+  });
   window.addEventListener('click', onMouseClick);
 
   document.getElementById('popup-close').addEventListener('click', e => {
@@ -1896,6 +2037,7 @@ async function main() {
   refreshLiveCaps();
   fetchAndShowScrapeStatus();
   initMobile();
+  initTour();       // after initMobile: the phone tour needs its enter-scene hook
   animate();
 }
 

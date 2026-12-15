@@ -42,6 +42,11 @@
     .top-arrow { transition: transform .15s; }
     .top-btn.net:hover .top-arrow { transform: translateX(-2px); }
     section { scroll-margin-top: 64px; }
+    .page-switch { display: inline-flex; padding: 3px; gap: 2px; background: rgba(14,16,30,0.8); border: 1px solid rgba(160,180,240,0.28); border-radius: 18px; }
+    .page-switch a { display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 14px; font: 500 13px Inter, system-ui, sans-serif; color: #a3abbd; text-decoration: none; white-space: nowrap; transition: background .15s, color .15s; }
+    .page-switch a:hover { color: #e6e9f2; background: rgba(255,255,255,0.05); text-decoration: none; }
+    .page-switch a.active { color: #fff; background: rgba(231,102,36,0.22); box-shadow: inset 0 0 0 1px rgba(231,102,36,0.65); }
+    @media (max-width: 760px) { .page-switch a { padding: 5px 9px; } .page-switch .long { display: none; } }
     @media (max-width: 760px) { header .tabs { display: none; } header h1 { font-size: 14px; } .top-btn { padding: 5px 10px; } .top-btn .long { display: none; } }
     main { max-width: 1180px; margin: 0 auto; padding: 28px; }
     section { margin-bottom: 44px; }
@@ -108,7 +113,7 @@
       <a href="#method">Methodology</a>
     </nav>
     <div class="top-links">
-      <a class="top-btn net" href="./"><span class="top-arrow" aria-hidden="true">←</span> <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="3.5" cy="4" r="2"/><circle cx="12.5" cy="3.5" r="2"/><circle cx="8" cy="12.5" r="2"/><path d="M5.4 4.1 10.5 3.6M4.6 5.7l2.4 5M11.6 5.3 9 10.8"/></g></svg> Network<span class="long"> graph</span></a>
+      <nav class="page-switch" aria-label="Pages"><a href="./"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="3.5" cy="4" r="2"/><circle cx="12.5" cy="3.5" r="2"/><circle cx="8" cy="12.5" r="2"/><path d="M5.4 4.1 10.5 3.6M4.6 5.7l2.4 5M11.6 5.3 9 10.8"/></g></svg><span>Network</span></a><a href="ledger.html" class="active" aria-current="page"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M1.5 2h13a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5zM2 6v3h4V6H2zm5 0v3h7V6H7zm-5 4v3h4v-3H2zm5 0v3h7v-3H7zM2 3v2h12V3H2z"/></svg><span>Deal ledger<span class="long"> &amp; analysis</span></span></a></nav>
       <a class="top-btn" href="https://github.com/skylartianyu-zzz/circular-financing" target="_blank" rel="noopener noreferrer" title="Source code on GitHub"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
     </div>
   </header>

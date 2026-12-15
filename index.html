@@ -85,6 +85,7 @@
     <div id="m-fab-wrap">
       <div id="m-fab-actions">
         <button class="group-toggle" aria-pressed="false">Group by role</button>
+        <button class="tour-replay m-tour-btn">Welcome tour</button>
         <button id="m-scale-btn">Show scale</button>
         <a id="m-flag-btn" class="flag-link" href="#" target="_blank" rel="noopener noreferrer">Flag a data issue</a>
       </div>
@@ -109,10 +110,7 @@
       <span id="fin-total">—</span>
     </div>
     <nav id="top-links">
-      <a class="top-btn" href="ledger.html">
-        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M1.5 2h13a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5zM2 6v3h4V6H2zm5 0v3h7V6H7zm-5 4v3h4v-3H2zm5 0v3h7v-3H7zM2 3v2h12V3H2z"/></svg>
-        Deal ledger &amp; analysis <span class="top-arrow" aria-hidden="true">→</span>
-      </a>
+      <nav class="page-switch" aria-label="Pages"><a href="./" class="active" aria-current="page"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="3.5" cy="4" r="2"/><circle cx="12.5" cy="3.5" r="2"/><circle cx="8" cy="12.5" r="2"/><path d="M5.4 4.1 10.5 3.6M4.6 5.7l2.4 5M11.6 5.3 9 10.8"/></g></svg><span>Network</span></a><a href="ledger.html"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M1.5 2h13a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5zM2 6v3h4V6H2zm5 0v3h7V6H7zm-5 4v3h4v-3H2zm5 0v3h7v-3H7zM2 3v2h12V3H2z"/></svg><span>Deal ledger<span class="long"> &amp; analysis</span></span></a></nav>
       <a class="top-btn" id="repo-link" href="https://github.com/skylartianyu-zzz/circular-financing" target="_blank" rel="noopener noreferrer" title="Source code on GitHub">
         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
         GitHub
@@ -137,14 +135,13 @@
     <div id="left-btns">
       <button id="info-btn" aria-expanded="false">About</button>
       <button id="method-btn" aria-expanded="false">Methodology</button>
-      <button id="loops-btn" aria-expanded="false">Loops</button>
-      <button id="rank-btn" aria-expanded="false">Top deals</button>
       <button id="nav-btn" aria-expanded="false">Controls</button>
     </div>
 
     <div id="info-panel" class="panel hidden">
       <button class="panel-close" data-close="info-panel">&#215;</button>
       <div class="panel-title">What this shows</div>
+      <p><a href="#" class="tour-replay">▶ Replay the welcome tour</a></p>
       <p>In AI, money often <em>circles</em>: a chipmaker invests in a lab, the lab commits to a cloud, the cloud buys the chipmaker's GPUs. The same dollar can show up as revenue several times.</p>
       <p>Spheres are companies, sized by live market cap (public) or last disclosed valuation (private), and coloured by role. <em>Group by role</em> pulls each role into its own cluster, so money crossing between them stands out. Click an arrow for every deal between two companies, with the source quote and link.</p>
     </div>
@@ -161,19 +158,7 @@
       </div>
     </div>
 
-    <div id="rank-panel" class="panel hidden">
-      <button class="panel-close" data-close="rank-panel" aria-label="Close">&#215;</button>
-      <div class="panel-title">Largest financing links</div>
-      <p class="panel-note" id="rank-note"></p>
-      <ol id="rank-list"></ol>
-    </div>
 
-    <div id="loops-panel" class="panel hidden">
-      <button class="panel-close" data-close="loops-panel">&#215;</button>
-      <div class="panel-title">Financing loops</div>
-      <p class="panel-note">Closed chains of financing: each company funds or commits spend to the next. "Max round-trip" is the smallest disclosed hop: the most money that could have gone all the way round.</p>
-      <ol id="loops-list"></ol>
-    </div>
 
     <div id="nav-popup" class="panel hidden">
       <button class="panel-close" data-close="nav-popup">&#215;</button>
@@ -187,6 +172,42 @@
       <div class="nav-row"><span class="nav-key">Drag sphere</span><span class="nav-desc">Move it out of the crowd</span></div>
     </div>
   </div>
+
+  <!-- Data tools (right): loops and the size ranking, apart from the info tabs -->
+  <div id="right-column">
+    <div id="right-btns">
+      <button id="loops-btn" class="tool-btn" aria-expanded="false"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.4h-2.4"/></svg> Loops</button>
+      <button id="rank-btn" class="tool-btn" aria-expanded="false"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M2 3h12v2H2zM2 7h9v2H2zM2 11h5v2H2z"/></svg> Top deals</button>
+    </div>
+    <div id="loops-panel" class="panel hidden">
+      <button class="panel-close" data-close="loops-panel">&#215;</button>
+      <div class="panel-title">Financing loops</div>
+      <p class="panel-note">Closed chains of financing: each company funds or commits spend to the next. "Max round-trip" is the smallest disclosed hop: the most money that could have gone all the way round.</p>
+      <ol id="loops-list"></ol>
+    </div>
+    <div id="rank-panel" class="panel hidden">
+      <button class="panel-close" data-close="rank-panel" aria-label="Close">&#215;</button>
+      <div class="panel-title">Largest financing links</div>
+      <p class="panel-note" id="rank-note"></p>
+      <ol id="rank-list"></ol>
+    </div>
+  </div>
+
+  <!-- Welcome tour (first visit; replay from About) -->
+  <div id="tour" class="hidden" role="dialog" aria-modal="false" aria-labelledby="tour-title">
+    <div class="tour-card">
+      <div class="tour-step"></div>
+      <div class="tour-title" id="tour-title"></div>
+      <div class="tour-body"></div>
+      <div class="tour-actions">
+        <button class="tour-skip">I'm not new, skip</button>
+        <span class="tour-spacer"></span>
+        <button class="tour-back hidden">← Back</button>
+        <button class="tour-next">Next →</button>
+      </div>
+    </div>
+  </div>
+  <div id="tour-pulse" class="hidden" aria-hidden="true"></div>
 
   <div id="selection-bar" class="hidden">
     <span id="sel-names"></span>
