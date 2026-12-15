@@ -76,6 +76,20 @@ jobs:
         if: always()
         run: python -c "import json, server; c = server.fetch_market_caps(); assert len(c) > 10; open('data/market_caps_snapshot.json', 'w').write(json.dumps(c, indent=1))"
 
+      # Weekly digest: written to data/reports and, if BUTTONDOWN_API_KEY is set,
+      # saved as a Buttondown draft (BUTTONDOWN_STATUS=about_to_send sends it instead)
+      - name: Weekly digest
+        if: always()
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          BUTTONDOWN_STATUS: ${{ vars.BUTTONDOWN_STATUS || 'draft' }}
+        run: |
+          if [ -n "$BUTTONDOWN_API_KEY" ]; then
+            python scripts/weekly_report.py --days 7 --send-buttondown
+          else
+            python scripts/weekly_report.py --days 7
+          fi
+
       - name: Save document corpus
         if: always()
         uses: actions/cache/save@v4

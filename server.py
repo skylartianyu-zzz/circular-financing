@@ -14,6 +14,7 @@ Data refreshes happen in the scheduled GitHub Actions pipeline
 """
 import argparse
 import json
+import os
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -125,7 +126,10 @@ def api_market_caps():
 def api_status():
     status = json.loads(STATUS_FILE.read_text()) if STATUS_FILE.exists() else {}
     keep = ("last_data_refresh", "last_run", "last_mode", "corpus_documents")
-    return jsonify({k: status.get(k) for k in keep})
+    out = {k: status.get(k) for k in keep}
+    # Buttondown username for the weekly-digest signup form; the form stays hidden when unset
+    out["newsletter"] = os.environ.get("NEWSLETTER_BUTTONDOWN_USER") or None
+    return jsonify(out)
 
 
 @app.route("/")

@@ -2042,3 +2042,11 @@ async function main() {
 }
 
 main();
+
+// Weekly-digest signup: shown only when the server names a Buttondown list
+fetch('/api/status').then(r => r.ok ? r.json() : {}).then(st => {
+  const f = document.getElementById('subscribe');
+  if (!f || !st.newsletter) return;
+  f.action = `https://buttondown.com/api/emails/embed-subscribe/${encodeURIComponent(st.newsletter)}`;
+  f.classList.remove('hidden');
+}).catch(() => {});

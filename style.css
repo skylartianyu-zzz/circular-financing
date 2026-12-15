@@ -1120,3 +1120,14 @@ html.mobile #m-fab-actions .m-tour-btn {
   display: block; background: rgba(30, 16, 10, 0.88); color: #f3c7a8; border: 1px solid rgba(231, 102, 36, 0.5);
   backdrop-filter: blur(10px); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.80);
 }
+
+/* weekly digest signup (About panel) */
+.subscribe { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); }
+.subscribe.hidden { display: none; }
+.subscribe .sub-title { font-weight: 600; margin-bottom: 2px; }
+.subscribe .sub-note { margin: 0 0 8px; opacity: .75; font-size: 12px; }
+.subscribe .sub-row { display: flex; gap: 6px; }
+.subscribe input { flex: 1; min-width: 0; padding: 6px 8px; background: rgba(255,255,255,.06); color: inherit;
+  border: 1px solid rgba(255,255,255,.2); border-radius: 6px; font: inherit; font-size: 12px; }
+.subscribe button { padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.1); color: inherit; cursor: pointer; font: inherit; font-size: 12px; }

@@ -27,3 +27,4 @@ ref pics/
 Thumbs.db
 *.zip
 .run_logs/
+data/reports/
