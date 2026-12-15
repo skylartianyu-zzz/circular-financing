@@ -2,12 +2,12 @@
   "_comment": "Valuations for private companies or non-US-listed companies (USD). Update as new funding rounds occur.",
   "_format": "{ valuation_usd: number, as_of: 'YYYY-MM', source: string }",
   "openai": {
-    "valuation_usd": 852000000000.0,
-    "as_of": "2026-03-31",
-    "source": "$122B round closed at $852B post-money",
-    "source_url": "https://openai.com/index/accelerating-the-next-phase-ai/",
+    "valuation_usd": 1250000000000.0,
+    "as_of": "2026-11",
+    "source": "First close (~$11B) of a new round at a reported $1.25T valuation; round still open, target ~$20B",
+    "source_url": "https://www.useluminix.com/reports/company-overviews/openai-valuation-and-ipo-timing",
     "evidence": "reported",
-    "note": "A further round at a reported $1.25T (pre-money) had not closed as of Dec 2026",
+    "note": "Reported by Bloomberg/TechCrunch, not confirmed by OpenAI. Previous confirmed mark: $852B post-money (2026-03-31).",
     "method": "manual"
   },
   "xai": {
@@ -51,11 +51,12 @@
     "method": "manual"
   },
   "fluidstack": {
-    "valuation_usd": 7500000000.0,
-    "as_of": "2026-07-20",
-    "source": "$830M Series A at $7.5B valuation (confirmed July 2026)",
-    "source_url": "https://siliconangle.com/2026/07/21/ai-data-center-builder-fluidstack-raises-830m-7-5b-valuation/",
-    "evidence": "secondary",
+    "valuation_usd": 18000000000.0,
+    "as_of": "2026-09",
+    "source": "~$1.5B round led by Jane Street at a reported valuation above $18B",
+    "source_url": "https://valueaddvc.com/blog/fluidstack-1-5b-round-18b-valuation-jane-street-ai-data-centers-2026",
+    "evidence": "reported",
+    "note": "Reported closed by Forbes and Crunchbase News, not announced by Fluidstack. Previous confirmed mark: $7.5B (Series A, disclosed 2026-07).",
     "method": "manual"
   },
   "softbank": {
