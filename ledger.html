@@ -93,7 +93,7 @@
     code { font-family: var(--mono); font-size: 12px; color: var(--ink-1); }
     .legend-row { display: flex; gap: 8px; margin-bottom: 10px; }
     .nowrap { white-space: nowrap; }
-    #shadow .card { overflow-x: auto; }
+    #shadow .card, #circulation .card { overflow-x: auto; }
     h3.sub { color: var(--ink-1); font-size: 15px; margin: 26px 0 4px; }
     .bars { display: grid; gap: 3px; min-width: 160px; }
     .bars i { display: block; height: 6px; border-radius: 0 3px 3px 0; }
@@ -145,6 +145,14 @@
           <div class="card"><table id="roundtrip"></table></div>
         </div>
       </div>
+    </section>
+
+    <section id="circulation">
+      <h2>How much of the money goes round</h2>
+      <p class="lede">Between independent companies nothing is netted out: each one books its side of a deal. So when money leaves a company and comes back to it along a loop, the same dollars are reported once per hop. The maximum circulation (a linear program over the disclosed amount on each link) bounds how much money could be going round, and how often it is counted.</p>
+      <div class="tiles" id="circ-tiles" style="margin-bottom:14px"></div>
+      <div class="card"><table id="circulation-t"></table></div>
+      <p class="lede" style="margin-top:10px;font-size:12px">Each company row is its own upper bound (a separate LP that maximizes only that company's circular inflow); rows do not add up. <b>Self-funded commitments</b>: compute, hardware and lease commitments the company receives that could be its own investment coming back. <b>Recycled capital</b>: investment and credit it receives that could return to its funders as purchases. Disclosed amounts only, and multi-year commitments are set against a point-in-time RPO. Chip sales to hyperscalers are rarely disclosed per deal, so Nvidia's exposure is understated here. Amazon does not tag its remaining performance obligations in XBRL.</p>
     </section>
 
     <section>
@@ -245,7 +253,7 @@ async function load(path) {
   (graph?.nodes ?? []).forEach(n => NODES[n.id] = n);
   const deals = dealsDoc?.deals ?? [];
   tiles(deals, A, status);
-  if (A) { chart(A.timeline); loops(A.loops); roundtrip(A.round_trip); concentration(A.concentration); eventstudy(A.event_study); }
+  if (A) { chart(A.timeline); loops(A.loops); roundtrip(A.round_trip); concentration(A.concentration); circulationView(A.circulation); eventstudy(A.event_study); }
   leverage(SH?.leverage);
   claims(CL?.claims, EN?.entities);
   ledger(deals);
@@ -399,6 +407,25 @@ function roundtrip(R) {
   R.slice(0, 12).forEach(r => t.append(h('tr', {}, h('td', { class: 'name' }, nm(r.supplier)),
     h('td', { class: 'num' }, usd(r.from_financed_customers_usd)), h('td', { class: 'num' }, pct(r.share_from_financed)),
     h('td', {}, r.customers.map(nm).join(', ')))));
+}
+
+function circulationView(C) {
+  const t = document.getElementById('circulation-t');
+  if (!C?.companies?.length) { document.getElementById('circulation').hidden = true; return; }
+  const times = C.circulating_usd ? (C.circular_hop_usd / C.circulating_usd).toFixed(1) : null;
+  document.getElementById('circ-tiles').append(...[
+    [usd(C.disclosed_usd), 'disclosed financing (ex-acquisitions)'],
+    [usd(C.circular_hop_usd), `on loops, counted at every hop (${pct(C.circular_share)})`],
+    [usd(C.circulating_usd), times ? `money actually going round, counted ${times}× on average` : 'money actually going round'],
+  ].map(([v, k]) => h('div', { class: 'tile' }, h('div', { class: 'v' }, v), h('div', { class: 'k' }, k))));
+  const cell = (v, inn, share) => h('td', { class: 'num' }, v ? `${usd(v)} of ${usd(inn)} (${pct(share)})` : '—');
+  t.append(h('tr', {}, h('th', {}, 'Company'), h('th', { class: 'num' }, 'Self-funded commitments ≤'),
+    h('th', { class: 'num' }, 'Recycled capital ≤'), h('th', { class: 'num' }, 'Latest RPO'), h('th', { class: 'num' }, 'Self-funded ÷ RPO')));
+  C.companies.forEach(r => t.append(h('tr', {}, h('td', { class: 'name' }, nm(r.company)),
+    cell(r.self_funded_commitments_usd, r.self_funded_commitments_in_usd, r.self_funded_commitments_share),
+    cell(r.recycled_capital_usd, r.recycled_capital_in_usd, r.recycled_capital_share),
+    h('td', { class: 'num' }, r.latest_rpo_usd ? `${usd(r.latest_rpo_usd)} · ${r.rpo_period_end}` : '—'),
+    h('td', { class: 'num' }, r.self_funded_vs_rpo != null ? pct(r.self_funded_vs_rpo) : '—'))));
 }
 
 function concentration(C) {

@@ -6,6 +6,8 @@ Outputs data/analytics.json, consumed by the site and the notebook:
                   come from customers it has itself financed
   concentration – per commitment recipient: counterparty concentration (HHI),
                   and disclosed commitments relative to reported RPO (XBRL)
+  circulation   – how much disclosed financing can travel round a loop back to
+                  where it started (max circulation, LP), overall and per company
   timeline      – disclosed financing by quarter and type
   event_study   – abnormal stock returns around deal announcements
 """
@@ -110,6 +112,104 @@ def round_trip(deals: list[dict]) -> list[dict]:
         })
     rows.sort(key=lambda r: r["from_financed_customers_usd"], reverse=True)
     return rows
+
+
+def _max_circulation(edges: list[tuple], nodes: list[str], weights) -> list[float] | None:
+    """Flows f_e in [0, cap_e] with inflow = outflow at every node, maximizing
+    sum(weights_e * f_e). Returns per-edge flows, or None if scipy is missing."""
+    try:
+        import numpy as np
+        from scipy.optimize import linprog
+    except ImportError:
+        return None
+    ix = {n: i for i, n in enumerate(nodes)}
+    a = np.zeros((len(nodes), len(edges)))
+    for j, (u, v, _) in enumerate(edges):
+        a[ix[u], j] -= 1
+        a[ix[v], j] += 1
+    res = linprog(-np.asarray(weights, float), A_eq=a, b_eq=np.zeros(len(nodes)),
+                  bounds=[(0, w) for *_, w in edges], method="highs")
+    return [float(x) for x in res.x] if res.success else None
+
+
+def circulation(g: nx.DiGraph, fundamentals: dict) -> dict:
+    """The circular part of the disclosed financing network.
+
+    Money that leaves a company and can come back to it along disclosed links is
+    counted once per hop by every company on the way. The maximum circulation
+    bounds that from above: the most money that could be going round, given the
+    disclosed amount on each link. Per company, a separate LP maximizes only that
+    company's circular inflow, so each row is its own upper bound (the network
+    optimum is not unique, so one shared solution would split it arbitrarily).
+      self_funded_commitments – compute, hardware and lease commitments the
+          company receives that could be its own money coming back
+      recycled_capital – investment and credit the company receives that could
+          return to its funders as purchases
+    """
+    edges = [(u, v, e["usd"]) for u, v, e in g.edges(data=True) if e["usd"] > 0]
+    nodes = sorted({x for u, v, _ in edges for x in (u, v)})
+    if not edges:
+        return {}
+    flows = _max_circulation(edges, nodes, [1.0] * len(edges))
+    if flows is None:
+        return {}
+    total = sum(w for *_, w in edges)
+    hop_usd = sum(flows)
+    # decompose the circulation into cycles: the money actually going round,
+    # as opposed to the same money counted at every hop
+    rem = {(u, v): f for (u, v, _), f in zip(edges, flows) if f > 1e6}
+    cycles = []
+    while rem:
+        h = nx.DiGraph(list(rem))
+        try:
+            cyc = nx.find_cycle(h)
+        except nx.NetworkXNoCycle:
+            break
+        amt = min(rem[(u, v)] for u, v, *_ in cyc)
+        cycles.append({"nodes": [u for u, *_ in cyc], "usd": amt})
+        for u, v, *_ in cyc:
+            rem[(u, v)] -= amt
+            if rem[(u, v)] <= 1e6:
+                del rem[(u, v)]
+    cycles.sort(key=lambda c: -c["usd"])
+
+    def kind(u, v):
+        t = g[u][v]["types"]
+        return ("spend" if t & SPEND else "") + ("capital" if t & CAPITAL else "")
+
+    rows = []
+    for n in nodes:
+        row = {"company": n}
+        for col, k in (("self_funded_commitments", "spend"), ("recycled_capital", "capital")):
+            into = [j for j, (u, v, _) in enumerate(edges) if v == n and k in kind(u, v)]
+            inflow = sum(edges[j][2] for j in into)
+            if not inflow:
+                continue
+            f = _max_circulation(edges, nodes, [1.0 if j in into else 0.0 for j in range(len(edges))])
+            circ = sum(f[j] for j in into) if f else 0.0
+            row[f"{col}_in_usd"] = inflow
+            row[f"{col}_usd"] = round(circ)
+            row[f"{col}_share"] = round(circ / inflow, 3)
+        if not (row.get("self_funded_commitments_usd") or row.get("recycled_capital_usd")):
+            continue
+        rpo_series = fundamentals.get(n, {}).get("rpo") or []
+        rpo = rpo_series[-1] if rpo_series else None
+        if rpo and (date.today() - date.fromisoformat(rpo["end"])).days > 460:
+            rpo = None
+        row["latest_rpo_usd"] = rpo["val"] if rpo else None
+        row["rpo_period_end"] = rpo["end"] if rpo else None
+        sf = row.get("self_funded_commitments_usd")
+        row["self_funded_vs_rpo"] = round(sf / rpo["val"], 3) if sf and rpo and rpo["val"] else None
+        rows.append(row)
+    rows.sort(key=lambda r: -max(r.get("self_funded_commitments_usd", 0), r.get("recycled_capital_usd", 0)))
+    return {
+        "disclosed_usd": total,
+        "circular_hop_usd": round(hop_usd),
+        "circular_share": round(hop_usd / total, 3) if total else None,
+        "circulating_usd": round(sum(c["usd"] for c in cycles)),
+        "cycles": cycles[:20],
+        "companies": rows,
+    }
 
 
 def concentration(deals: list[dict], fundamentals: dict) -> list[dict]:
@@ -237,6 +337,7 @@ def run(with_event_study: bool = True) -> dict:
         "loops": loops(g),
         "round_trip": round_trip(deals),
         "concentration": concentration(deals, fundamentals),
+        "circulation": circulation(g, fundamentals),
         "timeline": timeline(deals),
     }
     if with_event_study:

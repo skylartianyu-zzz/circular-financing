@@ -79,3 +79,20 @@ def test_owner_counts_as_named():
            "quote": "We rely on TSMC to manufacture substantially all of our products.", "confidence": 0.8}
     assert not verify(dict(rel), text)["verified"]
     assert verify(dict(rel), text, owner="broadcom")["verified"]
+
+
+def test_circulation_counts_only_money_that_can_come_back():
+    from pipeline.analytics import circulation, financing_graph
+
+    def deal(i, a, b, typ, usd):
+        return {"deal_id": f"d{i}", "from": a, "to": b, "type": typ, "category": "financing",
+                "amount_usd": usd, "amount_qualifier": "exact"}
+    deals = [deal(1, "vendor", "lab", "equity_investment", 10e9),    # vendor invests 10
+             deal(2, "lab", "vendor", "compute_commitment", 30e9),   # lab commits 30 back
+             deal(3, "lab", "other", "compute_commitment", 5e9)]     # one-way: never returns
+    c = circulation(financing_graph(deals), {})
+    assert c["circulating_usd"] == 10e9          # only the invested 10 can go round
+    assert c["circular_hop_usd"] == 20e9         # ...and it is counted at both hops
+    v = next(r for r in c["companies"] if r["company"] == "vendor")
+    assert v["self_funded_commitments_usd"] == 10e9 and v["self_funded_commitments_share"] == round(10 / 30, 3)
+    assert all(r["company"] != "other" for r in c["companies"])
