@@ -2125,7 +2125,10 @@ main();
   let list = null;
   fetch('/api/status').then(r => r.ok ? r.json() : {}).then(st => {
     list = st.newsletter || null;
-    if (list) form.action = `https://buttondown.com/api/emails/embed-subscribe/${encodeURIComponent(list)}`;
+    if (!list) return;
+    form.action = `https://buttondown.com/api/emails/embed-subscribe/${encodeURIComponent(list)}`;
+    document.getElementById('sub-archive').href = `https://buttondown.com/${encodeURIComponent(list)}/archive`;
+    form.querySelector('.sub-past').classList.remove('hidden');
   }).catch(() => {});
   const open = () => { modal.classList.remove('hidden'); msg.textContent = ''; form.querySelector('input').focus(); };
   const close = () => modal.classList.add('hidden');

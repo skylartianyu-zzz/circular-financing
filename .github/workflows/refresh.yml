@@ -83,6 +83,7 @@ jobs:
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           BUTTONDOWN_STATUS: ${{ vars.BUTTONDOWN_STATUS || 'draft' }}
+          NEWSLETTER_BUTTONDOWN_USER: ${{ vars.NEWSLETTER_BUTTONDOWN_USER }}
         run: |
           if [ -n "$BUTTONDOWN_API_KEY" ]; then
             python scripts/weekly_report.py --days 7 --send-buttondown

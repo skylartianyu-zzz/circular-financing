@@ -1173,3 +1173,6 @@ html.mobile body:has(#tour.tour-read) #popup { bottom: 150px !important; max-hei
 .lb-sum { font-size: 12px; color: var(--ink-1); background: rgba(231,102,36,0.1); border-radius: 6px; padding: 6px 8px; margin: 4px 0 6px; }
 .lb-note { font-size: 10.5px; color: var(--ink-3); line-height: 1.4; }
 #loops-panel { max-height: calc(100vh - 200px); overflow-y: auto; }
+.sub-card .sub-past { margin: 4px 0 0; font-size: 12px; }
+.sub-card .sub-past.hidden { display: none; }
+.sub-card .sub-past a { color: #f3a878; text-decoration: none; }

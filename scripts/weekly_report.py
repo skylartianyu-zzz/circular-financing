@@ -90,6 +90,18 @@ def nm(r, k):
 
 def render_html(r: dict) -> str:
     e = html.escape
+    past, arch = r.get("past") or [], r.get("archive")
+    past_html = ""
+    if past or arch:
+        items = "".join(
+            f'<li style="margin:4px 0;"><a href="{e(p["url"])}" style="color:{ORANGE};text-decoration:none;">{e(p["subject"])}</a>'
+            f' <span style="color:{INK3};">({e(p["date"])})</span></li>' for p in past)
+        more = (f'<p style="font:13px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:8px 0 0;">'
+                f'<a href="{e(arch)}" style="color:{ORANGE};text-decoration:none;">All past issues &rarr;</a></p>') if arch else ""
+        past_html = (f'<h2 style="font:700 17px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:{INK};margin:28px 0 6px;">Past issues</h2>'
+                     + (f'<ul style="font:14px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:{INK2};padding-left:18px;margin:0;">{items}</ul>' if items else "")
+                     + more)
+    e = html.escape
     period = f"{r['start'] + dt.timedelta(days=1):%b %-d} – {r['end']:%b %-d, %Y}"
     big = [d for d in r["fin"] if d.get("amount_usd")]
 
@@ -152,6 +164,7 @@ def render_html(r: dict) -> str:
   <h2 style="font:700 17px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:{INK};margin:28px 0 2px;">Partnerships &amp; customer links</h2>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0">{''.join(rel_row(d) for d in r['rel'][:25]) or f'<tr><td style="padding:10px 0;color:{INK3};font:14px sans-serif;">None this week.</td></tr>'}</table>
   {f'<p style="font:12px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:{INK3};">+{len(r["rel"]) - 25} more in the ledger.</p>' if len(r['rel']) > 25 else ''}
+  {past_html}
 </td></tr>
 <tr><td style="padding:24px 28px 28px;">
   <a href="{SITE}" style="display:inline-block;background:{ORANGE};color:#fff;text-decoration:none;font:600 14px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;padding:10px 18px;border-radius:20px;">Explore the network &rarr;</a>
@@ -172,8 +185,37 @@ def render_text(r: dict) -> str:
     lines += ["", "PARTNERSHIPS & CUSTOMER LINKS"]
     for d in r["rel"][:25]:
         lines.append(f"- {nm(r, d['from'])} -> {nm(r, d['to'])}: {d.get('name')} ({d.get('date')})")
+    if r.get("past") or r.get("archive"):
+        lines += ["", "PAST ISSUES"] + [f"- {p['subject']} ({p['date']}): {p['url']}" for p in r.get("past") or []]
+        if r.get("archive"):
+            lines.append(f"All past issues: {r['archive']}")
     lines += ["", f"Explore: {SITE}"]
     return "\n".join(lines)
+
+
+def archive_url() -> str | None:
+    user = os.environ.get("NEWSLETTER_BUTTONDOWN_USER")
+    return f"https://buttondown.com/{user}/archive" if user else None
+
+
+def past_issues(n: int = 3) -> list[dict]:
+    """The latest sent issues (subject, link, date), newest first. Needs the API
+    key; without it, or if Buttondown is unreachable, the issue just omits them."""
+    key = os.environ.get("BUTTONDOWN_API_KEY")
+    if not key:
+        return []
+    try:
+        import requests
+        r = requests.get("https://api.buttondown.com/v1/emails", params={"status": "sent"},
+                         headers={"Authorization": f"Token {key}"}, timeout=30)
+        r.raise_for_status()
+        rows = [e for e in r.json().get("results", []) if e.get("absolute_url") and e.get("subject")]
+    except Exception as e:  # noqa: BLE001 - the digest must not fail over its footer
+        print(f"  past issues skipped: {e}")
+        return []
+    rows.sort(key=lambda e: e.get("publish_date") or "", reverse=True)
+    return [{"subject": e["subject"], "url": e["absolute_url"], "date": (e.get("publish_date") or "")[:10]}
+            for e in rows[:n]]
 
 
 def send_buttondown(subject: str, body_html: str) -> None:
@@ -197,6 +239,7 @@ def main():
     ap.add_argument("--send-buttondown", action="store_true")
     a = ap.parse_args()
     r = build(dt.date.fromisoformat(a.end), a.days)
+    r["past"], r["archive"] = past_issues(), archive_url()
     out = DATA / "reports"
     out.mkdir(exist_ok=True)
     h, t = render_html(r), render_text(r)
