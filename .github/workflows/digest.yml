@@ -1,0 +1,68 @@
+# Publish one digest issue by hand, without running the data pipeline.
+# Actions → "Publish digest" → Run workflow.
+#   mode draft         a Buttondown draft to review and send yourself
+#   mode archive_only  shown in the web archive, dated publish_date, never emailed
+name: Publish digest
+
+on:
+  workflow_dispatch:
+    inputs:
+      end:
+        description: "Last day covered (YYYY-MM-DD); empty = today"
+        required: false
+        default: ""
+      days:
+        description: "Days covered"
+        required: false
+        default: "7"
+      mode:
+        description: "draft or archive_only"
+        required: true
+        default: "draft"
+        type: choice
+        options: [draft, archive_only]
+      publish_date:
+        description: "archive_only: date shown in the archive (YYYY-MM-DD); empty = end"
+        required: false
+        default: ""
+      subject:
+        description: "Subject line (optional)"
+        required: false
+        default: ""
+      kicker:
+        description: "Small header line (optional), e.g. AI Circular Financing · Issue #1"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Build and publish
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          NEWSLETTER_BUTTONDOWN_USER: ${{ vars.NEWSLETTER_BUTTONDOWN_USER }}
+          END: ${{ inputs.end }}
+          DAYS: ${{ inputs.days }}
+          MODE: ${{ inputs.mode }}
+          PUBLISH_DATE: ${{ inputs.publish_date }}
+          SUBJECT: ${{ inputs.subject }}
+          KICKER: ${{ inputs.kicker }}
+        run: |
+          args=(--days "$DAYS" --send-buttondown)
+          [ -n "$END" ] && args+=(--end "$END")
+          [ -n "$SUBJECT" ] && args+=(--subject "$SUBJECT")
+          [ -n "$KICKER" ] && args+=(--kicker "$KICKER")
+          if [ "$MODE" = "archive_only" ]; then
+            args+=(--publish-date "${PUBLISH_DATE:-${END:-$(date -u +%F)}}")
+          fi
+          python scripts/weekly_report.py "${args[@]}"

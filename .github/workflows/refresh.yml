@@ -79,7 +79,6 @@ jobs:
       # Weekly digest: written to data/reports and, if BUTTONDOWN_API_KEY is set,
       # saved as a Buttondown draft (BUTTONDOWN_STATUS=about_to_send sends it instead)
       - name: Weekly digest
-        if: always()
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           BUTTONDOWN_STATUS: ${{ vars.BUTTONDOWN_STATUS || 'draft' }}

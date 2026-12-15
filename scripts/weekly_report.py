@@ -134,8 +134,8 @@ def render_html(r: dict) -> str:
             return f'<li style="margin:4px 0;">{path}' + (f" &middot; max round-trip {fmt_usd(rt)}" if rt else "") + "</li>"
         items = "".join(loop_li(lp) for lp in r["loops"])
         loops_html = f"""
-        <h2 style="font:700 17px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:{INK};margin:28px 0 6px;">Loops touched this week</h2>
-        <p style="font:13px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:{INK3};margin:0 0 6px;">Circles of money that include one of this week's deals.</p>
+        <h2 style="font:700 17px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:{INK};margin:28px 0 6px;">Loops these deals touch</h2>
+        <p style="font:13px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:{INK3};margin:0 0 6px;">Circles of money that include one of these deals.</p>
         <ul style="font:14px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:{INK2};padding-left:18px;margin:0;">{items}</ul>"""
 
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
@@ -144,7 +144,7 @@ def render_html(r: dict) -> str:
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f7;"><tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:{BG};border-radius:10px;">
 <tr><td style="padding:26px 28px 8px;">
-  <div style="font:600 12px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:{ORANGE};">AI Circular Financing &middot; Weekly</div>
+  <div style="font:600 12px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:{ORANGE};">{e(r.get("kicker") or "AI Circular Financing · Weekly")}</div>
   <h1 style="font:700 24px/1.25 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:{INK};margin:8px 0 4px;">New AI financing &amp; partnership deals</h1>
   <div style="font:14px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:{INK3};">{period}</div>
 </td></tr>
@@ -159,10 +159,10 @@ def render_html(r: dict) -> str:
 </td></tr>
 <tr><td style="padding:4px 28px 0;">
   <h2 style="font:700 17px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:{INK};margin:14px 0 2px;">Financing deals</h2>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">{''.join(deal_row(d) for d in r['fin']) or f'<tr><td style="padding:10px 0;color:{INK3};font:14px sans-serif;">No new financing deals this week.</td></tr>'}</table>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">{''.join(deal_row(d) for d in r['fin']) or f'<tr><td style="padding:10px 0;color:{INK3};font:14px sans-serif;">No new financing deals in this period.</td></tr>'}</table>
   {loops_html}
   <h2 style="font:700 17px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:{INK};margin:28px 0 2px;">Partnerships &amp; customer links</h2>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">{''.join(rel_row(d) for d in r['rel'][:25]) or f'<tr><td style="padding:10px 0;color:{INK3};font:14px sans-serif;">None this week.</td></tr>'}</table>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">{''.join(rel_row(d) for d in r['rel'][:25]) or f'<tr><td style="padding:10px 0;color:{INK3};font:14px sans-serif;">None in this period.</td></tr>'}</table>
   {f'<p style="font:12px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:{INK3};">+{len(r["rel"]) - 25} more in the ledger.</p>' if len(r['rel']) > 25 else ''}
   {past_html}
 </td></tr>
@@ -177,7 +177,7 @@ def render_html(r: dict) -> str:
 
 
 def render_text(r: dict) -> str:
-    lines = [f"AI Circular Financing · Weekly · {r['start'] + dt.timedelta(days=1):%b %-d} – {r['end']:%b %-d, %Y}", "",
+    lines = [f"{r.get('kicker') or 'AI Circular Financing · Weekly'} · {r['start'] + dt.timedelta(days=1):%b %-d} – {r['end']:%b %-d, %Y}", "",
              f"{len(r['fin'])} financing deal{'s' * (len(r['fin']) != 1)} ({fmt_usd(r['fin_usd']) if r['fin_usd'] else 'no disclosed amounts'}), "
              f"{len(r['rel'])} partnerships & customer links.", "", "FINANCING"]
     for d in r["fin"]:
@@ -206,10 +206,11 @@ def past_issues(n: int = 3) -> list[dict]:
         return []
     try:
         import requests
-        r = requests.get("https://api.buttondown.com/v1/emails", params={"status": "sent"},
+        r = requests.get("https://api.buttondown.com/v1/emails",
                          headers={"Authorization": f"Token {key}"}, timeout=30)
         r.raise_for_status()
-        rows = [e for e in r.json().get("results", []) if e.get("absolute_url") and e.get("subject")]
+        rows = [e for e in r.json().get("results", [])
+                if e.get("status") in ("sent", "imported") and e.get("absolute_url") and e.get("subject")]
     except Exception as e:  # noqa: BLE001 - the digest must not fail over its footer
         print(f"  past issues skipped: {e}")
         return []
@@ -218,16 +219,26 @@ def past_issues(n: int = 3) -> list[dict]:
             for e in rows[:n]]
 
 
-def send_buttondown(subject: str, body_html: str) -> None:
+def send_buttondown(subject: str, body_html: str, publish_date: str | None = None) -> None:
+    """Create the issue in Buttondown. Default: a draft to review and send by
+    hand (BUTTONDOWN_STATUS). With publish_date: an archive-only issue dated
+    then, shown in the web archive and never emailed; if Buttondown refuses
+    that, a draft is created instead so nothing is lost."""
     import requests
 
     key = os.environ.get("BUTTONDOWN_API_KEY")
     if not key:
         sys.exit("BUTTONDOWN_API_KEY is not set")
+    url, hdr = "https://api.buttondown.com/v1/emails", {"Authorization": f"Token {key}"}
+    if publish_date:
+        r = requests.post(url, headers=hdr, timeout=30, json={
+            "subject": subject, "body": body_html, "status": "imported", "publish_date": publish_date})
+        if r.ok:
+            print(f"Buttondown: archived issue dated {publish_date}: {r.json().get('absolute_url')}")
+            return
+        print(f"Buttondown refused the archive-only issue ({r.status_code}: {r.text[:300]}); creating a draft instead")
     status = os.environ.get("BUTTONDOWN_STATUS", "draft")
-    r = requests.post("https://api.buttondown.com/v1/emails",
-                      headers={"Authorization": f"Token {key}"},
-                      json={"subject": subject, "body": body_html, "status": status}, timeout=30)
+    r = requests.post(url, headers=hdr, json={"subject": subject, "body": body_html, "status": status}, timeout=30)
     r.raise_for_status()
     print(f"Buttondown: created email ({status})")
 
@@ -237,9 +248,12 @@ def main():
     ap.add_argument("--end", default=dt.date.today().isoformat(), help="last day included (YYYY-MM-DD)")
     ap.add_argument("--days", type=int, default=7)
     ap.add_argument("--send-buttondown", action="store_true")
+    ap.add_argument("--publish-date", help="with --send-buttondown: archive-only issue dated this (YYYY-MM-DD), never emailed")
+    ap.add_argument("--subject", help="override the subject line")
+    ap.add_argument("--kicker", help="override the small header line, e.g. 'Issue #1 · Launch edition'")
     a = ap.parse_args()
     r = build(dt.date.fromisoformat(a.end), a.days)
-    r["past"], r["archive"] = past_issues(), archive_url()
+    r["past"], r["archive"], r["kicker"] = past_issues(), archive_url(), a.kicker
     out = DATA / "reports"
     out.mkdir(exist_ok=True)
     h, t = render_html(r), render_text(r)
@@ -249,10 +263,11 @@ def main():
     when = "this week" if a.days == 7 else f"the last {a.days} days"
     subject = (f"AI financing {when}: {n} deal{'s' * (n != 1)}, "
                f"{fmt_usd(r['fin_usd']) + ' disclosed' if r['fin_usd'] else 'amounts undisclosed'}")
+    subject = a.subject or subject
     print(subject)
     print(f"wrote {out / f'weekly-{a.end}.html'}")
     if a.send_buttondown:
-        send_buttondown(subject, h)
+        send_buttondown(subject, h, f"{a.publish_date}T13:15:00Z" if a.publish_date else None)
 
 
 if __name__ == "__main__":
