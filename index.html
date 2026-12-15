@@ -77,6 +77,7 @@
 
   <div id="m-scene-controls">
     <button id="m-back-btn">↑ Intro</button>
+    <button id="m-sub-btn" class="sub-open" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M1.8 3.5h12.4v9H1.8zM2 3.8l6 5 6-5"/></svg> Weekly digest</button>
     <div id="m-scene-status-bar">
       <span id="m-scene-scrape"></span>
       <span id="m-scene-caps"></span>
@@ -111,6 +112,7 @@
     </div>
     <nav id="top-links">
       <nav class="page-switch" aria-label="Pages"><a href="./" class="active" aria-current="page"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="3.5" cy="4" r="2"/><circle cx="12.5" cy="3.5" r="2"/><circle cx="8" cy="12.5" r="2"/><path d="M5.4 4.1 10.5 3.6M4.6 5.7l2.4 5M11.6 5.3 9 10.8"/></g></svg><span>Network</span></a><a href="ledger.html"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M1.5 2h13a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5zM2 6v3h4V6H2zm5 0v3h7V6H7zm-5 4v3h4v-3H2zm5 0v3h7v-3H7zM2 3v2h12V3H2z"/></svg><span>Deal ledger<span class="long"> &amp; analysis</span></span></a></nav>
+      <button class="top-btn sub-open" id="sub-btn" type="button" title="Weekly email of new deals"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M1.8 3.5h12.4v9H1.8zM2 3.8l6 5 6-5"/></svg> Subscribe</button>
       <a class="top-btn" id="repo-link" href="https://github.com/skylartianyu-zzz/circular-financing" target="_blank" rel="noopener noreferrer" title="Source code on GitHub">
         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
         GitHub
@@ -144,11 +146,6 @@
       <p><a href="#" class="tour-replay">▶ Replay the welcome tour</a></p>
       <p>In AI, money often <em>circles</em>: a chipmaker invests in a lab, the lab commits to a cloud, the cloud buys the chipmaker's GPUs. The same dollar can show up as revenue several times.</p>
       <p>Spheres are companies, sized by live market cap (public) or last disclosed valuation (private), and coloured by role. <em>Group by role</em> pulls each role into its own cluster, so money crossing between them stands out. Click an arrow for every deal between two companies, with the source quote and link.</p>
-      <form id="subscribe" class="subscribe hidden" method="post" target="_blank">
-        <div class="sub-title">Weekly digest</div>
-        <p class="sub-note">New financing and partnership deals, with sources. One email a week.</p>
-        <div class="sub-row"><input type="email" name="email" placeholder="you@example.com" required aria-label="Email"><button type="submit">Subscribe</button></div>
-      </form>
     </div>
 
     <div id="method-panel" class="panel hidden">
@@ -179,6 +176,19 @@
   </div>
 
   <!-- Data tools (right): loops and the size ranking, apart from the info tabs -->
+
+  <!-- weekly digest signup -->
+  <div id="sub-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="sub-title">
+    <form id="subscribe" class="sub-card" method="post" target="_blank">
+      <button type="button" class="panel-close" id="sub-close" aria-label="Close">&#215;</button>
+      <div class="sub-kicker">Weekly digest</div>
+      <div class="sub-title" id="sub-title">New AI financing &amp; partnership deals, every Monday</div>
+      <p class="sub-note">Each deal with its amount, the quote from the filing or press release, and the source link. Plus any money loops the week's deals close. One email a week, unsubscribe any time.</p>
+      <div class="sub-row"><input type="email" name="email" placeholder="you@example.com" required aria-label="Email address"><button type="submit">Subscribe</button></div>
+      <p class="sub-msg" id="sub-msg" aria-live="polite"></p>
+    </form>
+  </div>
+
   <div id="right-column">
     <div id="right-btns">
       <button id="loops-btn" class="tool-btn" aria-expanded="false"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.4h-2.4"/></svg> Loops</button>

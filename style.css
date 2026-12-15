@@ -1121,13 +1121,38 @@ html.mobile #m-fab-actions .m-tour-btn {
   backdrop-filter: blur(10px); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.80);
 }
 
-/* weekly digest signup (About panel) */
-.subscribe { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); }
-.subscribe.hidden { display: none; }
-.subscribe .sub-title { font-weight: 600; margin-bottom: 2px; }
-.subscribe .sub-note { margin: 0 0 8px; opacity: .75; font-size: 12px; }
-.subscribe .sub-row { display: flex; gap: 6px; }
-.subscribe input { flex: 1; min-width: 0; padding: 6px 8px; background: rgba(255,255,255,.06); color: inherit;
-  border: 1px solid rgba(255,255,255,.2); border-radius: 6px; font: inherit; font-size: 12px; }
-.subscribe button { padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.3);
-  background: rgba(255,255,255,.1); color: inherit; cursor: pointer; font: inherit; font-size: 12px; }
+/* weekly digest signup */
+#sub-btn { border-color: rgba(231,102,36,0.55); }
+#m-sub-btn { display: none; }
+#sub-btn { white-space: nowrap; }
+html.mobile #m-sub-btn {
+  display: inline-flex; align-items: center; gap: 6px; position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 1;
+  white-space: nowrap;
+  font: 500 12px 'Inter', system-ui, sans-serif; color: #e6e9f2; background: rgba(14, 16, 30, 0.85);
+  border: 1px solid rgba(160,180,240,0.45); border-radius: 16px; padding: 6px 12px; cursor: pointer;
+}
+#sub-modal { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(3, 3, 10, 0.6); backdrop-filter: blur(4px); }
+#sub-modal.hidden { display: none; }
+.sub-card { position: relative; width: min(440px, 100%); padding: 22px 22px 16px; color: var(--ink-2);
+  background: rgba(10, 11, 22, 0.96); border: 1px solid rgba(231, 102, 36, 0.45); border-radius: 14px;
+  box-shadow: 0 18px 60px rgba(0,0,0,.6); font-size: 14px; line-height: 1.5; }
+.sub-kicker { font-family: var(--mono); font-size: 11px; color: #f3a878; text-transform: uppercase; letter-spacing: .06em; }
+.sub-card .sub-title { color: #fff; font-size: 18px; font-weight: 650; margin: 4px 0 8px; }
+.sub-card .sub-note { margin: 0 0 12px; font-size: 13px; }
+.sub-card .sub-row { display: flex; gap: 8px; }
+.sub-card input { flex: 1; min-width: 0; padding: 9px 11px; background: rgba(255,255,255,.06); color: #fff;
+  border: 1px solid rgba(255,255,255,.22); border-radius: 8px; font: inherit; }
+.sub-card button[type=submit] { padding: 9px 16px; border-radius: 8px; border: 0; background: #e76624; color: #fff;
+  font: 600 14px 'Inter', system-ui, sans-serif; cursor: pointer; }
+.sub-card button[type=submit]:hover { background: #f07a3c; }
+.sub-msg { min-height: 18px; margin: 8px 0 0; font-size: 12px; color: #f3a878; }
+
+/* tour: deal popup open: shrink the card to a bar, move it aside, keep the popup on top */
+#tour.tour-read { justify-content: flex-start; }
+#tour.tour-read .tour-card { width: min(420px, 100%); padding: 10px 14px; }
+#tour.tour-read .tour-step, #tour.tour-read .tour-body { display: none; }
+#tour.tour-read .tour-title { font-size: 14px; margin: 0; }
+#tour.tour-read .tour-actions { margin-top: 6px; }
+body:has(#tour.tour-read) #popup { z-index: 250; }
+html.mobile body:has(#tour.tour-read) #popup { bottom: 150px !important; max-height: calc(100vh - 250px); }

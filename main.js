@@ -865,7 +865,7 @@ function refreshDimming() {
 }
 
 function onMouseMove(e) {
-  if (e.target.closest?.('#popup, #tour, .panel, #legend, #topbar, #left-column, #right-column')) return;
+  if (e.target.closest?.('#popup, #tour, #sub-modal, #m-header, .panel, #legend, #topbar, #left-column, #right-column')) return;
   const hitEdge = pickEdge(e.clientX, e.clientY);
   const hitNode = pickNode(e.clientX, e.clientY);
   const edgeChanged = hitEdge !== hoveredEdge;
@@ -970,7 +970,7 @@ function initDrag() {
 
 function onMouseClick(e) {
   if (suppressClick) { suppressClick = false; return; }
-  if (e.target.closest('#popup, #tour, .panel, #left-column, #right-column, #legend, #topbar, #costco-toggle, #flag-btn, #selection-bar')) return;
+  if (e.target.closest('#popup, #tour, #sub-modal, #m-header, .panel, #left-column, #right-column, #legend, #topbar, #costco-toggle, #flag-btn, #selection-bar')) return;
 
   const hitNode = pickNode(e.clientX, e.clientY);
   if (hitNode) {
@@ -1309,13 +1309,25 @@ function startTour() {
 
   const finish = () => {
     try { localStorage.setItem(TOUR_KEY, '1'); } catch (_) {}
-    root.classList.add('hidden'); pulse.classList.add('hidden');
+    root.classList.add('hidden'); root.classList.remove('tour-read'); pulse.classList.add('hidden');
     cancelAnimationFrame(raf);
     clearHighlight(); refreshNodeColors(); refreshDimming();
     tweenCamera(cameraFrame(graphData.nodes, 0.85));
     document.removeEventListener('cf-popup', onPopup);
   };
-  const onPopup = e => { if (steps[i]?.waitPopup && e.detail === hops[0].edgeData) setTimeout(() => go(i + 1), 900); };
+  // the arrow was opened: stay on this step so the deal can be read; the card
+  // shrinks to a bar under the popup and Next moves on when the reader is ready
+  const onPopup = e => {
+    if (!steps[i]?.waitPopup || e.detail !== hops[0].edgeData) return;
+    root.classList.add('tour-read');
+    pulse.classList.add('hidden');
+    cancelAnimationFrame(raf);
+    root.querySelector('.tour-title').textContent = 'Take your time: read the quote, open the source';
+    root.querySelector('.tour-body').innerHTML = '';
+    const nextBtn = root.querySelector('.tour-next');
+    nextBtn.textContent = 'Next →';
+    nextBtn.classList.remove('hidden');
+  };
   document.addEventListener('cf-popup', onPopup);
 
   const trackPulse = () => {
@@ -1357,6 +1369,7 @@ function startTour() {
     root.querySelector('.tour-skip').textContent = i === 0 ? "I'm not new, skip" : 'Skip tour';
     root.classList.toggle('tour-intro', i === 0);
     root.classList.toggle('tour-wait', !!st.waitPopup);
+    root.classList.remove('tour-read');
     pulse.classList.toggle('hidden', !st.waitPopup);
     cancelAnimationFrame(raf);
     if (st.waitPopup) trackPulse();
@@ -2043,10 +2056,25 @@ async function main() {
 
 main();
 
-// Weekly-digest signup: shown only when the server names a Buttondown list
-fetch('/api/status').then(r => r.ok ? r.json() : {}).then(st => {
-  const f = document.getElementById('subscribe');
-  if (!f || !st.newsletter) return;
-  f.action = `https://buttondown.com/api/emails/embed-subscribe/${encodeURIComponent(st.newsletter)}`;
-  f.classList.remove('hidden');
-}).catch(() => {});
+// Weekly-digest signup: posts to Buttondown when the server names a list
+(() => {
+  const modal = document.getElementById('sub-modal');
+  const form = document.getElementById('subscribe');
+  const msg = document.getElementById('sub-msg');
+  if (!modal || !form) return;
+  let list = null;
+  fetch('/api/status').then(r => r.ok ? r.json() : {}).then(st => {
+    list = st.newsletter || null;
+    if (list) form.action = `https://buttondown.com/api/emails/embed-subscribe/${encodeURIComponent(list)}`;
+  }).catch(() => {});
+  const open = () => { modal.classList.remove('hidden'); msg.textContent = ''; form.querySelector('input').focus(); };
+  const close = () => modal.classList.add('hidden');
+  document.querySelectorAll('.sub-open').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); open(); }));
+  document.getElementById('sub-close').addEventListener('click', close);
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) close(); });
+  form.addEventListener('submit', e => {
+    if (!list) { e.preventDefault(); msg.textContent = 'Signups open soon: the mailing list is not connected yet.'; return; }
+    msg.textContent = 'Check your inbox to confirm.';   // Buttondown opens its confirmation page in a new tab
+  });
+})();
